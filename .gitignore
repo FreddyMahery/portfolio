@@ -1,0 +1,11 @@
+.env
+.env.*
+*.key
+*.pem
+.DS_Store
+Thumbs.db
+.vscode/
+brouillons/
+node_modules/
+dist/
+.astro/

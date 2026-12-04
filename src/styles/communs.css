@@ -1,0 +1,78 @@
+/* Classes réutilisées par plusieurs pages et composants */
+.evitement {
+  position: absolute;
+  left: -999rem;
+  z-index: 1;
+  padding: var(--espace-8) var(--espace-16);
+  background: var(--fond);
+}
+
+.evitement:focus {
+  top: var(--espace-8);
+  left: var(--espace-8);
+}
+
+.surtitre {
+  margin: 0 0 var(--espace-12);
+  font-family: var(--police-code);
+  font-size: var(--taille-code);
+  letter-spacing: var(--interlettre-surtitre);
+  text-transform: uppercase;
+  color: var(--principale);
+}
+
+.chapeau {
+  max-width: var(--largeur-lecture);
+  font-size: var(--taille-grand);
+  color: var(--secondaire);
+}
+
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--hauteur-cible);
+  padding: var(--espace-8) var(--espace-24);
+  border: var(--trait-bordure) solid var(--principale);
+  border-radius: var(--rayon-petit);
+  font: inherit;
+  font-weight: var(--graisse-forte);
+  text-decoration: none;
+  color: var(--sur-principale);
+  background: var(--principale);
+  cursor: pointer;
+}
+
+.bouton:hover {
+  border-color: var(--principale-survol);
+  background: var(--principale-survol);
+}
+
+.bouton--secondaire {
+  color: var(--principale);
+  background: transparent;
+}
+
+.bouton--secondaire:hover {
+  color: var(--sur-principale);
+}
+
+.marque {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--espace-12);
+  min-height: var(--hauteur-cible);
+  color: var(--principale); /* le logo suit cette couleur (currentColor), donc le thème sombre */
+  text-decoration: none;
+}
+
+.marque__nom {
+  font-weight: var(--graisse-forte);
+  color: var(--texte);
+}
+
+/* Le logo est inséré en SVG brut : sa classe ne peut pas être limitée à un composant. */
+.logo {
+  width: auto;
+  height: var(--hauteur-logo-entete);
+}

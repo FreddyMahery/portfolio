@@ -1,0 +1,115 @@
+---
+// Aucune mention de la technique du site dans le pied de page.
+import Marque from './Marque.astro';
+import { accroche, courriel, cv, menu, nom, profils } from '../data/site.js';
+
+const publies = profils.filter((profil) => profil.publie);
+const aDesContacts = Boolean(courriel) || publies.length > 0 || cv.disponible;
+---
+
+<footer class="pied">
+  <div class="conteneur pied__interieur">
+    <div class="pied__identite">
+      <Marque />
+      <p>{accroche}</p>
+    </div>
+    <nav aria-label="Pages du site">
+      <p class="pied__titre">Pages</p>
+      <ul class="pied__liste">
+        {menu.map((lien) => <li><a class="pied__lien" href={lien.href}>{lien.texte}</a></li>)}
+      </ul>
+    </nav>
+    {aDesContacts && (
+      <div>
+        <p class="pied__titre">Me trouver</p>
+        <ul class="pied__liste">
+          {courriel && <li><a class="pied__lien" href={`mailto:${courriel}`}>E-mail&nbsp;: {courriel}</a></li>}
+          {publies.map((profil) => (
+            <li><a class="pied__lien" href={profil.href}>{profil.nom}&nbsp;: {profil.texte}</a></li>
+          ))}
+          {cv.disponible && <li><a class="pied__lien" href={cv.chemin}>CV (PDF)</a></li>}
+        </ul>
+      </div>
+    )}
+    <div class="pied__bas">
+      <p>© 2026 {nom}</p>
+      <p><a class="pied__legal" href="/confidentialite.html">Mentions légales et confidentialité</a></p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .pied {
+    padding-block: var(--espace-48) var(--espace-24);
+    background: var(--surface);
+  }
+
+  .pied__interieur {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--espace-32);
+  }
+
+  .pied__identite {
+    --hauteur-logo-entete: var(--hauteur-logo-pied);
+    color: var(--secondaire);
+  }
+
+  .pied__titre {
+    margin-bottom: var(--espace-8);
+    font-family: var(--police-code);
+    font-size: var(--taille-code);
+    letter-spacing: var(--interlettre-surtitre);
+    text-transform: uppercase;
+    color: var(--secondaire);
+  }
+
+  .pied__liste {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .pied__lien {
+    display: inline-block;
+    padding-block: var(--espace-4);
+    color: var(--texte);
+    overflow-wrap: anywhere; /* une longue adresse ne doit pas élargir la page */
+    text-decoration: none;
+  }
+
+  .pied__lien:hover {
+    color: var(--principale);
+    text-decoration: underline;
+  }
+
+  .pied__bas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--espace-8) var(--espace-24);
+    padding-top: var(--espace-24);
+    border-top: var(--trait-fin) solid var(--bordure);
+    font-size: var(--taille-petit);
+    color: var(--secondaire);
+  }
+
+  .pied__legal {
+    display: inline-block;
+    padding-block: var(--espace-4);
+  }
+
+  .pied__bas p {
+    margin: 0;
+  }
+
+  @media (min-width: 48rem) {
+    .pied__interieur {
+      grid-template-columns: 2fr 1fr minmax(0, 2fr);
+    }
+
+    .pied__bas {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

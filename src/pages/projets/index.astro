@@ -1,0 +1,25 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import TitrePage from '../../components/TitrePage.astro';
+import '../../styles/pages/projets.css';
+
+const projets = (await getCollection('projets')).sort((a, b) => a.data.ordre - b.data.ordre);
+---
+
+<Base
+  actif="projets"
+  titre="Projets · Freddy MAHERY NOMENA"
+  description="Quatre projets en réseaux, systèmes, données et IA, avec mon rôle, la démarche, les résultats et les limites de chacun."
+>
+  <TitrePage
+    fil={[{ texte: 'Accueil', href: '/' }, { texte: 'Projets' }]}
+    surtitre="Projets"
+    titre="Mes projets"
+    chapeau={'Quatre projets, de la couche réseau à l’IA. Pour chacun : ce que j’ai fait, comment, ce qui est prouvé et ce qui ne l’est pas.'}
+  >
+    <ul>
+      {projets.map((projet) => <li><a href={`/projets/${projet.id}.html`}>{projet.data.titre}</a></li>)}
+    </ul>
+  </TitrePage>
+</Base>

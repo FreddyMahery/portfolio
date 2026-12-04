@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import TitrePage from '../components/TitrePage.astro';
+import '../styles/pages/contact.css';
+---
+
+<Base
+  actif="contact"
+  titre="Contact · Freddy MAHERY NOMENA"
+  description="Écrivez-moi pour un sujet de stage ou une question sur un projet."
+>
+  <TitrePage
+    fil={[{ texte: 'Accueil', href: '/' }, { texte: 'Contact' }]}
+    surtitre="Contact"
+    titre="Me contacter"
+    chapeau={'Un sujet de stage en réseaux, télécoms ou systèmes, une question sur un projet ? Écrivez-moi.'}
+  />
+</Base>

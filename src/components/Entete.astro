@@ -1,0 +1,85 @@
+---
+import Marque from './Marque.astro';
+import { cv, menu } from '../data/site.js';
+
+interface Props {
+  actif?: string;
+}
+const { actif } = Astro.props;
+---
+
+<header class="entete">
+  <div class="conteneur entete__interieur">
+    <Marque />
+    <nav aria-label="Navigation principale">
+      <ul class="menu">
+        {menu.map((lien) => (
+          <li>
+            <a class="menu__lien" href={lien.href} aria-current={actif === lien.cle ? 'page' : undefined}>{lien.texte}</a>
+          </li>
+        ))}
+        {cv.disponible && (
+          <li><a class="bouton bouton--secondaire menu__cv" href={cv.chemin}>CV (PDF)</a></li>
+        )}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .entete {
+    border-bottom: var(--trait-fin) solid var(--bordure);
+  }
+
+  .entete__interieur {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espace-4) var(--espace-24);
+    padding-block: var(--espace-12);
+  }
+
+  .menu {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: var(--espace-12);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--taille-petit);
+  }
+
+  .menu__lien {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--hauteur-cible);
+    border-block: var(--trait-bordure) solid transparent; /* garde tous les liens alignés */
+    color: var(--texte);
+    text-decoration: none;
+  }
+
+  .menu__lien:hover {
+    color: var(--principale);
+  }
+
+  .menu__lien[aria-current="page"] {
+    border-bottom-color: var(--principale);
+  }
+
+  .menu__cv {
+    padding-inline: var(--espace-8);
+  }
+
+  @media (min-width: 48rem) {
+    .menu {
+      column-gap: var(--espace-32);
+      font-size: var(--taille-corps);
+    }
+
+    .menu__cv {
+      padding-inline: var(--espace-24);
+    }
+  }
+</style>

@@ -1,0 +1,107 @@
+/*
+  Jetons du site : la seule feuille qui contient des couleurs et des valeurs en px.
+  Source : variables et styles de texte du fichier Figma.
+*/
+:root {
+  color-scheme: light dark;
+
+  /* Couleurs, thème clair */
+  --fond: #ffffff;
+  --surface: #f3f3fb;
+  --texte: #1b1b2f;
+  --secondaire: #4b4b66;
+  --principale: #4338ca;
+  --principale-survol: #3730a3;
+  --sur-principale: #ffffff;
+  --bordure: #c9c9e0; /* séparateurs décoratifs seulement */
+  --bordure-champ: var(--secondaire); /* contraste suffisant pour un champ */
+  --accent-doux: #e0e7ff;
+
+  /* Polices */
+  --police-texte: "Inter", system-ui, sans-serif;
+  --police-code: "JetBrains Mono", ui-monospace, monospace;
+  --graisse-normale: 400;
+  --graisse-forte: 700;
+
+  /* Tailles de texte : la valeur de départ est celle du téléphone */
+  --taille-affiche: clamp(1.5rem, 8vw, 3.5rem);
+  --taille-h1: 2rem;
+  --taille-h2: 1.5rem;
+  --taille-h3: 1.25rem;
+  --taille-grand: 1.125rem;
+  --taille-corps: 1rem;
+  --taille-petit: 0.875rem;
+  --taille-code: 0.8125rem;
+
+  /* Interlignes et interlettrages */
+  --interligne-affiche: 1.1;
+  --interligne-titre: 1.2;
+  --interligne-sous-titre: 1.35;
+  --interligne-corps: 1.6;
+  --interlettre-affiche: -0.02em;
+  --interlettre-titre: -0.01em;
+  --interlettre-surtitre: 0.08em;
+
+  /* Espacements */
+  --espace-4: 0.25rem;
+  --espace-8: 0.5rem;
+  --espace-12: 0.75rem;
+  --espace-16: 1rem;
+  --espace-24: 1.5rem;
+  --espace-32: 2rem;
+  --espace-48: 3rem;
+  --espace-64: 4rem;
+  --espace-80: 5rem;
+
+  /* Formes */
+  --rayon-petit: 6px;
+  --rayon-moyen: 10px;
+  --rayon-grand: 16px;
+  --trait-fin: 1px;
+  --trait-bordure: 2px;
+  --trait-focus: 3px;
+
+  /* Dimensions */
+  --largeur-contenu: 70rem;
+  --largeur-lecture: 40rem;
+  --marge-page: var(--espace-24);
+  --espace-section: var(--espace-48);
+  --hauteur-cible: 2.75rem; /* zone tactile minimale */
+  --hauteur-logo-entete: 2.5rem;
+  --hauteur-logo-pied: 4rem;
+
+  /* Mouvement */
+  --duree-instant: 100ms;
+  --duree-rapide: 150ms;
+  --duree-normale: 250ms;
+  --duree-lente: 450ms;
+  --duree-scene: 700ms;
+  --courbe-sortie: cubic-bezier(0.22, 1, 0.36, 1);
+  --courbe-standard: cubic-bezier(0.65, 0, 0.35, 1);
+  --decalage: 16px;
+  --echelonnement: 60ms;
+  --echelle-appui: 0.98;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fond: #111122;
+    --surface: #1e1e33;
+    --texte: #e5e5f5;
+    --secondaire: #a5a5c0;
+    --principale: #a5b4fc;
+    --principale-survol: #c7d2fe;
+    --sur-principale: #111122;
+    --bordure: #3a3a5c;
+    --accent-doux: #272943;
+  }
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --taille-h1: 3rem;
+    --taille-h2: 1.75rem;
+    --espace-section: var(--espace-80);
+    --hauteur-logo-entete: 3rem;
+  }
+}

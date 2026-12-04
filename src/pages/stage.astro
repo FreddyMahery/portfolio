@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import TitrePage from '../components/TitrePage.astro';
+import '../styles/pages/stage.css';
+---
+
+<Base
+  actif="stage"
+  titre="Stage de mémoire · Freddy MAHERY NOMENA"
+  description={'Thème proposé : IA appliquée à la supervision et à l’exploitation des réseaux. Méthode, exemples de sujets et gestion des données.'}
+>
+  <TitrePage
+    fil={[{ texte: 'Accueil', href: '/' }, { texte: 'Stage' }]}
+    surtitre="Stage de mémoire · Master 2 MISA"
+    titre="IA appliquée à la supervision et à l’exploitation des réseaux"
+    chapeau="C’est le thème que j’ai proposé à la formation MISA. Le sujet exact se construit avec l’entreprise, à partir de ses problèmes réels, puis il est validé par les encadrants."
+  />
+</Base>

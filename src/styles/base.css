@@ -1,0 +1,72 @@
+/* Réglages des balises, sans classe */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  margin: 0;
+  font-family: var(--police-texte);
+  font-size: var(--taille-corps);
+  line-height: var(--interligne-corps);
+  color: var(--texte);
+  background: var(--fond);
+  overflow-wrap: break-word;
+}
+
+main {
+  flex: 1;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0 0 var(--espace-16);
+  font-weight: var(--graisse-forte);
+  line-height: var(--interligne-titre);
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--taille-h1);
+  letter-spacing: var(--interlettre-titre);
+}
+
+h2 {
+  font-size: var(--taille-h2);
+}
+
+h3 {
+  font-size: var(--taille-h3);
+  line-height: var(--interligne-sous-titre);
+}
+
+p {
+  margin: 0 0 var(--espace-16);
+}
+
+a {
+  color: var(--principale);
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: var(--trait-focus) solid var(--principale);
+  outline-offset: var(--trait-bordure);
+}
+
+img,
+svg {
+  max-width: 100%;
+  height: auto;
+}
+
+code,
+pre {
+  font-family: var(--police-code);
+  font-size: var(--taille-code);
+}

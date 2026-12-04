@@ -1,0 +1,7 @@
+/* Point d'entrée des styles communs. L'ordre compte. */
+@import "./jetons.css";
+@import "./polices.css";
+@import "./base.css";
+@import "./mise-en-page.css";
+@import "./communs.css";
+@import "./mouvement.css";

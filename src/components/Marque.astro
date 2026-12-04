@@ -1,0 +1,10 @@
+---
+// Logo suivi du nom : lien vers l'accueil, utilisé dans l'en-tête et le pied de page.
+import Logo from './Logo.astro';
+import { nom } from '../data/site.js';
+---
+
+<a class="marque" href="/">
+  <Logo />
+  <span class="marque__nom">{nom}</span>
+</a>

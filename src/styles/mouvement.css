@@ -1,0 +1,23 @@
+/* Animations CSS. Rien ne bouge si le visiteur demande à réduire les animations. */
+@media (prefers-reduced-motion: no-preference) {
+  /* M01 : fondu entre les pages */
+  @view-transition {
+    navigation: auto;
+  }
+
+  .entete {
+    view-transition-name: entete;
+  }
+
+  /* M10 : boutons */
+  .bouton {
+    transition:
+      background-color var(--duree-rapide),
+      color var(--duree-rapide),
+      transform var(--duree-instant);
+  }
+
+  .bouton:active {
+    transform: scale(var(--echelle-appui));
+  }
+}

@@ -1,0 +1,13 @@
+/* Grandes zones, communes à toutes les pages */
+.conteneur {
+  width: min(100% - 2 * var(--marge-page), var(--largeur-contenu));
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: var(--espace-section);
+}
+
+.section--surface {
+  background: var(--surface);
+}

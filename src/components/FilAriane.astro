@@ -1,0 +1,39 @@
+---
+interface Props {
+  etapes: { texte: string; href?: string }[];
+}
+const { etapes } = Astro.props;
+---
+
+<nav aria-label="Fil d’Ariane">
+  <ol class="ariane">
+    {etapes.map((etape) => (
+      <li class="ariane__etape">
+        {etape.href
+          ? <a class="ariane__lien" href={etape.href}>{etape.texte}</a>
+          : <span aria-current="page">{etape.texte}</span>}
+      </li>
+    ))}
+  </ol>
+</nav>
+
+<style>
+  .ariane {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0 0 var(--espace-24);
+    padding: 0;
+    list-style: none;
+    font-size: var(--taille-petit);
+    color: var(--secondaire);
+  }
+
+  .ariane__etape + .ariane__etape::before {
+    content: "/";
+    margin-inline: var(--espace-8);
+  }
+
+  .ariane__lien {
+    color: inherit;
+  }
+</style>

@@ -1,0 +1,18 @@
+---
+import Base from '../layouts/Base.astro';
+import TitrePage from '../components/TitrePage.astro';
+import '../styles/pages/a-propos.css';
+---
+
+<Base
+  actif="a-propos"
+  titre="À propos · Freddy MAHERY NOMENA"
+  description="Mon parcours, des télécommunications à l’informatique et à l’IA, mes compétences avec leurs preuves et mes formations."
+>
+  <TitrePage
+    fil={[{ texte: 'Accueil', href: '/' }, { texte: 'À propos' }]}
+    surtitre="À propos"
+    titre="Bonjour, je suis Freddy"
+    chapeau={'Formé aux télécommunications, j’ai ensuite étudié les mathématiques, l’informatique et la statistique appliquée, jusqu’au machine learning et à l’intelligence artificielle. Mon objectif : mettre ces outils au service des télécoms.'}
+  />
+</Base>

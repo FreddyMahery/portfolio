@@ -1,0 +1,10 @@
+---
+// Logo fMN intégré en SVG : sa couleur suit la propriété CSS color.
+import complet from '../assets/logo/logo-fmn-renforce.svg?raw';
+
+const svg = complet
+  .replace(/ role="img" aria-label="[^"]*"/, '')
+  .replace('<svg ', '<svg class="logo" aria-hidden="true" focusable="false" ');
+---
+
+<Fragment set:html={svg} />

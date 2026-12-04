@@ -1,0 +1,20 @@
+---
+import Base from '../layouts/Base.astro';
+import TitrePage from '../components/TitrePage.astro';
+import '../styles/pages/accueil.css';
+---
+
+<Base
+  titre="Freddy MAHERY NOMENA · IA et télécommunications"
+  description="Portfolio de Freddy MAHERY NOMENA&nbsp;: télécommunications, réseaux, systèmes et IA. Projets, parcours et recherche d’un stage de mémoire à Madagascar."
+>
+  <TitrePage
+    affiche
+    surtitre="Télécommunications · Informatique · IA"
+    titre="L’informatique et l’IA au service des télécommunications"
+    chapeau="J’ai commencé par les télécommunications, puis j’ai étudié l’informatique, la statistique appliquée et l’intelligence artificielle. Je veux maintenant mettre ces connaissances au service des réseaux, des télécoms et des systèmes."
+  >
+    <p><strong>Je cherche un stage de mémoire dans ces domaines, à Madagascar.</strong></p>
+    <p><a class="bouton" href="/projets.html">Voir mes projets</a></p>
+  </TitrePage>
+</Base>

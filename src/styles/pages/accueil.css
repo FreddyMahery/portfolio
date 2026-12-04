@@ -1,0 +1,9 @@
+/* Styles propres à la page « Accueil ». Les styles communs sont dans global.css. */
+
+/* « télécommunications » doit tenir sur une ligne dès 320 px de large. */
+.titre-page--affiche h1 {
+  max-width: var(--largeur-lecture);
+  font-size: var(--taille-affiche);
+  line-height: var(--interligne-affiche);
+  letter-spacing: var(--interlettre-affiche);
+}

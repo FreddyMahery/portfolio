@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import TitrePage from '../components/TitrePage.astro';
+import '../styles/pages/introuvable.css';
+---
+
+<Base titre="Page introuvable · Freddy MAHERY NOMENA" noindex>
+  <TitrePage
+    surtitre="Erreur 404"
+    titre="Destination injoignable"
+    chapeau="La page demandée n’existe pas ou a changé d’adresse."
+  >
+    <p><a class="bouton" href="/">Retour à l’accueil</a></p>
+    <p><a href="/projets.html">Voir les projets →</a></p>
+  </TitrePage>
+</Base>
