@@ -1,0 +1,123 @@
+---
+// Frise du parcours (cahier v3, 7.1 et 7.2).
+// - « courte » (accueil) : une colonne, du point de départ à la prochaine étape (point plein).
+// - « pistes » (À propos) : une seule liste triée par année de début, chaque étape portant l’étiquette de sa piste ;
+//   à partir de 64 rem, deux colonnes (Télécoms à gauche, Université à droite) et l’étape finale en bas.
+//   L’ordre du code reste chronologique ; seule la disposition change (aucun élément focalisable dedans).
+import { fr } from '../lib/typo.js';
+
+interface Etape {
+  repere: string; // « Point de départ » ou « 2021 »
+  titre: string;
+  lieu?: string;
+  detail?: string;
+  piste?: 'telecoms' | 'universite' | 'les-deux';
+  finale?: boolean;
+}
+interface Props {
+  etapes: Etape[];
+  variante?: 'courte' | 'pistes';
+  titres?: 'h3' | 'p';
+}
+const { etapes, variante = 'courte', titres = 'p' } = Astro.props;
+const Titre = titres;
+const pistes = { telecoms: 'Télécoms', universite: 'Université', 'les-deux': 'Les deux' };
+---
+
+{variante === 'pistes' && (
+  <div class="frise__entetes" aria-hidden="true">
+    <p class="frise__entete">Télécoms · CNTEMAD et stage</p>
+    <p class="frise__entete">Université d’Antananarivo</p>
+  </div>
+)}
+<ol class:list={['frise', `frise--${variante}`]}>
+  {etapes.map((etape) => (
+    <li class:list={['frise__etape', etape.piste && `frise__etape--${etape.piste}`, { 'frise__etape--finale': etape.finale }]}>
+      <p class="frise__repere">
+        {etape.piste && etape.piste !== 'les-deux' && <span class="frise__piste">{pistes[etape.piste]} · </span>}
+        {fr(etape.repere)}
+      </p>
+      <Titre class="frise__titre">{fr(etape.titre)}</Titre>
+      {etape.lieu && <p class="frise__lieu">{fr(etape.lieu)}</p>}
+      {etape.detail && <p class="frise__detail">{fr(etape.detail)}</p>}
+    </li>
+  ))}
+</ol>
+
+<style>
+  .frise {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .frise__etape {
+    position: relative;
+    padding: 0 0 var(--espace-16) var(--espace-24);
+    border-left: var(--trait-bordure) solid var(--bordure);
+    margin-left: var(--espace-8);
+  }
+
+  .frise__etape:last-child {
+    border-left-color: transparent;
+    padding-bottom: 0;
+  }
+
+  /* Point de l’étape : creux, plein pour la prochaine étape */
+  .frise__etape::before {
+    content: "";
+    position: absolute;
+    top: var(--espace-4);
+    left: calc(-1 * var(--taille-point) / 2 - var(--trait-bordure) / 2);
+    width: var(--taille-point);
+    height: var(--taille-point);
+    border: var(--trait-bordure) solid var(--principale);
+    border-radius: var(--rayon-pilule);
+    background: var(--fond);
+  }
+
+  .frise__etape--finale::before {
+    background: var(--principale);
+  }
+
+  .frise__repere {
+    margin: 0 0 var(--espace-4);
+    font-family: var(--police-code);
+    font-size: var(--taille-code);
+    line-height: var(--interligne-petit);
+    text-transform: uppercase;
+    letter-spacing: var(--interlettre-surtitre);
+    color: var(--principale);
+  }
+
+  .frise__piste {
+    color: var(--secondaire);
+  }
+
+  .frise__titre {
+    margin: 0 0 var(--espace-4);
+    font-size: var(--taille-corps);
+    font-weight: var(--graisse-forte);
+    line-height: var(--interligne-sous-titre);
+  }
+
+  .frise__lieu,
+  .frise__detail {
+    margin: 0;
+    font-size: var(--taille-petit);
+    line-height: var(--interligne-petit);
+    color: var(--secondaire);
+  }
+
+  .frise__lieu {
+    color: var(--texte);
+  }
+
+  @media (min-width: 48rem) {
+    .frise__etape {
+      padding: 0 0 var(--espace-24) var(--espace-32);
+    }
+  }
+
+  /* Variante « pistes » (deux colonnes à partir de 64 rem) : styles dans pages/a-propos.css, seule page qui l’utilise. */
+</style>

@@ -1,0 +1,48 @@
+---
+// Chiffre clé (registre 4.3) : la valeur, puis son libellé. Élément d’une liste « chiffres ».
+import { fr } from '../lib/typo.js';
+
+interface Props {
+  valeur: string;
+  libelle: string;
+}
+const { valeur, libelle } = Astro.props;
+// M07 : seuls les entiers comptent (jamais un rang comme « 2e », ni un pourcentage).
+const entier = /^\d+$/.test(valeur);
+---
+
+<li class="chiffre">
+  <span class="chiffre__valeur">
+    {entier ? (
+      <>
+        <span class="visuellement-cache">{valeur}</span>
+        <span class="chiffre__compteur" aria-hidden="true" data-valeur={valeur}>{valeur}</span>
+      </>
+    ) : fr(valeur)}
+  </span>
+  <span class="chiffre__libelle">{fr(libelle)}</span>
+</li>
+
+<style>
+  .chiffre {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-4);
+    padding: var(--espace-16);
+    border-radius: var(--rayon-moyen);
+    background: var(--accent-doux);
+  }
+
+  .chiffre__valeur {
+    font-size: var(--taille-chiffre);
+    font-weight: var(--graisse-forte);
+    line-height: var(--interligne-titre);
+    color: var(--principale);
+  }
+
+  .chiffre__libelle {
+    font-size: var(--taille-petit);
+    line-height: var(--interligne-petit);
+    color: var(--texte);
+  }
+</style>

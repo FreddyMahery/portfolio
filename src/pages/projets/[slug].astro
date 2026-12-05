@@ -1,22 +1,232 @@
 ---
-import { getCollection } from 'astro:content';
+// Modèle commun des pages projet (cahier v3, 7.5). Un bloc sans contenu n’est pas affiché.
+// Seuls les projets publiés sont construits (brouillons : AFFICHER_BROUILLONS=1, hors production).
 import Base from '../../layouts/Base.astro';
+import Badge from '../../components/Badge.astro';
+import BandeauAppel from '../../components/BandeauAppel.astro';
+import Chiffre from '../../components/Chiffre.astro';
+import Encadre from '../../components/Encadre.astro';
+import Etiquettes from '../../components/Etiquettes.astro';
+import Fiche from '../../components/Fiche.astro';
+import Flux from '../../components/Flux.astro';
+import Icone from '../../components/Icone.astro';
+import NavProjet from '../../components/NavProjet.astro';
+import SchemaOspf from '../../components/SchemaOspf.astro';
+import Tableau from '../../components/Tableau.astro';
 import TitrePage from '../../components/TitrePage.astro';
+import { adresseProjet, projetsVisibles } from '../../lib/projets.js';
+import { fr } from '../../lib/typo.js';
 import '../../styles/pages/projet.css';
 
 export async function getStaticPaths() {
-  const projets = await getCollection('projets');
-  return projets.map((projet) => ({ params: { slug: projet.id }, props: { projet } }));
+  const visibles = await projetsVisibles();
+  // Navigation en boucle parmi les projets techniques construits ; « Ce portfolio » n’y entre pas.
+  const projets = visibles.filter((projet) => projet.data.couche !== 'methode');
+  return visibles.map((projet) => {
+    const i = projets.indexOf(projet);
+    const boucle = i >= 0 && projets.length > 1;
+    return {
+      params: { slug: projet.id },
+      props: {
+        projet,
+        precedent: boucle ? projets[(i - 1 + projets.length) % projets.length] : undefined,
+        suivant: boucle ? projets[(i + 1) % projets.length] : undefined,
+      },
+    };
+  });
 }
 
-const { titre, titreOnglet, nomCourt, description, surtitre, resume } = Astro.props.projet.data;
+const { projet, precedent, suivant } = Astro.props;
+const d = projet.data;
+const lienNav = (p) => (p ? { href: adresseProjet(p), titre: p.data.titreNav } : undefined);
+const liensPublics = d.liens.filter((lien) => lien.public);
+const architecture = d.architecture;
 ---
 
-<Base actif="projets" titre={`${titreOnglet} · Freddy MAHERY NOMENA`} description={description}>
-  <TitrePage
-    fil={[{ texte: 'Accueil', href: '/' }, { texte: 'Projets', href: '/projets.html' }, { texte: nomCourt }]}
-    surtitre={surtitre}
-    titre={titre}
-    chapeau={resume}
-  />
+<Base titre={`${d.titreOnglet} · Freddy MAHERY NOMENA`} description={d.description} actif="projets" brouillon={!d.publie}>
+  <div class="section section--titre">
+    <div class="conteneur projet-entete">
+      <div>
+        <TitrePage
+          nu
+          fil={[{ texte: 'Accueil', href: '/' }, { texte: 'Projets', href: '/projets.html' }, { texte: d.nomCourt }]}
+          surtitre={d.surtitre}
+          titre={d.titre}
+          chapeau={d.resume}
+        />
+        <div class="projet-entete__preuves">
+          <Badge preuve={d.preuve} />
+        </div>
+        <Etiquettes pilier={d.etiquettes.pilier} techniques={d.etiquettes.techniques} />
+        <Fiche lignes={d.fiche} />
+      </div>
+      {d.chiffres.length > 0 && (
+        <section class="projet-entete__chiffres" aria-labelledby="titre-chiffres">
+          <h2 id="titre-chiffres">En chiffres</h2>
+          <ul class="chiffres">
+            {d.chiffres.map((chiffre) => <Chiffre valeur={chiffre.valeur} libelle={chiffre.libelle} />)}
+          </ul>
+        </section>
+      )}
+    </div>
+  </div>
+
+  {(d.probleme || d.role) && (
+    <div class="section">
+      <div class="conteneur paire">
+        {d.probleme && (
+          <section class="projet-bloc" aria-labelledby="titre-probleme">
+            <h2 id="titre-probleme">Le problème</h2>
+            <p>{fr(d.probleme)}</p>
+          </section>
+        )}
+        {d.role && (
+          <section class="projet-bloc" aria-labelledby="titre-role">
+            <h2 id="titre-role">Mon rôle</h2>
+            <p>{fr(d.role)}</p>
+          </section>
+        )}
+      </div>
+    </div>
+  )}
+
+  {architecture && (
+    <section class="section section--surface" aria-labelledby="titre-architecture">
+      <div class="conteneur">
+        <h2 id="titre-architecture">Architecture</h2>
+        {architecture.forme === 'ospf' ? (
+          <>
+            <SchemaOspf>
+              <figcaption>
+                {fr(architecture.legende)}{' '}
+                <a href="/schemas/reseau-ospf.svg">Ouvrir le schéma en grand</a>
+              </figcaption>
+            </SchemaOspf>
+            <ul class="zones">
+              {architecture.zones.map((zone) => (
+                <li class="zones__zone">
+                  <span class="zones__nom">{fr(zone.zone)}</span>
+                  <span class="zones__detail">{fr(zone.detail)}</span>
+                </li>
+              ))}
+            </ul>
+          </>
+        ) : (
+          <Flux
+            forme={architecture.forme}
+            boites={architecture.boites}
+            branches={architecture.branches}
+            autour={architecture.autour}
+            legende={architecture.legende}
+          />
+        )}
+      </div>
+    </section>
+  )}
+
+  {d.demarche.length > 0 && (
+    <section class="section" aria-labelledby="titre-demarche">
+      <div class="conteneur">
+        <h2 id="titre-demarche">Démarche</h2>
+        <ol class="demarche">
+          {d.demarche.map((etape) => (
+            <li class="demarche__etape">
+              <h3 class="demarche__titre">{fr(etape.titre)}</h3>
+              {etape.texte && <p class="demarche__texte">{fr(etape.texte)}</p>}
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  )}
+
+  {d.resultats && (
+    <section class="section section--surface" aria-labelledby="titre-resultats">
+      <div class="conteneur">
+        <h2 id="titre-resultats">Résultats</h2>
+        {d.resultats.lignes.length > 0 && (
+          <Tableau
+            id="legende-resultats"
+            legende={d.resultats.legende ?? 'Résultats'}
+            colonnes={d.resultats.colonnes}
+            lignes={d.resultats.lignes}
+          />
+        )}
+        {d.resultats.note && <p class="note-resultats">{fr(d.resultats.note)}</p>}
+      </div>
+    </section>
+  )}
+
+  {(d.captures.length > 0 || d.photos.length > 0) && (
+    <section class="section" aria-labelledby="titre-images">
+      <div class="conteneur">
+        <h2 id="titre-images">{d.photos.length > 0 ? 'Photos' : 'Captures'}</h2>
+        <div class="galerie">
+          {[...d.captures, ...d.photos].map((image) => (
+            <figure class="galerie__figure">
+              <a href={image.image}>
+                <img src={image.image} alt={image.alt} width={image.largeur} height={image.hauteur} loading="lazy" decoding="async">
+              </a>
+              <figcaption>
+                {fr(image.legende)}
+                {'credit' in image && <span class="galerie__credit"> {fr(image.credit)}</span>}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {(d.limites || d.exploitation) && (
+    <div class="section">
+      <div class="conteneur paire">
+        {d.limites && (
+          <Encadre titre="Limites" variante="limite" niveau="h2">
+            <p>{fr(d.limites)}</p>
+          </Encadre>
+        )}
+        {d.exploitation && (
+          <Encadre titre="Lien avec l’exploitation des réseaux" variante="exploitation" niveau="h2">
+            <p>{fr(d.exploitation)}</p>
+          </Encadre>
+        )}
+      </div>
+    </div>
+  )}
+
+  {(d.appris.length > 0 || liensPublics.length > 0) && (
+    <div class="section section--surface">
+      <div class="conteneur paire">
+        {d.appris.length > 0 && (
+          <section class="projet-bloc" aria-labelledby="titre-appris">
+            <h2 id="titre-appris">Ce que j’ai appris</h2>
+            <ul class="liste-coches">
+              {d.appris.map((point) => (
+                <li class="liste-coches__element"><Icone nom="coche" />{fr(point)}</li>
+              ))}
+            </ul>
+          </section>
+        )}
+        {liensPublics.length > 0 && (
+          <section class="projet-bloc" aria-labelledby="titre-liens">
+            <h2 id="titre-liens">Liens</h2>
+            <ul class="liens-projet">
+              {liensPublics.map((lien) => <li><a href={lien.href}>{fr(lien.texte)}</a></li>)}
+            </ul>
+          </section>
+        )}
+      </div>
+    </div>
+  )}
+
+  {(precedent || suivant) && (
+    <div class="section">
+      <div class="conteneur">
+        <NavProjet precedent={lienNav(precedent)} suivant={lienNav(suivant)} />
+      </div>
+    </div>
+  )}
+
+  <BandeauAppel page="projet" />
 </Base>

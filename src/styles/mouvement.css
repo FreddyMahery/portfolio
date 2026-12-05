@@ -1,6 +1,11 @@
-/* Animations CSS. Rien ne bouge si le visiteur demande à réduire les animations. */
+/*
+  Animations en CSS (cahier v3, 11.3). Principes (11.1) : le mouvement explique une structure ; seuls transform,
+  opacity et le tracé des SVG sont animés ; de 150 à 700 ms ; aucune boucle ; tout reste lisible sans animation.
+  Rien ne bouge si le visiteur demande à réduire les animations : tout est dans « no-preference ».
+  Les animations au défilement (M03, M04, M06, M07, M08, M15) sont dans src/scripts/animations.js (GSAP).
+*/
 @media (prefers-reduced-motion: no-preference) {
-  /* M01 : fondu entre les pages */
+  /* M01 : fondu entre les pages ; l’en-tête reste en place */
   @view-transition {
     navigation: auto;
   }
@@ -9,15 +14,251 @@
     view-transition-name: entete;
   }
 
-  /* M10 : boutons */
+  /* M10 : boutons, teinte au survol, échelle à l’appui */
   .bouton {
     transition:
       background-color var(--duree-rapide),
+      border-color var(--duree-rapide),
       color var(--duree-rapide),
       transform var(--duree-instant);
   }
 
   .bouton:active {
     transform: scale(var(--echelle-appui));
+  }
+
+  /* M02 : accroche ; le titre glisse de 12 px sans jamais être masqué, le reste apparaît en échelonné */
+  @keyframes glisse-titre {
+    from {
+      transform: translateY(var(--glissement-titre));
+    }
+  }
+
+  @keyframes apparait {
+    from {
+      opacity: 0;
+      transform: translateY(var(--decalage));
+    }
+  }
+
+  .accroche h1 {
+    animation: glisse-titre var(--duree-lente) var(--courbe-sortie) both;
+  }
+
+  .accroche .surtitre,
+  .accroche .chapeau,
+  .accroche .accroche__forte,
+  .accroche .groupe-boutons,
+  .accroche .ligne-technique {
+    animation: apparait var(--duree-lente) var(--courbe-sortie) both;
+  }
+
+  .accroche .surtitre {
+    animation-delay: calc(1 * var(--echelonnement));
+  }
+
+  .accroche .chapeau {
+    animation-delay: calc(2 * var(--echelonnement));
+  }
+
+  .accroche .accroche__forte {
+    animation-delay: calc(3 * var(--echelonnement));
+  }
+
+  .accroche .groupe-boutons {
+    animation-delay: calc(4 * var(--echelonnement));
+  }
+
+  .accroche .ligne-technique {
+    animation-delay: calc(5 * var(--echelonnement));
+  }
+
+  /* M09 : cartes ; la carte se soulève de 4 px, la flèche du lien avance */
+  .couche,
+  .distinction,
+  .nav-projet__lien,
+  .carte {
+    transition: transform var(--duree-normale) var(--courbe-sortie);
+  }
+
+  .couche--lien:hover,
+  .couche--lien:focus-within,
+  .nav-projet__lien:hover,
+  .nav-projet__lien:focus-visible,
+  .distinction:has(.lien-fleche:hover),
+  .distinction:focus-within {
+    transform: translateY(var(--soulevement));
+  }
+
+  .lien-fleche__fleche {
+    transition: transform var(--duree-rapide) var(--courbe-sortie);
+  }
+
+  .lien-fleche:hover .lien-fleche__fleche,
+  .lien-fleche:focus-visible .lien-fleche__fleche {
+    transform: translateX(var(--avance-fleche));
+  }
+
+  /* M12 : page 404 ; les lignes du traceroute s’affichent une à une */
+  .traceroute__ligne {
+    animation: apparait-ligne var(--duree-rapide) steps(1, end) both;
+  }
+
+  .traceroute__ligne:nth-child(2) {
+    animation-delay: calc(4 * var(--duree-rapide));
+  }
+
+  .traceroute__ligne:nth-child(3) {
+    animation-delay: calc(8 * var(--duree-rapide));
+  }
+
+  .traceroute__ligne:nth-child(4) {
+    animation-delay: calc(12 * var(--duree-rapide));
+  }
+
+  @keyframes apparait-ligne {
+    from {
+      opacity: 0;
+    }
+  }
+
+  /* M13 : formulaire ; bordure plus épaisse au focus (sans changer la mise en page), aucune secousse */
+  .champ__saisie {
+    transition:
+      border-color var(--duree-rapide),
+      box-shadow var(--duree-rapide);
+  }
+
+  .champ__saisie:focus-visible {
+    box-shadow: inset 0 0 0 var(--trait-fin) var(--principale);
+  }
+
+  /* M14 : page Merci ; la coche se dessine */
+  .merci__coche path {
+    stroke-dasharray: 16;
+    animation: dessine var(--duree-scene) var(--courbe-sortie) var(--duree-rapide) both;
+  }
+
+  @keyframes dessine {
+    from {
+      stroke-dashoffset: 16;
+    }
+
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  /* M05 : frises ; la ligne se remplit au défilement, chaque point s’allume ; les étapes restent visibles.
+     Sans prise en charge de animation-timeline, la ligne est pleine. */
+  @supports (animation-timeline: view()) {
+    .frise__etape::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: calc(-1 * var(--trait-bordure));
+      border-left: var(--trait-bordure) solid var(--principale);
+      transform-origin: top;
+      animation: remplit linear both;
+      animation-timeline: view();
+      animation-range: entry 60% cover 50%;
+    }
+
+    .frise__etape:last-child::after {
+      content: none;
+    }
+
+    .frise__etape::before {
+      animation: allume linear both;
+      animation-timeline: view();
+      animation-range: entry 80% cover 40%;
+    }
+
+    @keyframes remplit {
+      from {
+        transform: scaleY(0);
+      }
+    }
+
+    @keyframes allume {
+      from {
+        background-color: var(--fond);
+      }
+
+      to {
+        background-color: var(--principale);
+      }
+    }
+  }
+
+  /* M11 : en-tête collant ; ombre légère et logo réduit (48 → 40 px) au défilement,
+     seulement à partir de 48 rem de large et 32 rem de haut */
+  @supports (animation-timeline: scroll()) {
+    @media (min-width: 48rem) and (min-height: 32rem) {
+      .entete {
+        animation: ombre-entete linear both;
+        animation-timeline: scroll();
+        animation-range: 0 var(--espace-64);
+      }
+
+      .entete .logo {
+        transform-origin: left center;
+        animation: reduit-logo linear both;
+        animation-timeline: scroll();
+        animation-range: 0 var(--espace-64);
+      }
+
+      @keyframes ombre-entete {
+        from {
+          box-shadow: none;
+        }
+
+        to {
+          box-shadow: var(--ombre-entete);
+        }
+      }
+
+      @keyframes reduit-logo {
+        to {
+          transform: scale(0.833);
+        }
+      }
+    }
+  }
+}
+
+/*
+  M04, M06, M15 : apparition au défilement. Le script (animations.js) pose la classe .apparait seulement sur les blocs
+  situés sous le premier écran, puis .est-visible quand ils entrent dans l’écran. Cette règle ne vaut qu’à l’écran :
+  à l’impression, tout est visible (11.4), sans !important.
+*/
+@media screen and (prefers-reduced-motion: no-preference) {
+  .apparait {
+    transition:
+      opacity var(--duree-lente) var(--courbe-sortie),
+      transform var(--duree-lente) var(--courbe-sortie);
+    transition-delay: calc(var(--rang, 0) * var(--echelonnement));
+  }
+
+  .apparait:not(.est-visible) {
+    opacity: 0;
+    transform: translateY(var(--decalage));
+  }
+
+  /* M06 : les couches s’empilent de bas en haut, 80 ms d’écart */
+  .couches > .apparait,
+  .projets__couches > .apparait {
+    transition-delay: calc(var(--rang, 0) * var(--echelonnement-couches));
+  }
+
+  /* M04 : les traits entre les nœuds du parcours se tracent après l’apparition du nœud */
+  .noeud::after {
+    transition: transform var(--duree-scene) var(--courbe-standard);
+    transition-delay: calc(var(--rang, 0) * var(--echelonnement) + var(--duree-normale));
+  }
+
+  .noeud.apparait:not(.est-visible)::after {
+    transform: scale(0);
   }
 }

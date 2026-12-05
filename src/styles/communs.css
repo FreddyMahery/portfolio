@@ -1,8 +1,13 @@
-/* Classes réutilisées par plusieurs pages et composants */
+/*
+  Classes réutilisées par plusieurs pages et composants (cahier v3, 8.6).
+  Le style propre à un composant reste dans son fichier .astro.
+*/
+
+/* Accessibilité */
 .evitement {
   position: absolute;
   left: -999rem;
-  z-index: 1;
+  z-index: 20;
   padding: var(--espace-8) var(--espace-16);
   background: var(--fond);
 }
@@ -12,13 +17,34 @@
   left: var(--espace-8);
 }
 
+.visuellement-cache {
+  position: absolute;
+  width: var(--taille-masquee);
+  height: var(--taille-masquee);
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Textes */
 .surtitre {
   margin: 0 0 var(--espace-12);
   font-family: var(--police-code);
   font-size: var(--taille-code);
+  line-height: var(--interligne-petit);
   letter-spacing: var(--interlettre-surtitre);
   text-transform: uppercase;
   color: var(--principale);
+}
+
+/* Trait de 24 px devant le surtitre ; le texte passe à la ligne s’il le faut (F9). */
+.surtitre::before {
+  content: "";
+  display: inline-block;
+  width: var(--espace-24);
+  margin-right: var(--espace-8);
+  border-top: var(--trait-bordure) solid currentColor;
+  vertical-align: middle;
 }
 
 .chapeau {
@@ -27,6 +53,75 @@
   color: var(--secondaire);
 }
 
+.texte-lecture {
+  max-width: var(--largeur-lecture);
+}
+
+.texte-secondaire {
+  color: var(--secondaire);
+}
+
+.texte-petit {
+  font-size: var(--taille-petit);
+  line-height: var(--interligne-petit);
+}
+
+.ligne-technique {
+  font-family: var(--police-code);
+  font-size: var(--taille-code);
+  line-height: var(--interligne-petit);
+  color: var(--secondaire);
+}
+
+.lien-long {
+  overflow-wrap: anywhere;
+}
+
+/* En-tête de page : le titre se calcule sur la largeur de ce bloc (unité cqi) */
+.titre-page {
+  container-type: inline-size;
+}
+
+.titre-page--centre {
+  text-align: center;
+}
+
+.titre-page--centre .chapeau {
+  margin-inline: auto;
+}
+
+.titre-page--affiche h1 {
+  max-width: var(--largeur-lecture);
+  font-size: var(--taille-affiche);
+  line-height: var(--interligne-affiche);
+  letter-spacing: var(--interlettre-affiche);
+}
+
+.section--titre {
+  padding-bottom: 0;
+}
+
+/* En-tête d’une section */
+.titre-section {
+  max-width: var(--largeur-lecture);
+  margin-bottom: var(--espace-32);
+}
+
+.titre-section h2 {
+  margin-bottom: var(--espace-8);
+}
+
+.titre-section__intro {
+  margin: 0;
+  color: var(--secondaire);
+}
+
+.titre-section--centre {
+  margin-inline: auto;
+  text-align: center;
+}
+
+/* Boutons */
 .bouton {
   display: inline-flex;
   align-items: center;
@@ -37,6 +132,8 @@
   border-radius: var(--rayon-petit);
   font: inherit;
   font-weight: var(--graisse-forte);
+  line-height: var(--interligne-petit);
+  text-align: center;
   text-decoration: none;
   color: var(--sur-principale);
   background: var(--principale);
@@ -57,22 +154,84 @@
   color: var(--sur-principale);
 }
 
-.marque {
+/* Sur un fond « principale » (bandeau d’appel) : bouton clair, anneau de focus inverse */
+.bouton--inverse {
+  border-color: var(--sur-principale);
+  color: var(--principale);
+  background: var(--sur-principale);
+}
+
+.bouton--inverse:hover {
+  border-color: var(--accent-doux);
+  color: var(--principale);
+  background: var(--accent-doux);
+}
+
+/* Boutons empilés et pleine largeur si leur bloc fait moins de 30 rem */
+.groupe-boutons {
+  container-type: inline-size;
+  margin-bottom: var(--espace-16);
+}
+
+.groupe-boutons__liste {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-12);
+}
+
+@container (max-width: 30rem) {
+  .groupe-boutons__liste > .bouton {
+    flex: 1 1 100%;
+  }
+}
+
+/* Lien flèche : la flèche est décorative */
+.lien-fleche {
   display: inline-flex;
   align-items: center;
-  gap: var(--espace-12);
+  gap: var(--espace-8);
   min-height: var(--hauteur-cible);
-  color: var(--principale); /* le logo suit cette couleur (currentColor), donc le thème sombre */
+  font-weight: var(--graisse-forte);
+  color: var(--principale);
   text-decoration: none;
 }
 
-.marque__nom {
-  font-weight: var(--graisse-forte);
-  color: var(--texte);
+.lien-fleche:hover {
+  text-decoration: underline;
 }
 
-/* Le logo est inséré en SVG brut : sa classe ne peut pas être limitée à un composant. */
-.logo {
-  width: auto;
-  height: var(--hauteur-logo-entete);
+.lien-fleche__fleche {
+  display: inline-block;
+}
+
+/* Icônes du système de design */
+.icone {
+  flex: none;
+  width: var(--taille-icone);
+  height: var(--taille-icone);
+  color: var(--principale);
+}
+
+/* Listes sans puces, empilées */
+.liste-nue {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Projet non publié : bandeau visible seulement quand les brouillons sont affichés (hors production) */
+.brouillon {
+  padding: var(--espace-8) var(--marge-page);
+  border-bottom: var(--trait-bordure) solid var(--principale);
+  font-size: var(--taille-petit);
+  text-align: center;
+  color: var(--texte);
+  background: var(--accent-doux);
+}
+
+.mention-brouillon {
+  font-family: var(--police-code);
+  font-size: var(--taille-code);
+  text-transform: uppercase;
+  color: var(--secondaire);
 }

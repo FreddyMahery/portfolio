@@ -5,6 +5,12 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-padding-top: var(--decalage-defilement); /* le focus ne passe jamais sous l’en-tête collant */
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
 body {
   display: flex;
   flex-direction: column;
@@ -15,7 +21,7 @@ body {
   line-height: var(--interligne-corps);
   color: var(--texte);
   background: var(--fond);
-  overflow-wrap: break-word;
+  overflow-wrap: break-word; /* filet de sécurité : un mot trop long ne fait pas déborder la page */
 }
 
 main {
@@ -29,6 +35,7 @@ h3 {
   font-weight: var(--graisse-forte);
   line-height: var(--interligne-titre);
   text-wrap: balance;
+  hyphens: manual;
 }
 
 h1 {
@@ -38,6 +45,7 @@ h1 {
 
 h2 {
   font-size: var(--taille-h2);
+  line-height: var(--interligne-h2);
 }
 
 h3 {
@@ -45,8 +53,15 @@ h3 {
   line-height: var(--interligne-sous-titre);
 }
 
-p {
+p,
+ul,
+ol,
+dl {
   margin: 0 0 var(--espace-16);
+}
+
+dd {
+  margin: 0;
 }
 
 a {
@@ -55,7 +70,7 @@ a {
 }
 
 :focus-visible {
-  outline: var(--trait-focus) solid var(--principale);
+  outline: var(--trait-focus) solid var(--anneau-focus);
   outline-offset: var(--trait-bordure);
 }
 
@@ -65,8 +80,22 @@ svg {
   height: auto;
 }
 
+img {
+  display: block;
+}
+
 code,
 pre {
   font-family: var(--police-code);
   font-size: var(--taille-code);
+}
+
+strong {
+  font-weight: var(--graisse-forte);
+}
+
+@media (forced-colors: active) {
+  :focus-visible {
+    outline-color: Highlight;
+  }
 }

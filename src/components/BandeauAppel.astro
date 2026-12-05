@@ -1,0 +1,102 @@
+---
+// Bandeau d’appel (cahier v3, 6.5) : fond « principale », bouton inverse, anneau de focus inverse.
+// Pas de bandeau sur Contact, Merci, Mentions légales et 404.
+import { cv } from '../data/site.js';
+import { fr } from '../lib/typo.js';
+
+const textes = {
+  accueil: {
+    titre: 'Un sujet de stage en réseaux, télécoms ou systèmes ?',
+    phrase: 'Écrivez-moi pour en parler.',
+    bouton: 'M’écrire',
+  },
+  'a-propos': {
+    titre: 'Vous avez un sujet en réseaux, télécoms ou systèmes ?',
+    phrase: 'Je cherche un stage de mémoire où mettre l’informatique et l’IA au service de vos réseaux.',
+    bouton: 'M’écrire',
+  },
+  stage: {
+    titre: 'Votre entreprise a un problème réseau à résoudre ?',
+    phrase: 'Construisons ensemble un sujet de mémoire utile pour vous.',
+    bouton: 'Proposer un sujet',
+  },
+  projets: {
+    titre: 'Un projet vous intéresse ?',
+    phrase: 'Je peux le présenter en détail lors d’un entretien.',
+    bouton: 'M’écrire',
+  },
+  projet: {
+    titre: 'Ce projet vous parle ?',
+    phrase: 'Parlons de ce que je pourrais apporter à votre équipe réseau ou système.',
+    bouton: 'M’écrire',
+  },
+};
+
+interface Props {
+  page: keyof typeof textes;
+}
+const texte = textes[Astro.props.page];
+---
+
+<section class="bandeau" aria-labelledby="bandeau-titre">
+  <div class="conteneur bandeau__interieur">
+    <h2 class="bandeau__titre" id="bandeau-titre">{fr(texte.titre)}</h2>
+    <p class="bandeau__phrase">{fr(texte.phrase)}</p>
+    <div class="bandeau__actions">
+      <a class="bouton bouton--inverse" href="/contact.html">{texte.bouton}</a>
+      {cv.disponible && <a class="bandeau__lien" href={cv.chemin}>Télécharger le CV (PDF)</a>}
+    </div>
+  </div>
+</section>
+
+<style>
+  .bandeau {
+    --anneau-focus: var(--anneau-focus-inverse);
+    padding-block: var(--espace-48);
+    text-align: center;
+    color: var(--sur-principale);
+    background: var(--principale);
+  }
+
+  .bandeau__titre {
+    max-width: var(--largeur-lecture);
+    margin-inline: auto;
+  }
+
+  .bandeau__phrase {
+    max-width: var(--largeur-lecture);
+    margin: 0 auto var(--espace-24);
+    font-size: var(--taille-grand);
+  }
+
+  .bandeau__actions {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--espace-12);
+  }
+
+  .bandeau__lien {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--hauteur-cible);
+    font-weight: var(--graisse-forte);
+    color: var(--sur-principale);
+  }
+
+  .bandeau :global(:focus-visible) {
+    outline-color: var(--anneau-focus-inverse);
+  }
+
+  @media (min-width: 48rem) {
+    .bandeau {
+      padding-block: var(--espace-64);
+    }
+
+    .bandeau__actions {
+      flex-direction: row;
+      justify-content: center;
+      gap: var(--espace-24);
+    }
+  }
+</style>

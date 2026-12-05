@@ -1,0 +1,74 @@
+---
+// Navigation entre projets publiés : précédent et suivant, en boucle (cahier v3, 7.6 à 7.9).
+import { fr } from '../lib/typo.js';
+
+interface Lien {
+  href: string;
+  titre: string;
+}
+interface Props {
+  precedent?: Lien;
+  suivant?: Lien;
+}
+const { precedent, suivant } = Astro.props;
+---
+
+{(precedent || suivant) && (
+  <nav class="nav-projet" aria-label="Autres projets">
+    {precedent && (
+      <a class="nav-projet__lien" href={precedent.href} rel="prev">
+        <span class="nav-projet__sens"><span aria-hidden="true">← </span>Projet précédent</span>
+        <span class="nav-projet__titre">{fr(precedent.titre)}</span>
+      </a>
+    )}
+    {suivant && (
+      <a class="nav-projet__lien nav-projet__lien--suivant" href={suivant.href} rel="next">
+        <span class="nav-projet__sens">Projet suivant<span aria-hidden="true"> →</span></span>
+        <span class="nav-projet__titre">{fr(suivant.titre)}</span>
+      </a>
+    )}
+  </nav>
+)}
+
+<style>
+  .nav-projet {
+    display: grid;
+    gap: var(--espace-16);
+  }
+
+  .nav-projet__lien {
+    display: grid;
+    gap: var(--espace-4);
+    padding: var(--espace-16) var(--espace-24);
+    border: var(--trait-fin) solid var(--bordure);
+    border-radius: var(--rayon-moyen);
+    text-decoration: none;
+    color: var(--texte);
+    background: var(--fond);
+  }
+
+  .nav-projet__lien:hover {
+    border-color: var(--principale);
+  }
+
+  .nav-projet__sens {
+    font-family: var(--police-code);
+    font-size: var(--taille-code);
+    color: var(--principale);
+  }
+
+  .nav-projet__titre {
+    font-weight: var(--graisse-forte);
+  }
+
+  @media (min-width: 48rem) {
+    .nav-projet {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .nav-projet__lien--suivant {
+      grid-column: 2;
+      text-align: right;
+    }
+  }
+</style>

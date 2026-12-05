@@ -1,0 +1,163 @@
+---
+// Flux d’architecture en HTML (cahier v3, 7.5) : boîtes reliées par des flèches décoratives.
+// - « flux » : une chaîne (verticale, horizontale si le bloc fait au moins 56 rem) ;
+// - « branches » : une chaîne, puis une fourche vers deux boîtes (webmail, C07).
+// Le texte des boîtes est le texte équivalent du schéma : rien n’est caché aux lecteurs d’écran.
+import { fr } from '../lib/typo.js';
+
+interface Boite {
+  titre: string;
+  detail?: string;
+}
+interface Props {
+  forme: 'flux' | 'branches';
+  boites: Boite[];
+  branches?: Boite[];
+  autour?: string;
+  legende: string;
+}
+const { forme, boites, branches = [], autour, legende } = Astro.props;
+---
+
+<figure class:list={['flux', `flux--${forme}`]}>
+  <div class="flux__schema">
+    <ol class="flux__chaine">
+      {boites.map((boite) => (
+        <li class="flux__boite">
+          <strong class="flux__titre">{fr(boite.titre)}</strong>
+          {boite.detail && <span class="flux__detail">{fr(boite.detail)}</span>}
+        </li>
+      ))}
+    </ol>
+    {forme === 'branches' && branches.length > 0 && (
+      <ul class="flux__fourche">
+        {branches.map((boite) => (
+          <li class="flux__boite flux__boite--branche">
+            <strong class="flux__titre">{fr(boite.titre)}</strong>
+            {boite.detail && <span class="flux__detail">{fr(boite.detail)}</span>}
+          </li>
+        ))}
+      </ul>
+    )}
+  </div>
+  {autour && <p class="flux__autour">{fr(autour)}</p>}
+  <figcaption class="flux__legende">{fr(legende)}</figcaption>
+</figure>
+
+<style>
+  .flux {
+    container-type: inline-size;
+    margin: 0;
+  }
+
+  .flux__schema {
+    display: grid;
+    gap: var(--espace-24);
+  }
+
+  .flux__chaine,
+  .flux__fourche {
+    display: grid;
+    gap: var(--espace-24);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .flux__boite {
+    position: relative;
+    display: grid;
+    gap: var(--espace-4);
+    padding: var(--espace-12) var(--espace-16);
+    border: var(--trait-bordure) solid var(--principale);
+    border-radius: var(--rayon-moyen);
+    text-align: center;
+    background: var(--fond);
+  }
+
+  .flux__titre {
+    line-height: var(--interligne-petit);
+  }
+
+  .flux__detail {
+    font-family: var(--police-code);
+    font-size: var(--taille-code);
+    line-height: var(--interligne-petit);
+    color: var(--secondaire);
+  }
+
+  /* Flèche décorative entre deux boîtes (vers le bas), silencieuse pour les lecteurs d’écran */
+  .flux__chaine > .flux__boite + .flux__boite::before,
+  .flux__fourche > .flux__boite::before {
+    content: "↓" / "";
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    font-weight: var(--graisse-forte);
+    line-height: var(--espace-24);
+    color: var(--principale);
+  }
+
+  /* Fourche : deux boîtes côte à côte sous la chaîne */
+  .flux__fourche {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--espace-12);
+  }
+
+  .flux__autour {
+    margin: var(--espace-16) 0 0;
+    font-size: var(--taille-petit);
+    color: var(--secondaire);
+  }
+
+  .flux__legende {
+    margin-top: var(--espace-12);
+    font-size: var(--taille-petit);
+    line-height: var(--interligne-petit);
+    color: var(--secondaire);
+  }
+
+  /* Horizontal quand la place le permet */
+  @container (min-width: 56rem) {
+    .flux--flux .flux__chaine {
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
+      gap: var(--espace-32);
+    }
+
+    .flux--branches .flux__schema {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: var(--espace-32);
+      align-items: center;
+    }
+
+    .flux--branches .flux__chaine {
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
+      gap: var(--espace-32);
+    }
+
+    .flux--branches .flux__fourche {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--espace-16);
+    }
+
+    .flux--flux .flux__chaine > .flux__boite + .flux__boite::before,
+    .flux--branches .flux__chaine > .flux__boite + .flux__boite::before,
+    .flux__fourche > .flux__boite::before {
+      content: "→" / "";
+      top: 50%;
+      bottom: auto;
+      left: auto;
+      right: 100%;
+      width: var(--espace-32);
+      text-align: center;
+      transform: translateY(-50%);
+    }
+
+    .flux__fourche > .flux__boite::before {
+      width: var(--espace-32);
+    }
+  }
+</style>

@@ -1,18 +1,236 @@
 ---
+// À propos (cahier v3, 7.2, allégé selon D49) : en-tête et fiche, puis six sections numérotées.
+// Une preuve n’est affichée que si elle mène quelque part (projet publié, page présente, profil publié).
 import Base from '../layouts/Base.astro';
+import BandeauAppel from '../components/BandeauAppel.astro';
+import Carte from '../components/Carte.astro';
+import Encadre from '../components/Encadre.astro';
+import Fiche from '../components/Fiche.astro';
+import Frise from '../components/Frise.astro';
+import Icone from '../components/Icone.astro';
+import LienFleche from '../components/LienFleche.astro';
+import Pastille from '../components/Pastille.astro';
 import TitrePage from '../components/TitrePage.astro';
+import TitreSection from '../components/TitreSection.astro';
+import { competences, fiche, formations, histoire, horsCours, methode, motivation, outils, parcours } from '../data/a-propos.js';
+import { cv, nom, profils } from '../data/site.js';
+import { adresseProjet, nombreDeProjets, projetsVisibles } from '../lib/projets.js';
+import { fr } from '../lib/typo.js';
 import '../styles/pages/a-propos.css';
+
+const visibles = await projetsVisibles();
+const nombre = await nombreDeProjets();
+const github = profils.find((profil) => profil.nom === 'GitHub');
+
+/** Adresse d’une preuve, ou undefined si elle ne mène nulle part pour l’instant. */
+function adresse(preuve) {
+  if (preuve.href) return preuve.href;
+  if (preuve.projet) {
+    const projet = visibles.find((p) => p.id === preuve.projet);
+    return projet ? adresseProjet(projet) : undefined;
+  }
+  if (preuve.page === 'projets') return nombre > 0 ? '/projets.html' : undefined;
+  if (preuve.profil === 'GitHub') return github?.publie ? github.href : undefined;
+  return undefined;
+}
+const avecLiens = (preuves) =>
+  preuves.map((preuve) => ({ texte: preuve.texte, href: adresse(preuve) })).filter((preuve) => preuve.href);
+
+const cartes = competences.map((carte) => ({ ...carte, preuves: avecLiens(carte.preuves) }));
+const etapes = methode
+  .map((etape) => ({ ...etape, preuves: avecLiens(etape.preuves) }))
+  .filter((etape) => etape.preuves.length > 0);
+const prix = visibles.find((projet) => projet.id === 'photobioreacteur');
+
+// Numérotation des sections : elle suit les sections réellement présentes.
+const sections = ['histoire', 'parcours', 'competences', ...(etapes.length ? ['methode'] : []), 'formations', 'hors-cours'];
+const numero = (cle) => sections.indexOf(cle) + 1;
 ---
 
 <Base
-  actif="a-propos"
   titre="À propos · Freddy MAHERY NOMENA"
   description="Mon parcours, des télécommunications à l’informatique et à l’IA, mes compétences avec leurs preuves et mes formations."
+  actif="a-propos"
 >
-  <TitrePage
-    fil={[{ texte: 'Accueil', href: '/' }, { texte: 'À propos' }]}
-    surtitre="À propos"
-    titre="Bonjour, je suis Freddy"
-    chapeau={'Formé aux télécommunications, j’ai ensuite étudié les mathématiques, l’informatique et la statistique appliquée, jusqu’au machine learning et à l’intelligence artificielle. Mon objectif : mettre ces outils au service des télécoms.'}
-  />
+  <div class="section section--titre">
+    <div class="conteneur presentation">
+      <div class="presentation__texte">
+        <TitrePage
+          nu
+          fil={[{ texte: 'Accueil', href: '/' }, { texte: 'À propos' }]}
+          surtitre="À propos"
+          titre="Bonjour, je suis Freddy"
+          chapeau="Formé aux télécommunications, j’ai ensuite étudié les mathématiques, l’informatique et la statistique appliquée, jusqu’au machine learning et à l’intelligence artificielle. Mon objectif : mettre ces outils au service des télécoms."
+        />
+      </div>
+      <figure class="presentation__portrait">
+        <img
+          src="/img/profil/freddy-portrait-400x500.webp"
+          srcset="/img/profil/freddy-portrait-400x500.webp 400w, /img/profil/freddy-portrait-800x1000.webp 800w"
+          sizes="(min-width: 64rem) 20rem, (min-width: 48rem) 18rem, 70vw"
+          alt={`Portrait de ${nom}`}
+          width="400"
+          height="500"
+          decoding="async"
+        >
+      </figure>
+      <div class="presentation__fiche">
+        <Fiche lignes={fiche} />
+        <div class="groupe-boutons">
+          <div class="groupe-boutons__liste">
+            {cv.disponible && <a class="bouton" href={cv.chemin}>Télécharger mon CV (PDF)</a>}
+            <a class:list={['bouton', { 'bouton--secondaire': cv.disponible }]} href="/contact.html">Me contacter</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="section" aria-labelledby="titre-histoire">
+    <div class="conteneur duo">
+      <TitreSection id="titre-histoire" numero={numero('histoire')} surtitre="Mon histoire" titre="Des télécoms à l’IA, et retour aux télécoms" />
+      <div class="texte-lecture">
+        {histoire.map((paragraphe) => <p>{fr(paragraphe)}</p>)}
+        <Encadre titre="Ce qui me motive">
+          <p>{fr(motivation)}</p>
+        </Encadre>
+        <p class="a-propos__suite"><LienFleche href="/stage.html" texte="Les sujets que je propose" /></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--surface" aria-labelledby="titre-parcours" id="parcours">
+    <div class="conteneur">
+      <TitreSection
+        id="titre-parcours"
+        numero={numero('parcours')}
+        surtitre="Parcours"
+        titre="Mon parcours en détail"
+        intro="Chaque étape m’a apporté une base que j’utilise aujourd’hui."
+      />
+      <Frise etapes={parcours} variante="pistes" titres="h3" />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="titre-competences">
+    <div class="conteneur">
+      <TitreSection
+        id="titre-competences"
+        numero={numero('competences')}
+        surtitre="Compétences"
+        titre="Ce que je sais faire, avec les preuves"
+        intro="Pas de barres de niveau : chaque compétence renvoie à un projet ou à un travail que je peux présenter."
+      />
+      <ul class="grille-competences liste-nue">
+        {cartes.map((carte) => (
+          <li>
+            <Carte titre={carte.titre} texte={carte.texte} icone={carte.icone}>
+              {carte.preuves.length > 0 && (
+                <p class="preuves">
+                  <span class="preuves__etiquette">{fr('Preuves :')}</span>
+                  {carte.preuves.map((preuve, i) => (
+                    <>
+                      {i > 0 && ' · '}
+                      <a class="preuves__lien" href={preuve.href}>{fr(preuve.texte)}</a>
+                    </>
+                  ))}
+                </p>
+              )}
+            </Carte>
+          </li>
+        ))}
+      </ul>
+      <p class="ligne-technique a-propos__outils">{fr(outils)}</p>
+    </div>
+  </section>
+
+  {etapes.length > 0 && (
+    <section class="section section--surface" aria-labelledby="titre-methode">
+      <div class="conteneur">
+        <TitreSection
+          id="titre-methode"
+          numero={numero('methode')}
+          surtitre="Méthode"
+          titre="Comment je mène un projet"
+          intro="La même méthode, du réseau de 25 routeurs à ce site."
+        />
+        <ol class="methode liste-nue">
+          {etapes.map((etape, i) => (
+            <li class="methode__etape">
+              <h3 class="methode__titre">
+                <span class="methode__numero" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+                {etape.titre}
+              </h3>
+              <p class="methode__texte">{fr(etape.texte)}</p>
+              <p class="preuves">
+                <span class="preuves__etiquette">{fr(etape.preuves.length > 1 ? 'Preuves :' : 'Preuve :')}</span>
+                {etape.preuves.map((preuve, j) => (
+                  <>
+                    {j > 0 && ' · '}
+                    <a class="preuves__lien" href={preuve.href}>{fr(preuve.texte)}</a>
+                  </>
+                ))}
+              </p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+  )}
+
+  <section class:list={['section', { 'section--surface': !etapes.length }]} aria-labelledby="titre-formations">
+    <div class="conteneur">
+      <TitreSection
+        id="titre-formations"
+        numero={numero('formations')}
+        surtitre="Formations"
+        titre="Formations, expérience et attestations"
+      />
+      <div class="formations">
+        {formations.map((groupe) => (
+          <div class="formations__groupe">
+            <h3 class="formations__titre">{groupe.groupe}</h3>
+            <ul class="liste-nue formations__liste">
+              {groupe.lignes.map((ligne) => (
+                <li class="formation">
+                  <div class="formation__texte">
+                    <p class="formation__ligne">
+                      <strong class="formation__intitule">{fr(ligne.intitule)}</strong>
+                      <span class="formation__lieu">{' · '}{fr([ligne.lieu, ligne.annees].filter(Boolean).join(' · '))}</span>
+                    </p>
+                    {ligne.detail && <p class="formation__detail">{fr(ligne.detail)}</p>}
+                  </div>
+                  {ligne.pastille && <Pastille texte={ligne.pastille.texte} variante={ligne.pastille.variante} />}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <p class="texte-secondaire">Copies des diplômes et attestations disponibles sur demande.</p>
+    </div>
+  </section>
+
+  <section class:list={['section', { 'section--surface': etapes.length > 0 }]} aria-labelledby="titre-hors-cours">
+    <div class="conteneur">
+      <TitreSection
+        id="titre-hors-cours"
+        numero={numero('hors-cours')}
+        surtitre="En dehors des cours"
+        titre="Distinction, engagement et centres d’intérêt"
+      />
+      <ul class="grille-auto liste-nue">
+        <li>
+          <Carte titre={horsCours.prix.titre} texte={horsCours.prix.texte} icone="trophee">
+            {prix && <LienFleche href={adresseProjet(prix)} texte="Voir le projet" />}
+          </Carte>
+        </li>
+        {horsCours.cartes.map((carte) => (
+          <li><Carte titre={carte.titre} texte={carte.texte} icone={carte.icone} /></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <BandeauAppel page="a-propos" />
 </Base>

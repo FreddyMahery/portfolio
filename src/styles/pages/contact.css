@@ -1,1 +1,172 @@
-/* Styles propres à la page « Contact ». Les styles communs sont dans global.css. */
+/* Contact (cahier v3, 7.11 et 9.5) */
+
+.contact {
+  display: grid;
+  gap: var(--espace-48) var(--gouttiere);
+}
+
+@media (min-width: 64rem) {
+  .contact {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: start;
+  }
+}
+
+/* Formulaire : champs de toute la largeur, 40 rem au plus ; texte de 16 px au moins (pas de zoom forcé sur iPhone) */
+.formulaire {
+  display: grid;
+  gap: var(--espace-24);
+  max-width: var(--largeur-champ);
+}
+
+.formulaire__piege {
+  display: none;
+}
+
+.champ {
+  display: grid;
+  gap: var(--espace-8);
+}
+
+.champ__etiquette {
+  font-weight: var(--graisse-forte);
+}
+
+.champ__saisie {
+  width: 100%;
+  min-height: var(--hauteur-cible);
+  padding: var(--espace-8) var(--espace-12);
+  border: var(--trait-bordure) solid var(--bordure-champ);
+  border-radius: var(--rayon-petit);
+  font: inherit;
+  font-size: var(--taille-corps);
+  color: var(--texte);
+  background: var(--fond);
+}
+
+.champ__saisie--message {
+  min-height: 9rem;
+  resize: vertical;
+}
+
+.champ__saisie:focus-visible {
+  border-color: var(--principale);
+}
+
+.champ__aide {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-8);
+  margin: 0;
+  font-size: var(--taille-petit);
+  line-height: var(--interligne-petit);
+  color: var(--secondaire);
+}
+
+/* L’icône n’apparaît qu’en cas d’erreur */
+.champ__aide svg {
+  display: none;
+  flex: none;
+  width: var(--taille-icone-petite);
+  height: var(--taille-icone-petite);
+  color: currentColor;
+}
+
+.champ__saisie:user-invalid {
+  border-color: var(--erreur);
+}
+
+.champ__saisie:user-invalid + .champ__aide {
+  color: var(--erreur);
+}
+
+.champ__saisie:user-invalid + .champ__aide svg {
+  display: block;
+}
+
+.formulaire__note {
+  margin: 0;
+  font-size: var(--taille-petit);
+  line-height: var(--interligne-petit);
+  color: var(--secondaire);
+}
+
+.formulaire__envoi {
+  width: 100%;
+}
+
+@media (min-width: 48rem) {
+  .formulaire__envoi {
+    justify-self: start;
+    width: auto;
+  }
+}
+
+/* Encart « Autres moyens » */
+.encart {
+  padding: var(--espace-24);
+  border-radius: var(--rayon-grand);
+  background: var(--surface);
+}
+
+.encart__identite {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-16);
+  margin-bottom: var(--espace-24);
+}
+
+.encart__photo {
+  flex: none;
+  width: var(--taille-photo-ronde);
+  height: var(--taille-photo-ronde);
+  border: var(--trait-bordure) solid var(--principale);
+  border-radius: var(--rayon-pilule);
+  object-fit: cover;
+}
+
+/* Le nom peut tenir sur deux lignes, jamais rogné (F4) */
+.encart__nom {
+  margin: 0;
+  font-weight: var(--graisse-forte);
+}
+
+.encart__ville {
+  margin: 0;
+  font-size: var(--taille-petit);
+  color: var(--secondaire);
+}
+
+.encart__titre {
+  margin: var(--espace-16) 0 var(--espace-8);
+  font-family: var(--police-code);
+  font-size: var(--taille-code);
+  font-weight: var(--graisse-normale);
+  letter-spacing: var(--interlettre-surtitre);
+  text-transform: uppercase;
+  color: var(--secondaire);
+}
+
+.encart__liste {
+  display: grid;
+  gap: var(--espace-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.encart__liste a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--hauteur-cible);
+}
+
+.encart__etiquette {
+  display: block;
+  font-size: var(--taille-petit);
+  color: var(--secondaire);
+}
+
+.encart__texte {
+  margin: 0;
+}

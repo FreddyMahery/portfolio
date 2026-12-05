@@ -1,1 +1,31 @@
-/* Styles propres à la page « Mentions légales ». Les styles communs sont dans global.css. */
+/* Mentions légales et confidentialité (cahier v3, 7.13) : une colonne de lecture */
+.mentions {
+  max-width: var(--largeur-lecture);
+}
+
+.mentions section + section {
+  margin-top: var(--espace-32);
+}
+
+.mentions h2 {
+  font-size: var(--taille-h3);
+}
+
+.mentions__date {
+  margin: 0;
+  font-size: var(--taille-petit);
+  color: var(--secondaire);
+}
+
+.mentions__liste {
+  margin: 0;
+}
+
+.mentions__liste dt {
+  margin-top: var(--espace-12);
+  font-weight: var(--graisse-forte);
+}
+
+.mentions__liste dd {
+  margin: 0;
+}

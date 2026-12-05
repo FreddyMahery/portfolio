@@ -1,7 +1,15 @@
 ---
+// Mentions légales et confidentialité (cahier v3, 7.13). Texte proposé, à relire par Freddy ;
+// ce n’est pas un avis juridique (section 15). Les phrases conditionnelles ne sont publiées que si elles sont vraies.
 import Base from '../layouts/Base.astro';
 import TitrePage from '../components/TitrePage.astro';
+import { confidentialite, courriel, nom, ville } from '../data/site.js';
+import { projetVisible } from '../lib/projets.js';
+import { dateLongue, fr } from '../lib/typo.js';
 import '../styles/pages/confidentialite.css';
+
+const photobioreacteur = await projetVisible('photobioreacteur');
+const photosDuPrix = (photobioreacteur?.data.photos.length ?? 0) > 0;
 ---
 
 <Base
@@ -11,5 +19,76 @@ import '../styles/pages/confidentialite.css';
   <TitrePage
     fil={[{ texte: 'Accueil', href: '/' }, { texte: 'Mentions légales et confidentialité' }]}
     titre="Mentions légales et confidentialité"
-  />
+  >
+    <p class="mentions__date">
+      {fr('Dernière mise à jour :')} <time datetime={confidentialite.miseAJour}>{dateLongue(confidentialite.miseAJour)}</time>
+    </p>
+  </TitrePage>
+
+  <div class="section section--serree">
+    <div class="conteneur mentions">
+      <section aria-labelledby="titre-editeur">
+        <h2 id="titre-editeur">Éditeur</h2>
+        <p>
+          {nom}, {ville}. {fr('Contact :')}{' '}
+          {courriel ? <a class="lien-long" href={`mailto:${courriel}`}>{courriel}</a> : <a href="/contact.html">formulaire de contact</a>}.
+        </p>
+      </section>
+
+      <section aria-labelledby="titre-hebergement">
+        <h2 id="titre-hebergement">Hébergement</h2>
+        <p>Netlify, Inc., 101 2nd Street, San Francisco, CA 94105, États-Unis.</p>
+      </section>
+
+      <section aria-labelledby="titre-formulaire">
+        <h2 id="titre-formulaire">{fr('Formulaire de contact : vos données')}</h2>
+        <dl class="mentions__liste">
+          <dt>Qui les traite</dt>
+          <dd>{fr(`Moi, ${nom} (contact ci-dessus).`)}</dd>
+          <dt>Pourquoi</dt>
+          <dd>{fr('Uniquement pour répondre à votre message (stage, entretien ou question) ; aucune autre utilisation, aucune prospection, aucune cession.')}</dd>
+          <dt>Quelles données</dt>
+          <dd>{fr('Votre nom, votre adresse e-mail, l’objet et votre message ; tous les champs sont obligatoires, car sans eux je ne peux pas vous répondre.')}</dd>
+          <dt>Qui les reçoit</dt>
+          <dd>{fr('Moi seul. Les messages passent par Netlify, l’hébergeur du site, qui les conserve dans son tableau de bord, puis arrivent dans ma messagerie. Ces deux prestataires sont situés hors de Madagascar, notamment aux États-Unis : en envoyant le formulaire, vous acceptez ce transfert.')}</dd>
+          <dt>Combien de temps</dt>
+          <dd>{fr('Un an au plus après leur réception, ou moins si vous le demandez.')}</dd>
+          <dt>Vos droits</dt>
+          <dd>{fr('Vous pouvez demander l’accès à vos données, leur rectification ou leur effacement, et vous opposer à leur traitement, en m’écrivant à l’adresse ci-dessus. Ces droits sont prévus par la loi n° 2014-038 du 9 janvier 2015 sur la protection des données à caractère personnel.')}</dd>
+          <dt>Sécurité</dt>
+          <dd>
+            {fr(
+              confidentialite.doubleAuthentification
+                ? 'Le site n’est servi qu’en HTTPS ; l’accès aux messages est protégé par une double authentification.'
+                : 'Le site n’est servi qu’en HTTPS.',
+            )}
+          </dd>
+        </dl>
+      </section>
+
+      <section aria-labelledby="titre-cookies">
+        <h2 id="titre-cookies">Cookies et mesure d’audience</h2>
+        <p>Ce site n’utilise ni cookie, ni traceur, ni outil de mesure d’audience.</p>
+      </section>
+
+      <section aria-labelledby="titre-licences">
+        <h2 id="titre-licences">Propriété et licences</h2>
+        <p>
+          {fr('Code du site sous licence MIT. Textes, photos, schémas et logo : tous droits réservés. Polices Inter et JetBrains Mono : licence SIL Open Font License 1.1.')}
+          {confidentialite.gsap && ' Animations réalisées avec GSAP, licence standard gratuite.'}
+        </p>
+      </section>
+
+      <section aria-labelledby="titre-credits">
+        <h2 id="titre-credits">Crédits</h2>
+        {photosDuPrix && (
+          <p>{fr('Photos de la remise des prix du Science Hack Day Antananarivo 2023 : CIDST, publiées avec l’accord de l’équipe.')}</p>
+        )}
+        {photobioreacteur && (
+          <p>{fr('Tableau de bord du photobioréacteur adapté d’un tutoriel vidéo public (YouTube), puis personnalisé ; l’auteur n’a pas pu être retrouvé, le lien sera ajouté s’il l’est.')}</p>
+        )}
+        <p>{`Site conçu et réalisé par ${nom} avec l’aide d’un assistant d’IA (Claude, d’Anthropic).`}</p>
+      </section>
+    </div>
+  </div>
 </Base>

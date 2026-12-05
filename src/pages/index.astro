@@ -1,20 +1,149 @@
 ---
+// Accueil (cahier v3, 7.1) : Accroche → 01 Projets → 02 Stage → 03 Parcours → Bandeau (D39).
 import Base from '../layouts/Base.astro';
+import BandeauAppel from '../components/BandeauAppel.astro';
+import Couche from '../components/Couche.astro';
+import Distinction from '../components/Distinction.astro';
+import Fiche from '../components/Fiche.astro';
+import Frise from '../components/Frise.astro';
+import Icone from '../components/Icone.astro';
+import IllustrationAccueil from '../components/IllustrationAccueil.astro';
+import LienFleche from '../components/LienFleche.astro';
+import Pastille from '../components/Pastille.astro';
 import TitrePage from '../components/TitrePage.astro';
+import TitreSection from '../components/TitreSection.astro';
+import { cv, nom, rechercheStage } from '../data/site.js';
+import { coucheBase, ficheStage, friseCourte, noeuds } from '../data/accueil.js';
+import { adresseProjet, couches, distinction } from '../lib/projets.js';
+import { fr } from '../lib/typo.js';
 import '../styles/pages/accueil.css';
+
+const projets = await couches();
+const prix = await distinction();
 ---
 
 <Base
   titre="Freddy MAHERY NOMENA · IA et télécommunications"
-  description="Portfolio de Freddy MAHERY NOMENA&nbsp;: télécommunications, réseaux, systèmes et IA. Projets, parcours et recherche d’un stage de mémoire à Madagascar."
+  description="Portfolio de Freddy MAHERY NOMENA : télécommunications, réseaux, systèmes et IA. Projets, parcours et recherche d’un stage de mémoire à Madagascar."
 >
-  <TitrePage
-    affiche
-    surtitre="Télécommunications · Informatique · IA"
-    titre="L’informatique et l’IA au service des télécommunications"
-    chapeau="J’ai commencé par les télécommunications, puis j’ai étudié l’informatique, la statistique appliquée et l’intelligence artificielle. Je veux maintenant mettre ces connaissances au service des réseaux, des télécoms et des systèmes."
-  >
-    <p><strong>Je cherche un stage de mémoire dans ces domaines, à Madagascar.</strong></p>
-    <p><a class="bouton" href="/projets.html">Voir mes projets</a></p>
-  </TitrePage>
+  <div class="section section--titre">
+    <div class="conteneur accroche">
+      <TitrePage
+        nu
+        affiche
+        surtitre="Télécommunications · Informatique · IA"
+        titre="L’informatique et l’IA au service des télécommunications"
+        chapeau="Étudiant en Master 2 MISA à l’Université d’Antananarivo, je construis des outils d’informatique et d’IA pour résoudre des problèmes concrets de réseaux, de télécommunications et de systèmes."
+      >
+        <div class="accroche__identite" slot="avant">
+          <img
+            class="accroche__photo"
+            src="/img/profil/freddy-avatar-256.webp"
+            alt={`Portrait de ${nom}`}
+            width="256"
+            height="256"
+            decoding="async"
+          >
+          {rechercheStage && <Pastille variante="recherche" texte="Recherche un stage de mémoire" />}
+        </div>
+        {rechercheStage && (
+          <p class="accroche__forte"><strong>Je cherche un stage de mémoire dans ces domaines, à Madagascar.</strong></p>
+        )}
+        <div class="groupe-boutons">
+          <div class="groupe-boutons__liste">
+            <a class="bouton" href="/projets.html">Voir mes projets</a>
+            {cv.disponible && <a class="bouton bouton--secondaire" href={cv.chemin}>Télécharger le CV</a>}
+          </div>
+        </div>
+        <p class="ligne-technique">{fr('Boîte à outils : Python · scikit-learn · Linux · OSPF · Huawei eNSP · PHP')}</p>
+      </TitrePage>
+      <div class="accroche__illustration">
+        <IllustrationAccueil />
+      </div>
+    </div>
+  </div>
+
+  <section class="section section--surface" aria-labelledby="titre-projets">
+    <div class="conteneur">
+      <TitreSection
+        id="titre-projets"
+        numero={1}
+        surtitre="Projets"
+        titre="Mes projets, couche par couche"
+        intro="Comme dans un réseau, chaque couche s’appuie sur celle du dessous."
+      />
+      <ul class="couches liste-nue">
+        {projets.map((projet) => (
+          <li>
+            <Couche
+              numero={projet.data.couche}
+              domaine={projet.data.domaine}
+              titre={projet.data.titreCarte}
+              phrase={projet.data.phrase}
+              technique={projet.data.technique}
+              preuve={projet.data.preuve}
+              href={adresseProjet(projet)}
+              brouillon={!projet.data.publie}
+            />
+          </li>
+        ))}
+        <li><Couche {...coucheBase} /></li>
+      </ul>
+      {prix && (
+        <div class="accueil__distinction">
+          <Distinction
+            titre={prix.data.titreCarte}
+            phrase={prix.data.phrase}
+            preuve={prix.data.preuve}
+            href={adresseProjet(prix)}
+            brouillon={!prix.data.publie}
+          />
+        </div>
+      )}
+      <LienFleche href="/projets.html" texte="Tous les projets" />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="titre-stage">
+    <div class="conteneur duo">
+      <TitreSection
+        id="titre-stage"
+        numero={2}
+        surtitre="Stage"
+        titre="Le stage que je cherche"
+        intro="Un stage de mémoire de Master 2 MISA, dans une entreprise de réseaux, de télécoms ou de systèmes."
+      />
+      <div>
+        <Fiche lignes={ficheStage} />
+        <a class="bouton" href="/stage.html">Voir le thème proposé</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--surface" aria-labelledby="titre-parcours">
+    <div class="conteneur">
+      <TitreSection
+        id="titre-parcours"
+        numero={3}
+        surtitre="Parcours"
+        titre="Des télécoms à l’IA, puis retour aux télécoms"
+        intro="Trois domaines, un seul objectif : résoudre des problèmes de télécoms avec l’informatique."
+      />
+      <ol class="noeuds liste-nue">
+        {noeuds.map((noeud) => (
+          <li class="noeud">
+            <span class="noeud__pastille"><Icone nom={noeud.icone} /></span>
+            <h3 class="noeud__titre">{noeud.titre}</h3>
+            <p class="noeud__texte">{noeud.texte}</p>
+          </li>
+        ))}
+      </ol>
+      <div class="accueil__frise">
+        <Frise etapes={friseCourte} />
+      </div>
+      <LienFleche href="/a-propos.html#parcours" texte="Lire mon parcours complet" />
+    </div>
+  </section>
+
+  <BandeauAppel page="accueil" />
 </Base>

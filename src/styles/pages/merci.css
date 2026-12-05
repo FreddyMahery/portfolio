@@ -1,1 +1,28 @@
-/* Styles propres à la page « Merci ». Les styles communs sont dans global.css. */
+/* Merci (cahier v3, 7.12) */
+.merci {
+  text-align: center;
+}
+
+.merci .chapeau {
+  margin-inline: auto;
+}
+
+.merci__pastille {
+  display: inline-grid;
+  place-items: center;
+  width: var(--taille-noeud);
+  height: var(--taille-noeud);
+  margin-bottom: var(--espace-24);
+  border-radius: var(--rayon-pilule);
+  color: var(--sur-principale);
+  background: var(--principale);
+}
+
+.merci__coche {
+  width: var(--taille-icone);
+  height: var(--taille-icone);
+}
+
+.merci__boutons {
+  justify-content: center;
+}

@@ -1,17 +1,28 @@
 ---
-// Gabarit commun : en-tête HTML, en-tête du site, contenu et pied de page.
+// Gabarit commun : balises de l’en-tête HTML (cahier v3, 13.2), en-tête du site, contenu et pied de page.
 import '../styles/global.css';
 import Entete from '../components/Entete.astro';
 import Pied from '../components/Pied.astro';
+import { enProduction, nom, accroche } from '../data/site.js';
+import { fr } from '../lib/typo.js';
 
 interface Props {
   titre: string;
   description?: string;
   actif?: 'projets' | 'stage' | 'a-propos' | 'contact';
-  noindex?: boolean;
+  noindex?: boolean; // pages jamais indexées : Merci et 404
+  brouillon?: boolean; // projet non publié, visible seulement hors production
 }
-const { titre, description, actif, noindex = false } = Astro.props;
+const { titre, description, actif, noindex = false, brouillon = false } = Astro.props;
+
+// Adresse de la page telle qu’elle est publiée : /a-propos.html (build.format: 'file').
+const brut = Astro.url.pathname;
+const chemin = brut === '/' || brut.endsWith('.html') ? brut : `${brut.replace(/\/$/, '')}.html`;
+const canonique = new URL(chemin, Astro.site).href;
 const image = new URL('/img/partage-1200x630.jpg', Astro.site).href;
+
+// Hors production (aperçus Netlify, poste de travail), aucune page n’est indexée (S11).
+const indexable = enProduction && !noindex;
 ---
 
 <!DOCTYPE html>
@@ -19,14 +30,21 @@ const image = new URL('/img/partage-1200x630.jpg', Astro.site).href;
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{titre}</title>
-    {description && <meta name="description" content={description}>}
-    {noindex && <meta name="robots" content="noindex">}
+    <title>{fr(titre)}</title>
+    {description && <meta name="description" content={fr(description)}>}
+    {!indexable && <meta name="robots" content="noindex">}
+    {!noindex && <link rel="canonical" href={canonique}>}
     <meta property="og:type" content="website">
     <meta property="og:locale" content="fr_FR">
-    <meta property="og:title" content={titre}>
-    {description && <meta property="og:description" content={description}>}
+    <meta property="og:site_name" content={nom}>
+    <meta property="og:title" content={fr(titre)}>
+    {description && <meta property="og:description" content={fr(description)}>}
+    {!noindex && <meta property="og:url" content={canonique}>}
     <meta property="og:image" content={image}>
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content={`${nom} · ${accroche.replace(/\.$/, '')}`}>
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="/favicon.ico" sizes="32x32">
     <link rel="icon" href="/favicon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -35,10 +53,16 @@ const image = new URL('/img/partage-1200x630.jpg', Astro.site).href;
   </head>
   <body>
     <a class="evitement" href="#contenu">Aller au contenu</a>
+    {brouillon && (
+      <p class="brouillon">{fr('Brouillon : ce projet n’est pas publié. Cette page n’existe pas sur le site en ligne.')}</p>
+    )}
     <Entete actif={actif} />
     <main id="contenu">
       <slot />
     </main>
     <Pied />
+    <script>
+      import '../scripts/animations.js';
+    </script>
   </body>
 </html>

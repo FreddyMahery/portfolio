@@ -1,0 +1,67 @@
+---
+// Fiche « étiquette : valeur » (liste de définitions). Deux colonnes si son bloc fait au moins 20 rem
+// (étiquettes de 7,5 rem, puis 11 rem à partir de 32 rem) ; empilée en dessous.
+// Une ligne sans valeur est retirée (règle 4.1 : une information non confirmée n’est pas affichée).
+import { fr } from '../lib/typo.js';
+
+interface Props {
+  lignes: { etiquette: string; valeur?: string }[];
+}
+const lignes = Astro.props.lignes.filter((ligne) => ligne.valeur);
+---
+
+<div class="fiche-boite">
+  <dl class="fiche">
+    {lignes.map((ligne) => (
+      <div class="fiche__ligne">
+        <dt class="fiche__etiquette">{fr(ligne.etiquette)}</dt>
+        <dd class="fiche__valeur">{fr(ligne.valeur)}</dd>
+      </div>
+    ))}
+  </dl>
+</div>
+
+<style>
+  .fiche-boite {
+    container-type: inline-size;
+    max-width: 48rem;
+  }
+
+  .fiche {
+    margin: 0 0 var(--espace-24);
+    border-top: var(--trait-fin) solid var(--bordure);
+  }
+
+  .fiche__ligne {
+    display: grid;
+    gap: var(--espace-4);
+    padding-block: var(--espace-12);
+    border-bottom: var(--trait-fin) solid var(--bordure);
+  }
+
+  .fiche__etiquette {
+    font-family: var(--police-code);
+    font-size: var(--taille-code);
+    line-height: var(--interligne-petit);
+    color: var(--secondaire);
+  }
+
+  .fiche__valeur {
+    margin: 0;
+  }
+
+  @container (min-width: 20rem) {
+    .fiche__ligne {
+      grid-template-columns: 7.5rem minmax(0, 1fr);
+      gap: var(--espace-12);
+      align-items: baseline;
+    }
+  }
+
+  @container (min-width: 32rem) {
+    .fiche__ligne {
+      grid-template-columns: 11rem minmax(0, 1fr);
+      gap: var(--gouttiere);
+    }
+  }
+</style>

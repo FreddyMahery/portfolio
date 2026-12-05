@@ -1,3 +1,6 @@
+# En-têtes HTTP (cahier v3, 14.3). Le reste de la politique de sécurité (scripts, styles, polices, images,
+# formulaire) est écrit par Astro dans une balise meta, avec des empreintes : ne jamais ajouter ici
+# default-src ni script-src.
 /*
   Strict-Transport-Security: max-age=31536000
   Content-Security-Policy: frame-ancestors 'none'; upgrade-insecure-requests
@@ -5,3 +8,11 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
   X-Frame-Options: DENY
+  Cross-Origin-Opener-Policy: same-origin
+
+# Fichiers dont le nom change à chaque version : mis en cache un an.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable

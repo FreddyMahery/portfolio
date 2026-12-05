@@ -1,6 +1,6 @@
 /*
   Jetons du site : la seule feuille qui contient des couleurs et des valeurs en px.
-  Source : variables et styles de texte du fichier Figma.
+  Source : variables et styles de texte du fichier Figma ; cahier des charges v3, section 8.
 */
 :root {
   color-scheme: light dark;
@@ -16,6 +16,10 @@
   --bordure: #c9c9e0; /* séparateurs décoratifs seulement */
   --bordure-champ: var(--secondaire); /* contraste suffisant pour un champ */
   --accent-doux: #e0e7ff;
+  --erreur: #b3261e;
+  --anneau-focus: var(--principale);
+  --anneau-focus-inverse: var(--sur-principale); /* sur un fond « principale » */
+  --ombre-entete: 0 1px 10px rgb(27 27 47 / 0.08);
 
   /* Polices */
   --police-texte: "Inter", system-ui, sans-serif;
@@ -23,20 +27,26 @@
   --graisse-normale: 400;
   --graisse-forte: 700;
 
-  /* Tailles de texte : la valeur de départ est celle du téléphone */
-  --taille-affiche: clamp(1.5rem, 8vw, 3.5rem);
-  --taille-h1: 2rem;
+  /*
+    Tailles de texte. Les titres principaux se calculent sur la largeur de leur bloc (unité cqi) :
+    « télécommunications » mesure 9,97 em en Inter gras, donc 9,5 cqi le fait toujours tenir.
+  */
+  --taille-affiche: clamp(1.5rem, 9.5cqi, 3.5rem);
+  --taille-h1: clamp(1.5rem, 9.5cqi, 3rem);
   --taille-h2: 1.5rem;
   --taille-h3: 1.25rem;
   --taille-grand: 1.125rem;
   --taille-corps: 1rem;
   --taille-petit: 0.875rem;
   --taille-code: 0.8125rem;
+  --taille-chiffre: 2rem;
 
   /* Interlignes et interlettrages */
   --interligne-affiche: 1.1;
-  --interligne-titre: 1.2;
+  --interligne-titre: 1.15;
+  --interligne-h2: 1.25;
   --interligne-sous-titre: 1.35;
+  --interligne-petit: 1.5;
   --interligne-corps: 1.6;
   --interlettre-affiche: -0.02em;
   --interlettre-titre: -0.01em;
@@ -57,18 +67,35 @@
   --rayon-petit: 6px;
   --rayon-moyen: 10px;
   --rayon-grand: 16px;
+  --rayon-pilule: 999rem;
   --trait-fin: 1px;
   --trait-bordure: 2px;
   --trait-focus: 3px;
+  --trait-repere: 4px;
+  --taille-masquee: 1px; /* texte réservé aux lecteurs d’écran */
 
-  /* Dimensions */
+  /* Dimensions et grille (téléphone d’abord) */
   --largeur-contenu: 70rem;
   --largeur-lecture: 40rem;
+  --largeur-champ: 40rem;
   --marge-page: var(--espace-24);
+  --gouttiere: var(--espace-16);
   --espace-section: var(--espace-48);
-  --hauteur-cible: 2.75rem; /* zone tactile minimale */
+  --colonne-min: 16rem;
+  --largeur-bande: 13rem;
+  --hauteur-cible: 2.75rem; /* zone tactile minimale : 44 px */
   --hauteur-logo-entete: 2.5rem;
-  --hauteur-logo-pied: 4rem;
+  --hauteur-logo-pied: 3rem; /* 48 px sur téléphone, 64 px au-delà (cahier, 6.4 et 8.7) */
+  --hauteur-entete: 4.625rem; /* en-tête sur une ligne : logo de 48 px et marges */
+  --decalage-defilement: 0rem;
+  --taille-photo-ronde: 4.5rem;
+  --taille-icone: 2rem;
+  --taille-icone-petite: 1rem;
+  --taille-point: 0.875rem;
+  --taille-noeud: 3.5rem;
+  --largeur-portrait: 20rem;
+  --largeur-portrait-telephone: 15rem;
+  --decalage-cadre: var(--espace-16);
 
   /* Mouvement */
   --duree-instant: 100ms;
@@ -79,7 +106,11 @@
   --courbe-sortie: cubic-bezier(0.22, 1, 0.36, 1);
   --courbe-standard: cubic-bezier(0.65, 0, 0.35, 1);
   --decalage: 16px;
+  --glissement-titre: 12px;
+  --soulevement: -4px;
+  --avance-fleche: 4px;
   --echelonnement: 60ms;
+  --echelonnement-couches: 80ms;
   --echelle-appui: 0.98;
 }
 
@@ -94,14 +125,31 @@
     --sur-principale: #111122;
     --bordure: #3a3a5c;
     --accent-doux: #272943;
+    --erreur: #ffb4ab;
+    --ombre-entete: 0 1px 10px rgb(0 0 0 / 0.45);
   }
 }
 
+/* Deux points de rupture de page seulement : 48 rem et 64 rem (cahier, 8.5). */
 @media (min-width: 48rem) {
   :root {
-    --taille-h1: 3rem;
     --taille-h2: 1.75rem;
+    --marge-page: var(--espace-32);
+    --gouttiere: var(--espace-24);
     --espace-section: var(--espace-80);
     --hauteur-logo-entete: 3rem;
+    --hauteur-logo-pied: 4rem;
+  }
+}
+
+@media (min-width: 48rem) and (min-height: 32rem) {
+  :root {
+    --decalage-defilement: calc(var(--hauteur-entete) + var(--espace-8));
+  }
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --gouttiere: var(--espace-32);
   }
 }

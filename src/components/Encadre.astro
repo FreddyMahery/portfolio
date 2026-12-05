@@ -1,0 +1,41 @@
+---
+// Encadré : limite, lien avec l’exploitation, note ou motivation. Hauteur selon le contenu.
+import { fr } from '../lib/typo.js';
+
+interface Props {
+  titre?: string;
+  variante?: 'limite' | 'exploitation' | 'note';
+  niveau?: 'h2' | 'h3';
+}
+const { titre, variante = 'note', niveau = 'h3' } = Astro.props;
+const Titre = niveau;
+---
+
+<div class:list={['encadre', `encadre--${variante}`]}>
+  {titre && <Titre class="encadre__titre">{fr(titre)}</Titre>}
+  <slot />
+</div>
+
+<style>
+  .encadre {
+    padding: var(--espace-16) var(--espace-24);
+    border: var(--trait-fin) solid transparent;
+    border-left: var(--trait-repere) solid var(--principale);
+    border-radius: 0 var(--rayon-moyen) var(--rayon-moyen) 0;
+    background: var(--surface);
+  }
+
+  .encadre--note {
+    background: var(--accent-doux);
+  }
+
+  .encadre__titre {
+    margin-bottom: var(--espace-8);
+    font-size: var(--taille-corps);
+    line-height: var(--interligne-petit);
+  }
+
+  .encadre :global(p:last-child) {
+    margin-bottom: 0;
+  }
+</style>

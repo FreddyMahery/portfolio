@@ -1,0 +1,147 @@
+---
+// Carte d’une couche de projet (cahier v3, 7.4) : bande de domaine, titre (lien vers le projet),
+// phrase, ligne technique, badge. Horizontale si son bloc fait au moins 40 rem, empilée en dessous.
+import Badge from './Badge.astro';
+import LienFleche from './LienFleche.astro';
+import { fr } from '../lib/typo.js';
+
+interface Props {
+  numero: number;
+  domaine: string;
+  titre: string;
+  phrase: string;
+  technique?: string[];
+  preuve?: { type: 'teste' | 'notebook' | 'recette' | 'prix' };
+  href?: string;
+  lien?: { href: string; texte: string };
+  brouillon?: boolean;
+}
+const { numero, domaine, titre, phrase, technique = [], preuve, href, lien, brouillon = false } = Astro.props;
+---
+
+<div class="couche-boite">
+  <article class:list={['couche', { 'couche--base': numero === 1, 'couche--lien': href }]}>
+    <p class="couche__bande">
+      <span class="couche__numero">Couche {numero}{numero === 1 && ' · base'}</span>
+      <span class="couche__domaine">{fr(domaine)}</span>
+    </p>
+    <div class="couche__corps">
+      <h3 class="couche__titre">{href ? <a class="couche__lien" href={href}>{fr(titre)}</a> : fr(titre)}</h3>
+      <p class="couche__phrase">{fr(phrase)}</p>
+      {technique.length > 0 && <p class="ligne-technique couche__technique">{technique.join(' · ')}</p>}
+      {(preuve || brouillon || lien) && (
+        <div class="couche__pied">
+          <Badge preuve={preuve} />
+          {brouillon && <span class="mention-brouillon">Brouillon</span>}
+          {lien && <LienFleche href={lien.href} texte={lien.texte} />}
+        </div>
+      )}
+    </div>
+  </article>
+</div>
+
+<style>
+  .couche-boite {
+    container-type: inline-size;
+  }
+
+  .couche {
+    position: relative;
+    display: grid;
+    overflow: hidden;
+    border: var(--trait-bordure) solid var(--principale);
+    border-radius: var(--rayon-moyen);
+    background: var(--fond);
+  }
+
+  .couche--base {
+    border-style: dashed;
+  }
+
+  .couche__bande {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espace-4) var(--espace-12);
+    margin: 0;
+    padding: var(--espace-12) var(--espace-24);
+    background: var(--accent-doux);
+  }
+
+  .couche__numero {
+    font-family: var(--police-code);
+    font-size: var(--taille-code);
+    line-height: var(--interligne-petit);
+    letter-spacing: var(--interlettre-surtitre);
+    text-transform: uppercase;
+    color: var(--principale);
+  }
+
+  .couche__domaine {
+    font-weight: var(--graisse-forte);
+    line-height: var(--interligne-petit);
+  }
+
+  .couche__corps {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-8);
+    padding: var(--espace-16) var(--espace-24) var(--espace-24);
+  }
+
+  .couche__titre {
+    margin: 0;
+    font-size: var(--taille-grand);
+    line-height: var(--interligne-sous-titre);
+  }
+
+  /* Toute la carte est cliquable ; le lien du titre reste le seul élément du parcours au clavier. */
+  .couche__lien {
+    color: var(--texte);
+    text-decoration: none;
+  }
+
+  .couche__lien::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  .couche--lien:hover .couche__lien {
+    color: var(--principale);
+    text-decoration: underline;
+  }
+
+  .couche__phrase {
+    margin: 0;
+    color: var(--secondaire);
+  }
+
+  .couche__technique {
+    margin: 0;
+  }
+
+  .couche__pied {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--espace-8) var(--espace-16);
+    margin-top: var(--espace-4);
+  }
+
+  /* Bande de domaine de 13 rem à gauche quand le bloc fait au moins 40 rem */
+  @container (min-width: 40rem) {
+    .couche {
+      grid-template-columns: var(--largeur-bande) minmax(0, 1fr);
+    }
+
+    .couche__bande {
+      flex-direction: column;
+      justify-content: center;
+      padding: var(--espace-24);
+    }
+
+    .couche__corps {
+      padding: var(--espace-24);
+    }
+  }
+</style>

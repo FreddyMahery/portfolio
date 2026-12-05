@@ -9,3 +9,5 @@ brouillons/
 node_modules/
 dist/
 .astro/
+rapport-tests/
+test-results/

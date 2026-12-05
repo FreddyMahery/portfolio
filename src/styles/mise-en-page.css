@@ -11,3 +11,39 @@
 .section--surface {
   background: var(--surface);
 }
+
+.section--serree {
+  padding-top: var(--espace-32);
+}
+
+/* Grille de cartes sans point de rupture : autant de colonnes que la place le permet. */
+.grille-auto {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--colonne-min)), 1fr));
+  gap: var(--gouttiere);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Deux colonnes à partir de 64 rem : titre à gauche, contenu à droite.
+   Sur une colonne, l’écart de la grille remplace la marge sous le titre de section. */
+.duo {
+  display: grid;
+  gap: var(--espace-24) var(--gouttiere);
+}
+
+.duo > .titre-section {
+  margin-bottom: 0;
+}
+
+@media (min-width: 64rem) {
+  .duo {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+  }
+
+  .duo--moitie {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}

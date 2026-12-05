@@ -1,1 +1,326 @@
-/* Styles propres à la page « Projet (détail) ». Les styles communs sont dans global.css. */
+/* Pages projet (cahier v3, 7.5 à 7.9) */
+
+/* Étiquettes d’un projet */
+.etiquettes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-8);
+  margin: 0 0 var(--espace-16);
+  padding: 0;
+  list-style: none;
+}
+
+.etiquettes__element {
+  padding: var(--espace-4) var(--espace-8);
+  border: var(--trait-fin) solid var(--bordure);
+  border-radius: var(--rayon-petit);
+  font-family: var(--police-code);
+  font-size: var(--taille-code);
+  line-height: var(--interligne-petit);
+  color: var(--secondaire);
+  background: var(--fond);
+}
+
+.etiquettes__element--pilier {
+  border-color: var(--principale);
+  color: var(--principale);
+}
+
+/* Liste « Ce que j’ai appris » */
+.liste-coches {
+  display: grid;
+  gap: var(--espace-12);
+  max-width: var(--largeur-lecture);
+  padding: 0;
+  list-style: none;
+}
+
+.liste-coches__element {
+  display: flex;
+  gap: var(--espace-12);
+}
+
+.liste-coches__element .icone {
+  width: var(--taille-icone-petite);
+  height: var(--taille-icone-petite);
+  margin-top: var(--espace-4);
+}
+
+
+/* En-tête : à partir de 64 rem, « En chiffres » à droite du titre et de la fiche */
+.projet-entete {
+  display: grid;
+  gap: var(--espace-24) var(--gouttiere);
+}
+
+.projet-entete__preuves {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-8) var(--espace-16);
+  margin-bottom: var(--espace-16);
+}
+
+.projet-entete__chiffres h2 {
+  font-size: var(--taille-h3);
+}
+
+/* Chiffres : deux par ligne sur téléphone, trois de 48 à 64 rem, deux à droite du titre au-delà */
+.chiffres {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--espace-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 48rem) {
+  .chiffres {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .projet-entete {
+    grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+    align-items: start;
+  }
+
+  .chiffres {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Deux blocs côte à côte à partir de 48 rem (Problème et Rôle ; Limites et Exploitation ; Appris et Liens) */
+.paire {
+  display: grid;
+  gap: var(--espace-32) var(--gouttiere);
+}
+
+@media (min-width: 48rem) {
+  .paire {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
+}
+
+.projet-bloc h2 {
+  font-size: var(--taille-h3);
+}
+
+.projet-bloc p {
+  max-width: var(--largeur-lecture);
+}
+
+/* Démarche : étapes numérotées */
+.demarche {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: var(--espace-16);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: etape;
+}
+
+.demarche__etape {
+  padding: var(--espace-16);
+  border-top: var(--trait-repere) solid var(--principale);
+  border-radius: var(--rayon-moyen);
+  background: var(--surface);
+  counter-increment: etape;
+}
+
+.demarche__etape::before {
+  content: counter(etape, decimal-leading-zero) / "";
+  display: block;
+  margin-bottom: var(--espace-4);
+  font-family: var(--police-code);
+  font-size: var(--taille-code);
+  color: var(--principale);
+}
+
+.demarche__titre {
+  margin: 0 0 var(--espace-4);
+  font-size: var(--taille-corps);
+}
+
+.demarche__texte {
+  margin: 0;
+  font-size: var(--taille-petit);
+  line-height: var(--interligne-petit);
+  color: var(--secondaire);
+}
+
+.note-resultats {
+  max-width: var(--largeur-lecture);
+  font-size: var(--taille-petit);
+  color: var(--secondaire);
+}
+
+/* Liens d’un projet */
+.liens-projet {
+  display: grid;
+  gap: var(--espace-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.liens-projet a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--hauteur-cible);
+}
+
+/* Tableau des zones OSPF */
+.zones {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--espace-12);
+  margin: var(--espace-24) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.zones__zone {
+  padding: var(--espace-12) var(--espace-16);
+  border-left: var(--trait-repere) solid var(--principale);
+  border-radius: 0 var(--rayon-petit) var(--rayon-petit) 0;
+  background: var(--surface);
+}
+
+.zones__nom {
+  display: block;
+  font-weight: var(--graisse-forte);
+}
+
+.zones__detail {
+  font-family: var(--police-code);
+  font-size: var(--taille-code);
+  color: var(--secondaire);
+}
+
+/* Schéma OSPF : version « grand » si le bloc fait au moins 60 rem (textes de 13 unités, donc 12 px au moins), sinon « petit » */
+.schema-ospf {
+  margin: 0;
+}
+
+.schema-ospf__dessins {
+  container-type: inline-size;
+}
+
+/* Une seule version affichée à la fois (l’autre est retirée, aussi pour les lecteurs d’écran). */
+.schema-ospf__dessins .schema-ospf__grand {
+  display: none;
+  width: 100%;
+  height: auto;
+}
+
+.schema-ospf__dessins .schema-ospf__petit {
+  display: block;
+  width: 100%;
+  max-width: 30rem;
+  height: auto;
+  margin-inline: auto;
+}
+
+@container (min-width: 60rem) {
+  .schema-ospf__dessins .schema-ospf__grand {
+    display: block;
+  }
+
+  .schema-ospf__dessins .schema-ospf__petit {
+    display: none;
+  }
+}
+
+.schema-ospf figcaption {
+  margin-top: var(--espace-12);
+  font-size: var(--taille-petit);
+  line-height: var(--interligne-petit);
+  color: var(--secondaire);
+}
+
+.s-fond {
+  fill: var(--surface);
+}
+
+.s-coeur {
+  fill: var(--accent-doux);
+  stroke: var(--principale);
+}
+
+.s-boite {
+  fill: var(--fond);
+  stroke: var(--bordure);
+}
+
+.s-lien {
+  stroke: var(--principale);
+}
+
+.s-lan {
+  fill: var(--fond);
+  stroke: var(--secondaire);
+}
+
+.s-routeur {
+  fill: var(--fond);
+  stroke: var(--principale);
+}
+
+.s-routeur--bordure {
+  fill: var(--principale);
+}
+
+.s-titre {
+  font-family: var(--police-texte);
+  fill: var(--texte);
+}
+
+.s-mono,
+.s-etiquette {
+  font-family: var(--police-code);
+  fill: var(--secondaire);
+}
+
+.s-etiquette {
+  fill: var(--principale);
+}
+
+/* Paquet de l’animation M08 : invisible sans animation */
+.s-paquet {
+  opacity: 0;
+  fill: var(--principale);
+}
+
+.schema-ospf__rejouer {
+  margin-top: var(--espace-12);
+}
+
+/* Captures et photos : 2 à 4 figures, lien vers l’image en grand */
+.galerie {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: var(--gouttiere);
+}
+
+.galerie__figure {
+  margin: 0;
+}
+
+.galerie__figure img {
+  width: 100%;
+  height: auto;
+  border: var(--trait-fin) solid var(--bordure);
+  border-radius: var(--rayon-moyen);
+}
+
+.galerie__figure figcaption {
+  margin-top: var(--espace-8);
+  font-size: var(--taille-petit);
+  line-height: var(--interligne-petit);
+  color: var(--secondaire);
+}

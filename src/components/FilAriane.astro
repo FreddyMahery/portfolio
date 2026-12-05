@@ -1,39 +1,53 @@
 ---
+// Fil d’Ariane des pages internes : « Accueil / Projets / Réseau OSPF ».
+import { fr } from '../lib/typo.js';
+
 interface Props {
   etapes: { texte: string; href?: string }[];
 }
 const { etapes } = Astro.props;
 ---
 
-<nav aria-label="Fil d’Ariane">
-  <ol class="ariane">
+<nav class="ariane" aria-label="Fil d’Ariane">
+  <ol class="ariane__liste">
     {etapes.map((etape) => (
       <li class="ariane__etape">
         {etape.href
-          ? <a class="ariane__lien" href={etape.href}>{etape.texte}</a>
-          : <span aria-current="page">{etape.texte}</span>}
+          ? <a class="ariane__lien" href={etape.href}>{fr(etape.texte)}</a>
+          : <span class="ariane__courante" aria-current="page">{fr(etape.texte)}</span>}
       </li>
     ))}
   </ol>
 </nav>
 
 <style>
-  .ariane {
+  .ariane__liste {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     margin: 0 0 var(--espace-24);
     padding: 0;
     list-style: none;
     font-size: var(--taille-petit);
+    line-height: var(--interligne-petit);
     color: var(--secondaire);
   }
 
+  .ariane__etape {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  /* Séparateur décoratif : rien n’est lu par les lecteurs d’écran. */
   .ariane__etape + .ariane__etape::before {
-    content: "/";
+    content: "/" / "";
     margin-inline: var(--espace-8);
   }
 
   .ariane__lien {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--espace-24); /* cible de 24 px au moins (WCAG 2.5.8) */
     color: inherit;
   }
 </style>

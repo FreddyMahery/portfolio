@@ -1,0 +1,15 @@
+---
+// Icône du système de design (12 icônes de 48 px, 4 de 16 px) : décorative, couleur = currentColor.
+import { icones } from '../data/icones.js';
+
+interface Props {
+  nom: string;
+  classe?: string;
+}
+const { nom, classe = 'icone' } = Astro.props;
+const svg = icones[nom];
+if (!svg) throw new Error(`Icône inconnue : ${nom}`);
+const html = svg.replace('<svg ', `<svg class="${classe}" aria-hidden="true" focusable="false" `);
+---
+
+<Fragment set:html={html} />

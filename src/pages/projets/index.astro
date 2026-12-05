@@ -1,25 +1,132 @@
 ---
-import { getCollection } from 'astro:content';
+// Page Projets (cahier v3, 7.4) : couches publiées (4 → 1), distinction, légende des badges présents,
+// « Ce portfolio » (si la page existe), autres travaux, bandeau.
 import Base from '../../layouts/Base.astro';
+import BandeauAppel from '../../components/BandeauAppel.astro';
+import Badge from '../../components/Badge.astro';
+import Carte from '../../components/Carte.astro';
+import Couche from '../../components/Couche.astro';
+import Distinction from '../../components/Distinction.astro';
+import LienFleche from '../../components/LienFleche.astro';
 import TitrePage from '../../components/TitrePage.astro';
+import TitreSection from '../../components/TitreSection.astro';
+import { coucheBase } from '../../data/accueil.js';
+import { badges } from '../../data/badges.js';
+import { adresseProjet, couches, distinction, nombreDeProjets, projetVisible } from '../../lib/projets.js';
+import { enLettres, fr } from '../../lib/typo.js';
 import '../../styles/pages/projets.css';
 
-const projets = (await getCollection('projets')).sort((a, b) => a.data.ordre - b.data.ordre);
+const projets = await couches();
+const prix = await distinction();
+const portfolio = await projetVisible('ce-portfolio');
+const nombre = await nombreDeProjets();
+
+// « Quatre projets » : nombre calculé sur les projets publiés, sans « Ce portfolio » (C11).
+const nombreEnTexte = nombre === 1 ? 'Un projet' : `${enLettres(nombre)} projets`;
+const chapeau =
+  nombre > 0
+    ? `${nombreEnTexte}, de la couche réseau à l’IA. Pour chacun : ce que j’ai fait, comment, ce qui est prouvé et ce qui ne l’est pas.`
+    : undefined;
+// Description sans nombre écrit (13.1, C11).
+const description = 'Projets en réseaux, systèmes, données et IA, avec mon rôle, la démarche, les résultats et les limites de chacun.';
+
+// Légende : seuls les badges présents sur la page sont expliqués (F15).
+const presents = [...new Set([...projets, prix].filter(Boolean).map((p) => p.data.preuve?.type).filter(Boolean))];
+
+const travaux = [
+  { nom: 'Apprentissage profond', texte: 'PyTorch, modèles de type BERT et GPT-2 (cours MISA, travaux individuels)' },
+  { nom: 'Algorithmique', texte: 'Satisfaction de contraintes : backtracking, forward checking, AC-3, heuristiques MRV, degré et LCV ; bin packing' },
+  { nom: 'Systèmes multi-agents', texte: 'MaDKit (cours MISA)' },
+  { nom: 'ML à partir de zéro', texte: 'Régressions, SVM, k plus proches voisins, modèles génératifs, comparés à scikit-learn' },
+  { nom: 'Bases de données', texte: 'MariaDB, MongoDB, Redis, Cassandra (dépôts d’apprentissage)' },
+];
 ---
 
-<Base
-  actif="projets"
-  titre="Projets · Freddy MAHERY NOMENA"
-  description="Quatre projets en réseaux, systèmes, données et IA, avec mon rôle, la démarche, les résultats et les limites de chacun."
->
+<Base actif="projets" titre="Projets · Freddy MAHERY NOMENA" description={description}>
   <TitrePage
     fil={[{ texte: 'Accueil', href: '/' }, { texte: 'Projets' }]}
     surtitre="Projets"
     titre="Mes projets"
-    chapeau={'Quatre projets, de la couche réseau à l’IA. Pour chacun : ce que j’ai fait, comment, ce qui est prouvé et ce qui ne l’est pas.'}
-  >
-    <ul>
-      {projets.map((projet) => <li><a href={`/projets/${projet.id}.html`}>{projet.data.titre}</a></li>)}
-    </ul>
-  </TitrePage>
+    chapeau={chapeau}
+  />
+
+  <section class="section" aria-labelledby="titre-couches">
+    <div class="conteneur">
+      <h2 class="visuellement-cache" id="titre-couches">Projets, de la couche 4 à la couche 1</h2>
+      <ul class="projets__couches liste-nue">
+        {projets.map((projet) => (
+          <li>
+            <Couche
+              numero={projet.data.couche}
+              domaine={projet.data.domaine}
+              titre={projet.data.titreCarte}
+              phrase={projet.data.phrase}
+              technique={projet.data.technique}
+              preuve={projet.data.preuve}
+              href={adresseProjet(projet)}
+              brouillon={!projet.data.publie}
+            />
+          </li>
+        ))}
+        <li><Couche {...coucheBase} /></li>
+      </ul>
+      {prix && (
+        <Distinction
+          titre={prix.data.titreCarte}
+          phrase={prix.data.phrase}
+          preuve={prix.data.preuve}
+          href={adresseProjet(prix)}
+          brouillon={!prix.data.publie}
+        />
+      )}
+    </div>
+  </section>
+
+  {presents.length > 0 && (
+    <section class="section section--surface" aria-labelledby="titre-badges">
+      <div class="conteneur">
+        <TitreSection id="titre-badges" surtitre="Badges" titre="Ce que disent les badges" />
+        <dl class="legende-badges">
+          {presents.map((type) => (
+            <div class="legende-badges__element">
+              <dt><Badge preuve={{ type }} /></dt>
+              <dd class="legende-badges__texte">{badges[type].legende}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </section>
+  )}
+
+  {portfolio && (
+    <section class="section" aria-labelledby="titre-portfolio">
+      <div class="conteneur">
+        <h2 class="visuellement-cache" id="titre-portfolio">Ce portfolio</h2>
+        <Carte titre="Ce portfolio : cahier des charges, design, tests et sécurité" icone="code">
+          <LienFleche href={adresseProjet(portfolio)} texte="Voir comment ce site a été mené" />
+        </Carte>
+      </div>
+    </section>
+  )}
+
+  <section class:list={['section', { 'section--surface': presents.length === 0 }]} aria-labelledby="titre-travaux" id="autres-travaux">
+    <div class="conteneur">
+      <TitreSection
+        id="titre-travaux"
+        surtitre="Autres travaux"
+        titre="Travaux de cours et dépôts d’apprentissage"
+        intro="En une ligne, sans score. Les liens seront ajoutés quand les dépôts seront nettoyés."
+      />
+      <dl class="travaux">
+        {travaux.map((travail) => (
+          <div class="travaux__ligne">
+            <dt class="travaux__nom">{travail.nom}</dt>
+            <dd class="travaux__texte">{travail.texte.replace(/ ;/g, ' ;').replace(/ :/g, ' :')}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <BandeauAppel page="projets" />
 </Base>

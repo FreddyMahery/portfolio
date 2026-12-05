@@ -1,18 +1,125 @@
 ---
+// Contact (cahier v3, 7.11) : formulaire Netlify sans JavaScript, puis encart « Autres moyens ».
+// États : focus (anneau), champ invalide après saisie (:user-invalid) : bordure d’erreur et aide en couleur
+// d’erreur précédée d’une icône ; à l’envoi, messages du navigateur.
 import Base from '../layouts/Base.astro';
 import TitrePage from '../components/TitrePage.astro';
+import Icone from '../components/Icone.astro';
+import { courriel, cv, nom, profils, ville } from '../data/site.js';
+import { fr } from '../lib/typo.js';
 import '../styles/pages/contact.css';
+
+const publies = profils.filter((profil) => profil.publie);
 ---
 
 <Base
-  actif="contact"
   titre="Contact · Freddy MAHERY NOMENA"
   description="Écrivez-moi pour un sujet de stage ou une question sur un projet."
+  actif="contact"
 >
   <TitrePage
     fil={[{ texte: 'Accueil', href: '/' }, { texte: 'Contact' }]}
     surtitre="Contact"
     titre="Me contacter"
-    chapeau={'Un sujet de stage en réseaux, télécoms ou systèmes, une question sur un projet ? Écrivez-moi.'}
+    chapeau="Un sujet de stage en réseaux, télécoms ou systèmes, une question sur un projet ? Écrivez-moi."
   />
+
+  <div class="section section--serree">
+    <div class="conteneur contact">
+      <form
+        class="formulaire"
+        name="contact"
+        method="post"
+        action="/merci.html"
+        data-netlify="true"
+        data-netlify-honeypot="champ-piege"
+      >
+        <input type="hidden" name="form-name" value="contact">
+        <input type="hidden" name="subject" value="Message du portfolio">
+        <div class="formulaire__piege">
+          <label>Ne pas remplir <input type="text" name="champ-piege" tabindex="-1" autocomplete="off"></label>
+        </div>
+
+        <div class="champ">
+          <label class="champ__etiquette" for="champ-nom">Nom</label>
+          <input class="champ__saisie" id="champ-nom" type="text" name="name" required minlength="2" maxlength="100" autocomplete="name">
+        </div>
+
+        <div class="champ">
+          <label class="champ__etiquette" for="champ-courriel">Adresse e-mail</label>
+          <input
+            class="champ__saisie"
+            id="champ-courriel"
+            type="email"
+            name="email"
+            required
+            maxlength="254"
+            autocomplete="email"
+            aria-describedby="aide-courriel"
+          >
+          <p class="champ__aide" id="aide-courriel"><Icone nom="anomalie" classe="champ__icone" />Pour vous répondre.</p>
+        </div>
+
+        <div class="champ">
+          <label class="champ__etiquette" for="champ-objet">Objet</label>
+          <select class="champ__saisie" id="champ-objet" name="objet" required>
+            <option value="">Choisir un objet</option>
+            <option>Stage</option>
+            <option>Entretien</option>
+            <option>Autre</option>
+          </select>
+        </div>
+
+        <div class="champ">
+          <label class="champ__etiquette" for="champ-message">Message</label>
+          <textarea
+            class="champ__saisie champ__saisie--message"
+            id="champ-message"
+            name="message"
+            required
+            minlength="10"
+            maxlength="3000"
+            rows="6"
+            aria-describedby="aide-message"
+          ></textarea>
+          <p class="champ__aide" id="aide-message"><Icone nom="anomalie" classe="champ__icone" />{fr('Entre 10 et 3 000 caractères.')}</p>
+        </div>
+
+        <p class="formulaire__note">
+          {fr('Tous les champs sont obligatoires. Ces informations servent uniquement à vous répondre :')}{' '}
+          <a href="/confidentialite.html">Mentions légales et confidentialité</a>
+        </p>
+        <button class="bouton formulaire__envoi" type="submit">Envoyer le message</button>
+      </form>
+
+      <aside class="encart" aria-labelledby="encart-nom">
+        <div class="encart__identite">
+          <img class="encart__photo" src="/img/profil/freddy-avatar-256.webp" alt="" width="256" height="256" loading="lazy" decoding="async">
+          <div>
+            <p class="encart__nom" id="encart-nom">{nom}</p>
+            <p class="encart__ville">Basé à {ville}</p>
+          </div>
+        </div>
+        {(courriel || publies.length > 0 || cv.disponible) && (
+          <>
+            <h2 class="encart__titre">Autres moyens</h2>
+            <ul class="encart__liste">
+              {courriel && (
+                <li>
+                  <span class="encart__etiquette">E-mail</span>
+                  <a class="lien-long" href={`mailto:${courriel}`}>{courriel}</a>
+                </li>
+              )}
+              {publies.map((profil) => (
+                <li><span class="encart__etiquette">{profil.nom}</span><a href={profil.href}>{profil.texte}</a></li>
+              ))}
+              {cv.disponible && <li><a href={cv.chemin}>Télécharger le CV (PDF)</a></li>}
+            </ul>
+          </>
+        )}
+        <h2 class="encart__titre">Disponibilité</h2>
+        <p class="encart__texte">Dès décembre 2026, pour un stage de 6 mois au minimum</p>
+      </aside>
+    </div>
+  </div>
 </Base>

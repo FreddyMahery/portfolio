@@ -1,16 +1,23 @@
 ---
+// Page 404 (cahier v3, 7.14) : servie par Netlify avec le code 404. Jamais indexée, pas de bandeau.
+// Les lignes du traceroute s’afficheront une à une à l’étape 5 (M12) ; sans animation, tout est visible.
 import Base from '../layouts/Base.astro';
 import TitrePage from '../components/TitrePage.astro';
 import '../styles/pages/introuvable.css';
+
+const lignes = ['$ traceroute /page-demandee', ' 1  accueil      ok', ' 2  projets      ok', ' 3  * * *        injoignable'];
 ---
 
 <Base titre="Page introuvable · Freddy MAHERY NOMENA" noindex>
-  <TitrePage
-    surtitre="Erreur 404"
-    titre="Destination injoignable"
-    chapeau="La page demandée n’existe pas ou a changé d’adresse."
-  >
-    <p><a class="bouton" href="/">Retour à l’accueil</a></p>
-    <p><a href="/projets.html">Voir les projets →</a></p>
+  <TitrePage surtitre="Erreur 404" titre="Destination injoignable" chapeau="La page demandée n’existe pas ou a changé d’adresse.">
+    <pre class="traceroute">{lignes.map((ligne, i) => (
+      <span class:list={['traceroute__ligne', { 'traceroute__ligne--echec': i === lignes.length - 1 }]}>{ligne}{'\n'}</span>
+    ))}</pre>
+    <div class="groupe-boutons">
+      <div class="groupe-boutons__liste">
+        <a class="bouton" href="/">Retour à l’accueil</a>
+        <a class="bouton bouton--secondaire" href="/projets.html">Voir les projets</a>
+      </div>
+    </div>
   </TitrePage>
 </Base>

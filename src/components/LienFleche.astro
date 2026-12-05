@@ -1,0 +1,12 @@
+---
+// Lien suivi d’une flèche décorative (« Tous les projets → »). La flèche avance au survol (M09, étape 5).
+import { fr } from '../lib/typo.js';
+
+interface Props {
+  href: string;
+  texte: string;
+}
+const { href, texte } = Astro.props;
+---
+
+<a class="lien-fleche" href={href}>{fr(texte)}<span class="lien-fleche__fleche" aria-hidden="true">→</span></a>

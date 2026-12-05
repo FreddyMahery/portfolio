@@ -1,0 +1,68 @@
+/*
+  Impression (cahier v3, 11.4 ; FN10 pour les pages projet) : en-tête réduit au nom ; menu, bandeau, navigation
+  de projet et pied de page masqués, sauf la ligne « © » ; fonds retirés ; liens soulignés ; cartes, figures et
+  tableaux jamais coupés entre deux pages. Les blocs animés sont visibles : leur masquage ne vaut qu’à l’écran.
+*/
+@media print {
+  *,
+  *::before,
+  *::after {
+    box-shadow: none;
+    background: transparent;
+  }
+
+  body {
+    color: var(--texte);
+  }
+
+  .evitement,
+  .brouillon,
+  .entete__nav,
+  .entete .logo,
+  .bandeau,
+  .nav-projet,
+  .pied__grille,
+  .pied__bas a,
+  .schema-ospf__rejouer,
+  .groupe-boutons {
+    display: none;
+  }
+
+  .entete {
+    position: static;
+    border-bottom: var(--trait-fin) solid var(--bordure);
+  }
+
+  .pied {
+    padding-top: 0;
+  }
+
+  .section {
+    padding-block: var(--espace-24);
+  }
+
+  a {
+    color: var(--texte);
+    text-decoration: underline;
+  }
+
+  .carte,
+  .couche,
+  .distinction,
+  .chiffre,
+  .encadre,
+  .methode__etape,
+  .demarche__etape,
+  .frise__etape,
+  .formation,
+  figure,
+  table,
+  .zones__zone {
+    break-inside: avoid;
+  }
+
+  h2,
+  h3 {
+    break-after: avoid;
+  }
+}

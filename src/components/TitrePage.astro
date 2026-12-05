@@ -1,6 +1,10 @@
 ---
-// En-tête d'une page : fil d'Ariane, surtitre, titre principal et chapeau.
+// En-tête d’une page : fil d’Ariane, surtitre, titre principal et chapeau.
+// Le bloc .titre-page est un conteneur : la taille du titre se calcule sur sa largeur (unité cqi, 8.2).
+// « nu » : sans section ni conteneur autour (pour un en-tête à deux colonnes).
+// Emplacement « avant » : ce qui précède le surtitre (photo et pastille de l’accueil).
 import FilAriane from './FilAriane.astro';
+import { fr } from '../lib/typo.js';
 
 interface Props {
   titre: string;
@@ -8,14 +12,30 @@ interface Props {
   surtitre?: string;
   chapeau?: string;
   affiche?: boolean;
+  centre?: boolean;
+  nu?: boolean;
 }
-const { titre, fil, surtitre, chapeau, affiche = false } = Astro.props;
+const { titre, fil, surtitre, chapeau, affiche = false, centre = false, nu = false } = Astro.props;
 ---
 
-<div class:list={['section', 'conteneur', { 'titre-page--affiche': affiche }]}>
-  {fil && <FilAriane etapes={fil} />}
-  {surtitre && <p class="surtitre">{surtitre}</p>}
-  <h1>{titre}</h1>
-  {chapeau && <p class="chapeau">{chapeau}</p>}
-  <slot />
-</div>
+{nu ? (
+  <div class:list={['titre-page', { 'titre-page--affiche': affiche, 'titre-page--centre': centre }]}>
+    <slot name="avant" />
+    {fil && <FilAriane etapes={fil} />}
+    {surtitre && <p class="surtitre">{fr(surtitre)}</p>}
+    <h1>{fr(titre)}</h1>
+    {chapeau && <p class="chapeau">{fr(chapeau)}</p>}
+    <slot />
+  </div>
+) : (
+  <div class="section section--titre">
+    <div class:list={['conteneur', 'titre-page', { 'titre-page--affiche': affiche, 'titre-page--centre': centre }]}>
+      <slot name="avant" />
+      {fil && <FilAriane etapes={fil} />}
+      {surtitre && <p class="surtitre">{fr(surtitre)}</p>}
+      <h1>{fr(titre)}</h1>
+      {chapeau && <p class="chapeau">{fr(chapeau)}</p>}
+      <slot />
+    </div>
+  </div>
+)}

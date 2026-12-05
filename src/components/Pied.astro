@@ -1,115 +1,147 @@
 ---
-// Aucune mention de la technique du site dans le pied de page.
+// Pied de page (cahier v3, 6.4) : compact sur téléphone, trois colonnes à partir de 48 rem.
+// LinkedIn, GitHub, le CV et l’adresse e-mail n’apparaissent que s’ils sont prêts (6.6).
 import Marque from './Marque.astro';
 import { accroche, courriel, cv, menu, nom, profils } from '../data/site.js';
 
 const publies = profils.filter((profil) => profil.publie);
-const aDesContacts = Boolean(courriel) || publies.length > 0 || cv.disponible;
+const trouver = Boolean(courriel) || publies.length > 0 || cv.disponible;
 ---
 
 <footer class="pied">
-  <div class="conteneur pied__interieur">
+  <div class="conteneur pied__grille">
     <div class="pied__identite">
       <Marque />
-      <p>{accroche}</p>
+      <p class="pied__accroche">{accroche}</p>
     </div>
-    <nav aria-label="Pages du site">
-      <p class="pied__titre">Pages</p>
-      <ul class="pied__liste">
-        {menu.map((lien) => <li><a class="pied__lien" href={lien.href}>{lien.texte}</a></li>)}
+
+    <nav class="pied__bloc" aria-labelledby="pied-pages">
+      <h2 class="pied__titre" id="pied-pages">Pages</h2>
+      <ul class="pied__liste pied__liste--pages">
+        {menu.map((entree) => <li><a class="pied__lien" href={entree.href}>{entree.texte}</a></li>)}
       </ul>
     </nav>
-    {aDesContacts && (
-      <div>
-        <p class="pied__titre">Me trouver</p>
+
+    {trouver && (
+      <div class="pied__bloc">
+        <h2 class="pied__titre">Me trouver</h2>
         <ul class="pied__liste">
-          {courriel && <li><a class="pied__lien" href={`mailto:${courriel}`}>E-mail&nbsp;: {courriel}</a></li>}
-          {publies.map((profil) => (
-            <li><a class="pied__lien" href={profil.href}>{profil.nom}&nbsp;: {profil.texte}</a></li>
-          ))}
+          {courriel && (
+            <li class="pied__courriel">
+              <span class="pied__etiquette">E-mail</span>
+              <a class="pied__lien lien-long" href={`mailto:${courriel}`}>{courriel}</a>
+            </li>
+          )}
+          {publies.map((profil) => <li><a class="pied__lien" href={profil.href}>{profil.nom}</a></li>)}
           {cv.disponible && <li><a class="pied__lien" href={cv.chemin}>CV (PDF)</a></li>}
         </ul>
       </div>
     )}
-    <div class="pied__bas">
-      <p>© 2026 {nom}</p>
-      <p><a class="pied__legal" href="/confidentialite.html">Mentions légales et confidentialité</a></p>
-    </div>
+  </div>
+
+  <div class="conteneur pied__bas">
+    <p class="pied__droits">© 2026 {nom}</p>
+    <a class="pied__lien" href="/confidentialite.html">Mentions légales et confidentialité</a>
   </div>
 </footer>
 
 <style>
   .pied {
-    padding-block: var(--espace-48) var(--espace-24);
+    --hauteur-logo: var(--hauteur-logo-pied);
+    padding-top: var(--espace-32);
+    font-size: var(--taille-petit);
+    line-height: var(--interligne-petit);
     background: var(--surface);
   }
 
-  .pied__interieur {
+  .pied__grille {
     display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--espace-32);
+    gap: var(--espace-24);
   }
 
-  .pied__identite {
-    --hauteur-logo-entete: var(--hauteur-logo-pied);
+  .pied__accroche {
+    margin: var(--espace-8) 0 0;
     color: var(--secondaire);
   }
 
   .pied__titre {
-    margin-bottom: var(--espace-8);
+    margin: 0 0 var(--espace-4);
     font-family: var(--police-code);
     font-size: var(--taille-code);
+    font-weight: var(--graisse-normale);
     letter-spacing: var(--interlettre-surtitre);
     text-transform: uppercase;
     color: var(--secondaire);
   }
 
   .pied__liste {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: var(--espace-24);
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
+  /* Pages : quatre liens sur deux colonnes */
+  .pied__liste--pages {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .pied__courriel {
+    flex-basis: 100%;
+  }
+
+  .pied__etiquette {
+    display: block;
+    color: var(--secondaire);
+  }
+
   .pied__lien {
-    display: inline-block;
-    padding-block: var(--espace-4);
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--hauteur-cible);
     color: var(--texte);
-    overflow-wrap: anywhere; /* une longue adresse ne doit pas élargir la page */
-    text-decoration: none;
   }
 
   .pied__lien:hover {
     color: var(--principale);
-    text-decoration: underline;
   }
 
   .pied__bas {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     justify-content: space-between;
-    gap: var(--espace-8) var(--espace-24);
-    padding-top: var(--espace-24);
+    column-gap: var(--espace-24);
+    margin-top: var(--espace-24);
+    padding-block: var(--espace-8);
     border-top: var(--trait-fin) solid var(--bordure);
-    font-size: var(--taille-petit);
+  }
+
+  .pied__droits {
+    margin: 0;
     color: var(--secondaire);
   }
 
-  .pied__legal {
-    display: inline-block;
-    padding-block: var(--espace-4);
-  }
-
-  .pied__bas p {
-    margin: 0;
-  }
-
   @media (min-width: 48rem) {
-    .pied__interieur {
-      grid-template-columns: 2fr 1fr minmax(0, 2fr);
+    .pied {
+      padding-top: var(--espace-48);
     }
 
-    .pied__bas {
-      grid-column: 1 / -1;
+    .pied__grille {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--gouttiere);
+    }
+
+    .pied__liste,
+    .pied__liste--pages {
+      display: block;
+    }
+
+    .pied__lien {
+      min-height: var(--espace-32);
     }
   }
 </style>

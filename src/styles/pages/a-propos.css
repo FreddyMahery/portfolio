@@ -1,1 +1,239 @@
-/* Styles propres à la page « À propos ». Les styles communs sont dans global.css. */
+/* À propos (cahier v3, 7.2 et 9.3) */
+
+/* En-tête : sur téléphone, titre et chapeau, puis portrait, puis fiche (F16).
+   À partir de 64 rem : texte et fiche à gauche, portrait à droite. */
+.presentation {
+  display: grid;
+  gap: var(--espace-32) var(--gouttiere);
+}
+
+.presentation__portrait {
+  position: relative;
+  width: min(100% - var(--decalage-cadre), var(--largeur-portrait-telephone));
+  margin: 0 0 var(--decalage-cadre);
+}
+
+.presentation__portrait img {
+  position: relative;
+  width: 100%;
+  height: auto;
+  border-radius: var(--rayon-grand);
+}
+
+/* Cadre indigo décalé, derrière la photo */
+.presentation__portrait::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: var(--trait-bordure) solid var(--principale);
+  border-radius: var(--rayon-grand);
+  transform: translate(var(--decalage-cadre), var(--decalage-cadre));
+}
+
+@media (min-width: 64rem) {
+  .presentation {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    grid-template-areas:
+      "texte portrait"
+      "fiche portrait";
+    align-items: start;
+  }
+
+  .presentation__texte {
+    grid-area: texte;
+  }
+
+  .presentation__fiche {
+    grid-area: fiche;
+  }
+
+  .presentation__portrait {
+    grid-area: portrait;
+    justify-self: end;
+    width: min(100% - var(--decalage-cadre), var(--largeur-portrait));
+  }
+}
+
+.a-propos__suite {
+  margin-top: var(--espace-16);
+}
+
+/* Compétences : 16 rem au moins par carte, trois par ligne au plus */
+.grille-competences {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(max(min(100%, var(--colonne-min)), calc((100% - 2 * var(--gouttiere)) / 3)), 1fr)
+  );
+  gap: var(--gouttiere);
+  margin-bottom: var(--espace-24);
+}
+
+.preuves {
+  margin: auto 0 0;
+  padding-top: var(--espace-8);
+  font-size: var(--taille-petit);
+  line-height: var(--interligne-petit);
+}
+
+.preuves__etiquette {
+  margin-right: var(--espace-4);
+  font-weight: var(--graisse-forte);
+}
+
+.preuves__lien {
+  display: inline-block;
+  min-height: var(--espace-24);
+}
+
+.a-propos__outils {
+  margin: 0;
+}
+
+/* Comment je mène un projet */
+.methode {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: var(--gouttiere);
+}
+
+.methode__etape {
+  display: flex;
+  flex-direction: column;
+  gap: var(--espace-8);
+  padding: var(--espace-16);
+  border-top: var(--trait-repere) solid var(--principale);
+  border-radius: var(--rayon-moyen);
+  background: var(--fond);
+}
+
+.methode__numero {
+  margin-right: var(--espace-8);
+  font-family: var(--police-code);
+  font-size: var(--taille-code);
+  font-weight: var(--graisse-normale);
+  color: var(--principale);
+}
+
+.methode__titre {
+  margin: 0;
+  font-size: var(--taille-grand);
+}
+
+.methode__texte {
+  margin: 0;
+  color: var(--secondaire);
+}
+
+/* Formations : une ligne par entrée, pastille sous le texte, sans cartes (F14) */
+.formations {
+  display: grid;
+  gap: var(--espace-32);
+  margin-bottom: var(--espace-24);
+}
+
+.formations__titre {
+  margin-bottom: var(--espace-8);
+  font-family: var(--police-code);
+  font-size: var(--taille-code);
+  font-weight: var(--graisse-normale);
+  letter-spacing: var(--interlettre-surtitre);
+  text-transform: uppercase;
+  color: var(--principale);
+}
+
+.formations__liste {
+  border-top: var(--trait-fin) solid var(--bordure);
+}
+
+.formation {
+  display: grid;
+  gap: var(--espace-8);
+  padding-block: var(--espace-8);
+  border-bottom: var(--trait-fin) solid var(--bordure);
+}
+
+.formation__ligne,
+.formation__detail {
+  margin: 0;
+  line-height: var(--interligne-petit);
+}
+
+.formation__lieu,
+.formation__detail {
+  font-size: var(--taille-petit);
+  color: var(--secondaire);
+}
+
+.formation__detail {
+  margin-top: var(--espace-4);
+}
+
+.formation > .pastille {
+  justify-self: start;
+}
+
+@media (min-width: 48rem) {
+  .methode__etape {
+    padding: var(--espace-24);
+  }
+
+  .formation {
+    padding-block: var(--espace-12);
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: var(--gouttiere);
+    align-items: start;
+  }
+}
+
+/* Frise à deux pistes (composant Frise, variante « pistes ») : une seule liste triée par année sous 64 rem ;
+   deux colonnes (Télécoms à gauche, Université à droite) et l’étape finale en bas au-delà. */
+.frise__entetes {
+  display: none;
+}
+
+@media (min-width: 64rem) {
+  .frise__entetes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: var(--gouttiere);
+    margin-bottom: var(--espace-16);
+  }
+
+  .frise__entete {
+    margin: 0;
+    padding-bottom: var(--espace-8);
+    border-bottom: var(--trait-bordure) solid var(--principale);
+    font-weight: var(--graisse-forte);
+  }
+
+  .frise--pistes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-flow: row dense;
+    column-gap: var(--gouttiere);
+  }
+
+  .frise--pistes .frise__etape--telecoms {
+    grid-column: 1;
+  }
+
+  .frise--pistes .frise__etape--universite {
+    grid-column: 2;
+  }
+
+  .frise--pistes .frise__etape--les-deux {
+    grid-column: 1 / -1;
+    padding-top: var(--espace-16);
+  }
+
+  /* L’étiquette de piste reste lue par les lecteurs d’écran ; les en-têtes de colonnes la remplacent à l’écran. */
+  .frise--pistes .frise__piste {
+    position: absolute;
+    width: var(--taille-masquee);
+    height: var(--taille-masquee);
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}

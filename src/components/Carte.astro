@@ -1,0 +1,87 @@
+---
+// Carte (domaine, compétence, exemple, étape) : icône ou numéro, titre h3, texte, puis contenu libre.
+// Elle se place dans une grille intrinsèque (.grille-auto) : aucun point de rupture.
+import Icone from './Icone.astro';
+import { fr } from '../lib/typo.js';
+
+interface Props {
+  titre: string;
+  texte?: string;
+  icone?: string;
+  numero?: number;
+  variante?: 'bordee' | 'douce';
+  centre?: boolean;
+}
+const { titre, texte, icone, numero, variante = 'bordee', centre = false } = Astro.props;
+---
+
+<div class:list={['carte', `carte--${variante}`, { 'carte--centree': centre, 'carte--icone': icone && !centre }]}>
+  {icone && <Icone nom={icone} />}
+  {numero && <span class="carte__numero" aria-hidden="true">{String(numero).padStart(2, '0')}</span>}
+  <h3 class="carte__titre">{fr(titre)}</h3>
+  {texte && <p class="carte__texte">{fr(texte)}</p>}
+  <slot />
+</div>
+
+<style>
+  .carte {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espace-8);
+    height: 100%;
+    padding: var(--espace-16);
+    border: var(--trait-fin) solid var(--bordure);
+    border-radius: var(--rayon-moyen);
+    background: var(--fond);
+    hyphens: auto;
+  }
+
+  .carte--douce {
+    border-color: transparent;
+    background: var(--surface);
+  }
+
+  .carte--centree {
+    align-items: center;
+    text-align: center;
+  }
+
+  /* Icône à gauche du titre ; le reste de la carte passe dessous, sur toute la largeur */
+  .carte--icone {
+    display: grid;
+    grid-template-columns: var(--taille-icone) minmax(0, 1fr);
+    grid-auto-rows: auto;
+    align-content: start;
+    column-gap: var(--espace-12);
+    align-items: center;
+  }
+
+  .carte--icone > :global(*:not(.icone, .carte__titre)) {
+    grid-column: 1 / -1;
+  }
+
+  @media (min-width: 48rem) {
+    .carte {
+      padding: var(--espace-24);
+    }
+  }
+
+  .carte__numero {
+    font-family: var(--police-code);
+    font-size: var(--taille-code);
+    color: var(--principale);
+  }
+
+  .carte__titre {
+    margin: 0;
+    font-size: var(--taille-grand);
+    line-height: var(--interligne-sous-titre);
+  }
+
+  .carte__texte {
+    margin: 0;
+    font-size: var(--taille-petit);
+    line-height: var(--interligne-petit);
+    color: var(--secondaire);
+  }
+</style>

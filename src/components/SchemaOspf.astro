@@ -1,0 +1,24 @@
+---
+// Schéma du réseau OSPF en deux versions (F11) : une seule visible à la fois, selon la largeur de son bloc.
+// Chaque version porte role="img" et un titre relié par aria-labelledby (texte de 7.15).
+// Les couleurs et les polices sont dans pages/projet.css (classes s-…), car le dessin est inséré brut.
+import { schemaGrand, schemaPetit, titreSchema } from '../data/schema-ospf.js';
+---
+
+<div class="schema-ospf-boite">
+  <figure class="schema-ospf">
+    <div class="schema-ospf__dessins">
+      <svg class="schema-ospf__grand" viewBox="0 0 1040 560" role="img" aria-labelledby="schema-ospf-titre-grand">
+        <title id="schema-ospf-titre-grand">{titreSchema}</title>
+        <Fragment set:html={schemaGrand()} />
+      </svg>
+      <svg class="schema-ospf__petit" viewBox="0 0 342 312" role="img" aria-labelledby="schema-ospf-titre-petit">
+        <title id="schema-ospf-titre-petit">{titreSchema}</title>
+        <Fragment set:html={schemaPetit()} />
+      </svg>
+    </div>
+    <slot />
+  </figure>
+  <!-- Bouton de l’animation M08 : affiché par le script seulement si l’animation est permise et la grande version visible -->
+  <button class="bouton bouton--secondaire schema-ospf__rejouer" type="button" hidden>Rejouer l’animation</button>
+</div>

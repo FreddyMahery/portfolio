@@ -1,0 +1,80 @@
+---
+// Tableau de résultats (cahier v3, 9.6) : vrai tableau avec légende, en-têtes de ligne et de colonne,
+// dans une zone qui défile au clavier si le tableau est plus large que la page.
+// La zone est une <section> nommée par la légende : c’est l’équivalent natif de role="region" (9.6).
+import { fr } from '../lib/typo.js';
+
+interface Props {
+  id: string;
+  legende: string;
+  colonnes: string[];
+  lignes: string[][];
+}
+const { id, legende, colonnes, lignes } = Astro.props;
+const estNombre = (valeur) => /^[\d\s ,.%×+−-]+$/.test(valeur.trim());
+---
+
+<section class="tableau" tabindex="0" aria-labelledby={id}>
+  <table>
+    <caption id={id}>{fr(legende)}</caption>
+    <thead>
+      <tr>{colonnes.map((colonne) => <th scope="col">{fr(colonne)}</th>)}</tr>
+    </thead>
+    <tbody>
+      {lignes.map((ligne) => (
+        <tr>
+          <th scope="row">{fr(ligne[0])}</th>
+          {ligne.slice(1).map((cellule) => <td class:list={{ nombre: estNombre(cellule) }}>{fr(cellule)}</td>)}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</section>
+
+<style>
+  .tableau {
+    overflow-x: auto;
+    margin-bottom: var(--espace-16);
+    border: var(--trait-fin) solid var(--bordure);
+    border-radius: var(--rayon-moyen);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: var(--taille-petit);
+    line-height: var(--interligne-petit);
+  }
+
+  caption {
+    padding: var(--espace-12) var(--espace-16);
+    font-weight: var(--graisse-forte);
+    text-align: left;
+    background: var(--surface);
+  }
+
+  th,
+  td {
+    padding: var(--espace-8) var(--espace-16);
+    border-top: var(--trait-fin) solid var(--bordure);
+    text-align: left;
+    vertical-align: top;
+    hyphens: auto;
+  }
+
+  thead th {
+    font-family: var(--police-code);
+    font-size: var(--taille-code);
+    font-weight: var(--graisse-normale);
+    color: var(--secondaire);
+  }
+
+  tbody th {
+    min-width: 8rem;
+  }
+
+  .nombre {
+    text-align: right;
+    white-space: nowrap;
+  }
+</style>

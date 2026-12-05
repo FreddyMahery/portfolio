@@ -1,0 +1,74 @@
+---
+// Carte de la distinction (photobioréacteur, 2e prix) : titre, phrase, badge « Prix officiel », lien vers la page.
+import Badge from './Badge.astro';
+import Icone from './Icone.astro';
+import LienFleche from './LienFleche.astro';
+import { fr } from '../lib/typo.js';
+
+interface Props {
+  titre: string;
+  phrase: string;
+  preuve?: { type: 'teste' | 'notebook' | 'recette' | 'prix' };
+  href: string;
+  brouillon?: boolean;
+}
+const { titre, phrase, preuve, href, brouillon = false } = Astro.props;
+---
+
+<article class="distinction">
+  <Icone nom="trophee" />
+  <div class="distinction__corps">
+    <p class="distinction__surtitre">Distinction</p>
+    <h3 class="distinction__titre">{fr(titre)}</h3>
+    <p class="distinction__phrase">{fr(phrase)}</p>
+    <div class="distinction__pied">
+      <Badge preuve={preuve} />
+      {brouillon && <span class="mention-brouillon">Brouillon</span>}
+      <LienFleche href={href} texte="Voir le projet" />
+    </div>
+  </div>
+</article>
+
+<style>
+  .distinction {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espace-16) var(--espace-24);
+    padding: var(--espace-24);
+    border: var(--trait-fin) solid var(--bordure);
+    border-left: var(--trait-repere) solid var(--principale);
+    border-radius: var(--rayon-moyen);
+    background: var(--fond);
+  }
+
+  .distinction__corps {
+    flex: 1 1 16rem;
+  }
+
+  .distinction__surtitre {
+    margin: 0 0 var(--espace-4);
+    font-family: var(--police-code);
+    font-size: var(--taille-code);
+    letter-spacing: var(--interlettre-surtitre);
+    text-transform: uppercase;
+    color: var(--principale);
+  }
+
+  .distinction__titre {
+    margin: 0 0 var(--espace-8);
+    font-size: var(--taille-grand);
+    line-height: var(--interligne-sous-titre);
+  }
+
+  .distinction__phrase {
+    margin: 0 0 var(--espace-12);
+    color: var(--secondaire);
+  }
+
+  .distinction__pied {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--espace-8) var(--espace-16);
+  }
+</style>

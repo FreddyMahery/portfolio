@@ -1,4 +1,9 @@
 ---
+// En-tête du site (cahier v3, 6.3) :
+// - moins de 48 rem : deux lignes (marque ; menu en 14 px), 120 px au plus, non collant ;
+// - 48 à 64 rem : une ligne, menu en 16 px, écart de 16 px, collant si l’écran fait 32 rem de haut ;
+// - 64 rem et plus : écart de 32 px.
+// Aucun menu caché : les quatre entrées et le CV restent visibles à toutes les largeurs.
 import Marque from './Marque.astro';
 import { cv, menu } from '../data/site.js';
 
@@ -11,15 +16,19 @@ const { actif } = Astro.props;
 <header class="entete">
   <div class="conteneur entete__interieur">
     <Marque />
-    <nav aria-label="Navigation principale">
+    <nav class="entete__nav" aria-label="Menu principal">
       <ul class="menu">
-        {menu.map((lien) => (
+        {menu.map((entree) => (
           <li>
-            <a class="menu__lien" href={lien.href} aria-current={actif === lien.cle ? 'page' : undefined}>{lien.texte}</a>
+            <a class="menu__lien" href={entree.href} aria-current={actif === entree.cle ? 'page' : undefined}>
+              {entree.texte}
+            </a>
           </li>
         ))}
         {cv.disponible && (
-          <li><a class="bouton bouton--secondaire menu__cv" href={cv.chemin}>CV (PDF)</a></li>
+          <li>
+            <a class="menu__lien menu__cv" href={cv.chemin}>CV<span class="menu__pdf"> (PDF)</span></a>
+          </li>
         )}
       </ul>
     </nav>
@@ -28,6 +37,7 @@ const { actif } = Astro.props;
 
 <style>
   .entete {
+    background: var(--fond);
     border-bottom: var(--trait-fin) solid var(--bordure);
   }
 
@@ -36,14 +46,18 @@ const { actif } = Astro.props;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: var(--espace-4) var(--espace-24);
-    padding-block: var(--espace-12);
+    column-gap: var(--espace-24);
+    padding-block: var(--espace-8);
+  }
+
+  /* Téléphone : le menu occupe toute la deuxième ligne. */
+  .entete__nav {
+    flex-basis: 100%;
   }
 
   .menu {
     display: flex;
-    flex-wrap: wrap;
-    align-items: center;
+    flex-wrap: wrap; /* un texte agrandi passe à la ligne au lieu de déborder */
     column-gap: var(--espace-12);
     margin: 0;
     padding: 0;
@@ -54,8 +68,10 @@ const { actif } = Astro.props;
   .menu__lien {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
+    min-width: var(--espace-24);
     min-height: var(--hauteur-cible);
-    border-block: var(--trait-bordure) solid transparent; /* garde tous les liens alignés */
+    font-weight: var(--graisse-forte);
     color: var(--texte);
     text-decoration: none;
   }
@@ -65,17 +81,72 @@ const { actif } = Astro.props;
   }
 
   .menu__lien[aria-current="page"] {
-    border-bottom-color: var(--principale);
+    color: var(--principale);
+    text-decoration: underline;
+    text-decoration-thickness: var(--trait-bordure);
+    text-underline-offset: 0.4em;
   }
 
-  .menu__cv {
-    padding-inline: var(--espace-8);
+  /* « (PDF) » est lu par les lecteurs d’écran mais masqué à l’écran sur téléphone. */
+  .menu__pdf {
+    position: absolute;
+    width: var(--taille-masquee);
+    height: var(--taille-masquee);
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 
   @media (min-width: 48rem) {
+    .entete__interieur {
+      flex-wrap: nowrap;
+    }
+
+    .entete__nav {
+      flex-basis: auto;
+    }
+
+    .menu {
+      align-items: center;
+      column-gap: var(--espace-16);
+      font-size: var(--taille-corps);
+    }
+
+    .menu__pdf {
+      position: static;
+      width: auto;
+      height: auto;
+      overflow: visible;
+      clip-path: none;
+    }
+
+    /* CV en bouton secondaire */
+    .menu__cv {
+      padding-inline: var(--espace-16);
+      border: var(--trait-bordure) solid var(--principale);
+      border-radius: var(--rayon-petit);
+      color: var(--principale);
+    }
+
+    .menu__cv:hover {
+      color: var(--sur-principale);
+      background: var(--principale);
+    }
+  }
+
+  /* En-tête collant seulement si l’écran est assez haut (téléphone en paysage : non collant). */
+  @media (min-width: 48rem) and (min-height: 32rem) {
+    .entete {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: var(--ombre-entete);
+    }
+  }
+
+  @media (min-width: 64rem) {
     .menu {
       column-gap: var(--espace-32);
-      font-size: var(--taille-corps);
     }
 
     .menu__cv {

@@ -1,0 +1,21 @@
+---
+// En-tête d’une section : surtitre numéroté (« 01 · Projets »), titre h2 et phrase d’introduction.
+import { fr } from '../lib/typo.js';
+
+interface Props {
+  id: string;
+  surtitre: string;
+  titre: string;
+  intro?: string;
+  numero?: number;
+  centre?: boolean;
+}
+const { id, surtitre, titre, intro, numero, centre = false } = Astro.props;
+const prefixe = numero ? `${String(numero).padStart(2, '0')} · ` : '';
+---
+
+<div class:list={['titre-section', { 'titre-section--centre': centre }]}>
+  <p class="surtitre">{prefixe}{fr(surtitre)}</p>
+  <h2 id={id}>{fr(titre)}</h2>
+  {intro && <p class="titre-section__intro">{fr(intro)}</p>}
+</div>

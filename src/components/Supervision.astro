@@ -1,0 +1,137 @@
+---
+// Tableau de supervision fictif de la page Stage (cahier v3, 7.3, F6) : « Exemple fictif » sur sa propre ligne,
+// au-dessus du titre. La courbe est décorative ; la légende (7.15) dit ce que montre le tableau.
+import Icone from './Icone.astro';
+import { fr } from '../lib/typo.js';
+
+const courbe = 'M0 92 L24 88 L48 90 L72 84 L96 86 L120 80 L144 83 L168 78 L184 30 L196 22 L208 70 L232 80 L256 76 L280 82 L304 79 L320 81';
+const alarmes = [
+  { texte: 'Lien coupé · site A', classe: 'critique' },
+  { texte: 'Lien coupé · site A (doublon)', classe: 'doublon' },
+  { texte: 'Processeur chargé · routeur B', classe: 'avertissement' },
+];
+---
+
+<figure class="supervision" aria-labelledby="supervision-legende">
+  <p class="supervision__fictif">Exemple fictif</p>
+  <p class="supervision__titre">Supervision · trafic d’un lien</p>
+  <div class="supervision__graphique">
+    <svg class="supervision__courbe" viewBox="0 0 320 112" aria-hidden="true" focusable="false">
+      <g class="supervision__grille" stroke-width="1">
+        <line x1="0" y1="20" x2="320" y2="20" />
+        <line x1="0" y1="56" x2="320" y2="56" />
+        <line x1="0" y1="92" x2="320" y2="92" />
+      </g>
+      <path class="supervision__trace" d={courbe} fill="none" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+      <circle class="supervision__pic-point" cx="196" cy="22" r="6" stroke-width="2.5" />
+    </svg>
+    <p class="supervision__pic">{fr('Pic inhabituel : anomalie ou panne ?')}</p>
+  </div>
+  <ul class="supervision__alarmes">
+    {alarmes.map((alarme) => (
+      <li class:list={['supervision__alarme', `supervision__alarme--${alarme.classe}`]}>
+        <Icone nom="alarme" classe="supervision__icone" />
+        {alarme.texte}
+      </li>
+    ))}
+  </ul>
+  <figcaption class="visuellement-cache" id="supervision-legende">
+    {fr('Exemple fictif de tableau de supervision : une courbe de trafic avec un pic et trois alarmes, dont un doublon.')}
+  </figcaption>
+</figure>
+
+<style>
+  .supervision {
+    margin: 0;
+    padding: var(--espace-16);
+    border: var(--trait-fin) solid var(--bordure);
+    border-radius: var(--rayon-grand);
+    background: var(--surface);
+  }
+
+  .supervision__fictif {
+    display: inline-block;
+    margin: 0 0 var(--espace-8);
+    padding: var(--espace-4) var(--espace-8);
+    border: var(--trait-fin) dashed var(--secondaire);
+    border-radius: var(--rayon-petit);
+    font-family: var(--police-code);
+    font-size: var(--taille-code);
+    letter-spacing: var(--interlettre-surtitre);
+    text-transform: uppercase;
+    color: var(--secondaire);
+  }
+
+  .supervision__titre {
+    margin: 0 0 var(--espace-12);
+    font-weight: var(--graisse-forte);
+  }
+
+  .supervision__graphique {
+    padding: var(--espace-12);
+    border-radius: var(--rayon-moyen);
+    background: var(--fond);
+  }
+
+  .supervision__courbe {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .supervision__grille {
+    stroke: var(--bordure);
+  }
+
+  .supervision__trace {
+    stroke: var(--principale);
+  }
+
+  .supervision__pic-point {
+    fill: var(--fond);
+    stroke: var(--erreur);
+  }
+
+  .supervision__pic {
+    margin: var(--espace-8) 0 0;
+    font-size: var(--taille-petit);
+    font-weight: var(--graisse-forte);
+    color: var(--erreur);
+  }
+
+  .supervision__alarmes {
+    display: grid;
+    gap: var(--espace-8);
+    margin: var(--espace-12) 0 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--taille-petit);
+    line-height: var(--interligne-petit);
+  }
+
+  .supervision__alarme {
+    display: flex;
+    align-items: center;
+    gap: var(--espace-8);
+    padding: var(--espace-8) var(--espace-12);
+    border-left: var(--trait-repere) solid var(--erreur);
+    border-radius: 0 var(--rayon-petit) var(--rayon-petit) 0;
+    background: var(--fond);
+  }
+
+  .supervision__alarme--doublon {
+    border-left-style: dashed;
+    color: var(--secondaire);
+  }
+
+  .supervision__alarme--avertissement {
+    border-left-color: var(--principale);
+  }
+
+  .supervision__alarme :global(.supervision__icone) {
+    flex: none;
+    width: var(--taille-icone-petite);
+    height: var(--taille-icone-petite);
+    color: currentColor;
+  }
+</style>

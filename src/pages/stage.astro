@@ -1,18 +1,133 @@
 ---
+// Stage (cahier v3, 7.3) : ce que l’entreprise gagne et comment le sujet sera construit.
 import Base from '../layouts/Base.astro';
+import BandeauAppel from '../components/BandeauAppel.astro';
+import Carte from '../components/Carte.astro';
+import Encadre from '../components/Encadre.astro';
+import Fiche from '../components/Fiche.astro';
+import Supervision from '../components/Supervision.astro';
+import Tableau from '../components/Tableau.astro';
 import TitrePage from '../components/TitrePage.astro';
+import TitreSection from '../components/TitreSection.astro';
+import { apports, deroule, exemples, fiche, methode, niveaux } from '../data/stage.js';
+import { cv } from '../data/site.js';
+import { fr } from '../lib/typo.js';
 import '../styles/pages/stage.css';
 ---
 
 <Base
-  actif="stage"
   titre="Stage de mémoire · Freddy MAHERY NOMENA"
-  description={'Thème proposé : IA appliquée à la supervision et à l’exploitation des réseaux. Méthode, exemples de sujets et gestion des données.'}
+  description="Thème proposé : IA appliquée à la supervision et à l’exploitation des réseaux. Méthode, exemples de sujets, données et déroulé."
+  actif="stage"
 >
-  <TitrePage
-    fil={[{ texte: 'Accueil', href: '/' }, { texte: 'Stage' }]}
-    surtitre="Stage de mémoire · Master 2 MISA"
-    titre="IA appliquée à la supervision et à l’exploitation des réseaux"
-    chapeau="C’est le thème que j’ai proposé à la formation MISA. Le sujet exact se construit avec l’entreprise, à partir de ses problèmes réels, puis il est validé par les encadrants."
-  />
+  <div class="section section--titre">
+    <div class="conteneur stage-entete">
+      <div>
+        <TitrePage
+          nu
+          fil={[{ texte: 'Accueil', href: '/' }, { texte: 'Stage' }]}
+          surtitre="Stage de mémoire · Master 2 MISA"
+          titre="IA appliquée à la supervision et à l’exploitation des réseaux"
+          chapeau="C’est le thème que j’ai proposé à la formation MISA. Le sujet exact se construit avec l’entreprise, à partir de ses problèmes réels, puis il est validé par les encadrants."
+        />
+        <Fiche lignes={fiche} />
+        <div class="groupe-boutons">
+          <div class="groupe-boutons__liste">
+            <a class="bouton" href="/contact.html">Proposer un sujet</a>
+            {cv.disponible && <a class="bouton bouton--secondaire" href={cv.chemin}>Télécharger le CV</a>}
+          </div>
+        </div>
+      </div>
+      <Supervision />
+    </div>
+  </div>
+
+  <section class="section" aria-labelledby="titre-methode">
+    <div class="conteneur">
+      <TitreSection
+        id="titre-methode"
+        numero={1}
+        surtitre="Méthode"
+        titre="Comment je construis le sujet avec vous"
+        intro="Le sujet naît d’un problème de l’entreprise, pas d’une idée toute faite."
+      />
+      <ol class="stage-methode liste-nue">
+        {methode.map((etape, i) => (
+          <li><Carte titre={etape.titre} texte={etape.texte} numero={i + 1} variante="douce" /></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--surface" aria-labelledby="titre-exemples">
+    <div class="conteneur">
+      <TitreSection
+        id="titre-exemples"
+        numero={2}
+        surtitre="Exemples"
+        titre="Des sujets possibles, à discuter"
+        intro="Des pistes, pas un sujet figé : le choix dépend de vos besoins et de vos données."
+        centre
+      />
+      <ul class="stage-exemples liste-nue">
+        {exemples.map((exemple) => (
+          <li><Carte titre={exemple.titre} texte={exemple.texte} icone={exemple.icone} centre /></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="titre-donnees">
+    <div class="conteneur">
+      <TitreSection
+        id="titre-donnees"
+        numero={3}
+        surtitre="Données"
+        titre="Et si les données sont sensibles ?"
+        intro="Trois niveaux, du plus réel au plus simple à obtenir."
+      />
+      <ol class="niveaux liste-nue">
+        {niveaux.map((niveau) => (
+          <li class="niveaux__niveau">
+            <span class="niveaux__numero">{niveau.niveau}</span>
+            <span class="niveaux__titre">{fr(niveau.titre)}</span>
+          </li>
+        ))}
+      </ol>
+      <div class="stage-clause">
+        <Encadre titre="Une clause sur les données dans la convention">
+          <p>Si l’accès aux données réelles tarde, le travail continue au niveau suivant.</p>
+        </Encadre>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--surface" aria-labelledby="titre-deroule">
+    <div class="conteneur">
+      <TitreSection
+        id="titre-deroule"
+        numero={4}
+        surtitre="Déroulé"
+        titre="Six mois, cinq livrables"
+        intro="Un déroulé indicatif, ajusté avec l’entreprise et l’encadrant."
+      />
+      <Tableau id="legende-deroule" legende="Déroulé indicatif du stage, mois par mois" colonnes={deroule.colonnes} lignes={deroule.lignes} />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="titre-apports">
+    <div class="conteneur">
+      <TitreSection id="titre-apports" numero={5} surtitre="Ce que j’apporte" titre="Ce que j’apporte à votre équipe" />
+      <dl class="apports">
+        {apports.map((apport) => (
+          <div class="apports__ligne">
+            <dt class="apports__nom">{apport.nom}</dt>
+            <dd class="apports__texte">{fr(apport.texte)}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+
+  <BandeauAppel page="stage" />
 </Base>

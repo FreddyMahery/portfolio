@@ -1,0 +1,13 @@
+---
+// Étiquettes d’un projet : un pilier, puis trois techniques au plus.
+interface Props {
+  pilier: string;
+  techniques: string[];
+}
+const { pilier, techniques } = Astro.props;
+---
+
+<ul class="etiquettes">
+  <li class="etiquettes__element etiquettes__element--pilier">{pilier}</li>
+  {techniques.slice(0, 3).map((technique) => <li class="etiquettes__element">{technique}</li>)}
+</ul>

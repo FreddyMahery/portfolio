@@ -1,9 +1,126 @@
-/* Styles propres à la page « Accueil ». Les styles communs sont dans global.css. */
+/* Accueil (cahier v3, 7.1 et 9.3) */
 
-/* « télécommunications » doit tenir sur une ligne dès 320 px de large. */
-.titre-page--affiche h1 {
+/* Accroche : une colonne ; texte et illustration côte à côte à partir de 64 rem (7/5) */
+.accroche {
+  display: grid;
+  gap: var(--espace-32) var(--gouttiere);
+}
+
+.accroche__identite {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-12) var(--espace-16);
+  margin-bottom: var(--espace-24);
+}
+
+.accroche__photo {
+  width: var(--taille-photo-ronde);
+  height: var(--taille-photo-ronde);
+  border: var(--trait-bordure) solid var(--principale);
+  border-radius: var(--rayon-pilule);
+  object-fit: cover;
+}
+
+.accroche__forte {
   max-width: var(--largeur-lecture);
-  font-size: var(--taille-affiche);
-  line-height: var(--interligne-affiche);
-  letter-spacing: var(--interlettre-affiche);
+}
+
+@media (min-width: 64rem) {
+  .accroche {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: center;
+  }
+}
+
+/* 01 · Projets */
+.couches {
+  display: grid;
+  gap: var(--espace-16);
+  margin-bottom: var(--espace-24);
+}
+
+.accueil__distinction {
+  margin-bottom: var(--espace-16);
+}
+
+/* 03 · Parcours : les trois domaines, en colonne sur téléphone, en ligne à partir de 48 rem */
+.noeuds {
+  display: grid;
+  gap: var(--espace-24);
+  margin-bottom: var(--espace-48);
+}
+
+.noeud {
+  position: relative;
+  z-index: 0; /* le trait passe derrière les pastilles, au-dessus du fond de la section */
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: var(--espace-16);
+  align-items: start;
+}
+
+/* Trait décoratif d’un nœud au suivant : vertical sur téléphone, horizontal à partir de 48 rem */
+.noeud:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: calc(var(--taille-noeud) / 2);
+  left: calc(var(--taille-noeud) / 2 - var(--trait-bordure) / 2);
+  height: calc(100% + var(--espace-24));
+  border-left: var(--trait-bordure) solid var(--bordure);
+  transform-origin: top;
+}
+
+.noeud__pastille {
+  display: grid;
+  grid-row: span 2;
+  place-items: center;
+  width: var(--taille-noeud);
+  height: var(--taille-noeud);
+  border: var(--trait-bordure) solid var(--principale);
+  border-radius: var(--rayon-pilule);
+  background: var(--fond);
+}
+
+.noeud__titre {
+  margin: 0 0 var(--espace-4);
+  font-size: var(--taille-grand);
+}
+
+.noeud__texte {
+  margin: 0;
+  color: var(--secondaire);
+}
+
+.accueil__frise {
+  max-width: var(--largeur-lecture);
+  margin-bottom: var(--espace-24);
+}
+
+@media (min-width: 48rem) {
+  .noeuds {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--gouttiere);
+  }
+
+  .noeud {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+    row-gap: var(--espace-12);
+  }
+
+  .noeud__pastille {
+    grid-row: auto;
+  }
+
+  .noeud:not(:last-child)::after {
+    top: calc(var(--taille-noeud) / 2 - var(--trait-bordure) / 2);
+    left: calc(var(--taille-noeud) / 2);
+    width: calc(100% + var(--gouttiere));
+    height: 0;
+    border-top: var(--trait-bordure) solid var(--bordure);
+    border-left: 0;
+    transform-origin: left;
+  }
 }

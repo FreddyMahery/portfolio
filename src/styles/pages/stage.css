@@ -1,1 +1,135 @@
-/* Styles propres à la page « Stage ». Les styles communs sont dans global.css. */
+/* Stage (cahier v3, 7.3 et 9.3) */
+
+/* En-tête : texte et fiche, puis le tableau de supervision ; côte à côte à partir de 64 rem */
+.stage-entete {
+  display: grid;
+  gap: var(--espace-32) var(--gouttiere);
+}
+
+@media (min-width: 64rem) {
+  .stage-entete {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: start;
+  }
+}
+
+/* Méthode : une colonne sous 48 rem, grille automatique entre 48 et 64 rem, cinq en ligne au-delà */
+.stage-methode {
+  display: grid;
+  gap: var(--gouttiere);
+}
+
+@media (min-width: 48rem) {
+  .stage-methode {
+    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .stage-methode {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
+/* Exemples : grille centrée */
+.stage-exemples {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--gouttiere);
+}
+
+.stage-exemples > li {
+  flex: 1 1 var(--colonne-min);
+  max-width: 22rem;
+}
+
+/* Niveaux de données : en colonne avec des flèches vers le bas, en ligne à partir de 48 rem */
+.niveaux {
+  display: grid;
+  gap: var(--espace-32);
+  margin-bottom: var(--espace-32);
+}
+
+.niveaux__niveau {
+  position: relative;
+  display: grid;
+  gap: var(--espace-4);
+  padding: var(--espace-16) var(--espace-24);
+  border: var(--trait-bordure) solid var(--principale);
+  border-radius: var(--rayon-moyen);
+  text-align: center;
+}
+
+.niveaux__niveau + .niveaux__niveau::before {
+  content: "↓" / "";
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-weight: var(--graisse-forte);
+  line-height: var(--espace-32);
+  color: var(--principale);
+}
+
+.niveaux__numero {
+  font-family: var(--police-code);
+  font-size: var(--taille-code);
+  text-transform: uppercase;
+  letter-spacing: var(--interlettre-surtitre);
+  color: var(--principale);
+}
+
+.niveaux__titre {
+  font-weight: var(--graisse-forte);
+}
+
+@media (min-width: 48rem) {
+  .niveaux {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .niveaux__niveau + .niveaux__niveau::before {
+    content: "→" / "";
+    top: 50%;
+    bottom: auto;
+    left: auto;
+    right: 100%;
+    width: var(--espace-32);
+    text-align: center;
+    transform: translateY(-50%);
+  }
+}
+
+.stage-clause {
+  max-width: var(--largeur-lecture);
+}
+
+/* Ce que j’apporte */
+.apports {
+  margin: 0;
+  border-top: var(--trait-fin) solid var(--bordure);
+}
+
+.apports__ligne {
+  display: grid;
+  gap: var(--espace-4);
+  padding-block: var(--espace-12);
+  border-bottom: var(--trait-fin) solid var(--bordure);
+}
+
+.apports__nom {
+  font-weight: var(--graisse-forte);
+}
+
+.apports__texte {
+  margin: 0;
+  color: var(--secondaire);
+}
+
+@media (min-width: 48rem) {
+  .apports__ligne {
+    grid-template-columns: 12rem minmax(0, 1fr);
+    gap: var(--gouttiere);
+  }
+}

@@ -1,1 +1,15 @@
-/* Styles propres à la page « 404 ». Les styles communs sont dans global.css. */
+/* Page 404 (cahier v3, 7.14) */
+.traceroute {
+  max-width: var(--largeur-lecture);
+  margin: 0 0 var(--espace-32);
+  padding: var(--espace-16) var(--espace-24);
+  overflow-x: auto;
+  border-radius: var(--rayon-moyen);
+  line-height: var(--interligne-corps);
+  color: var(--texte);
+  background: var(--surface);
+}
+
+.traceroute__ligne--echec {
+  color: var(--erreur);
+}

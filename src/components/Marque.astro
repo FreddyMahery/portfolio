@@ -1,5 +1,6 @@
 ---
-// Logo suivi du nom : lien vers l'accueil, utilisé dans l'en-tête et le pied de page.
+// Logo suivi du nom : lien vers l’accueil, dans l’en-tête et le pied de page.
+// Le logo est décoratif ; le nom donne le texte du lien.
 import Logo from './Logo.astro';
 import { nom } from '../data/site.js';
 ---
@@ -8,3 +9,24 @@ import { nom } from '../data/site.js';
   <Logo />
   <span class="marque__nom">{nom}</span>
 </a>
+
+<style>
+  .marque {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--espace-12);
+    min-height: var(--hauteur-cible);
+    color: var(--principale); /* le logo suit cette couleur, donc le thème */
+    text-decoration: none;
+  }
+
+  .marque__nom {
+    font-weight: var(--graisse-forte);
+    line-height: var(--interligne-petit);
+    color: var(--texte);
+  }
+
+  .marque:hover .marque__nom {
+    color: var(--principale);
+  }
+</style>

@@ -1,0 +1,46 @@
+---
+// Pastille de statut : « Recherche un stage de mémoire », « Mémoire en cours », « Obtenue ».
+// Le texte passe à la ligne s’il le faut (F5).
+import { fr } from '../lib/typo.js';
+
+interface Props {
+  texte: string;
+  variante?: 'recherche' | 'en-cours' | 'obtenu';
+}
+const { texte, variante = 'obtenu' } = Astro.props;
+---
+
+<span class:list={['pastille', `pastille--${variante}`]}>{fr(texte)}</span>
+
+<style>
+  .pastille {
+    display: inline-flex;
+    align-items: baseline;
+    gap: var(--espace-8);
+    max-width: 100%;
+    padding: var(--espace-4) var(--espace-12);
+    border: var(--trait-fin) solid transparent; /* visible en couleurs forcées */
+    border-radius: var(--rayon-grand);
+    font-size: var(--taille-petit);
+    font-weight: var(--graisse-forte);
+    line-height: var(--interligne-petit);
+    color: var(--principale);
+    background: var(--accent-doux);
+  }
+
+  .pastille::before {
+    content: "";
+    flex: none;
+    width: var(--espace-8);
+    height: var(--espace-8);
+    border-radius: var(--rayon-pilule);
+    background: currentColor;
+    transform: translateY(-0.05em);
+  }
+
+  .pastille--en-cours {
+    border-color: var(--bordure);
+    color: var(--secondaire);
+    background: var(--fond);
+  }
+</style>

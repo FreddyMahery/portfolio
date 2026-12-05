@@ -1,12 +1,23 @@
 ---
+// Merci (cahier v3, 7.12) : page d’arrivée après l’envoi du formulaire. Jamais indexée, pas de bandeau.
 import Base from '../layouts/Base.astro';
-import TitrePage from '../components/TitrePage.astro';
+import Icone from '../components/Icone.astro';
+import LienFleche from '../components/LienFleche.astro';
 import '../styles/pages/merci.css';
 ---
 
 <Base titre="Message envoyé · Freddy MAHERY NOMENA" noindex>
-  <TitrePage titre="Message envoyé" chapeau={'Merci ! Je vous réponds dès que possible, par e-mail.'}>
-    <p><a class="bouton" href="/">Retour à l’accueil</a></p>
-    <p><a href="/projets.html">Voir mes projets →</a></p>
-  </TitrePage>
+  <div class="section">
+    <div class="conteneur merci titre-page">
+      <span class="merci__pastille"><Icone nom="coche" classe="merci__coche" /></span>
+      <h1>Message envoyé</h1>
+      <p class="chapeau">Merci&nbsp;! Je vous réponds dès que possible, par e-mail.</p>
+      <div class="groupe-boutons">
+        <div class="groupe-boutons__liste merci__boutons">
+          <a class="bouton" href="/">Retour à l’accueil</a>
+        </div>
+      </div>
+      <LienFleche href="/projets.html" texte="Voir mes projets" />
+    </div>
+  </div>
 </Base>

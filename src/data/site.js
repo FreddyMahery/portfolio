@@ -1,13 +1,28 @@
-// Informations communes à tout le site : une seule source pour le menu et le pied de page.
+// Informations communes à tout le site : une seule source pour le menu, le pied de page et les pages.
 import { existsSync } from 'node:fs';
 
 const cheminCv = '/cv/CV_Freddy_MAHERY_NOMENA.pdf';
 
 export const nom = 'Freddy MAHERY NOMENA';
+export const prenom = 'Freddy';
 export const accroche = 'L’informatique et l’IA au service des télécommunications.';
+export const ville = 'Antananarivo, Madagascar';
 
-// Adresse de contact : lue dans le fichier .env (voir .env.exemple), jamais écrite dans le code.
+// Passer à false quand le stage est trouvé (cahier, 20.3).
+export const rechercheStage = true;
+
+// Adresse de contact : lue dans le fichier .env (ou dans Netlify), jamais écrite dans le code.
 export const courriel = import.meta.env.COURRIEL_CONTACT ?? '';
+
+// Contexte de construction fourni par Netlify : production, deploy-preview ou branch-deploy.
+// Sur le poste de travail, il n’est pas défini.
+export const contexte = import.meta.env.CONTEXT ?? process.env.CONTEXT ?? 'local';
+export const enProduction = contexte === 'production';
+
+// S09 (AUTO-10) : sans adresse de contact, la construction de production échoue.
+if (enProduction && !courriel) {
+  throw new Error('COURRIEL_CONTACT est vide : la construction de production est arrêtée (S09).');
+}
 
 // Le lien vers le CV apparaît dès que le PDF est déposé dans public/cv/.
 export const cv = {
@@ -37,3 +52,10 @@ export const profils = [
     publie: false,
   },
 ];
+
+// Page « Mentions légales et confidentialité » (cahier v3, 7.13) :
+// - miseAJour : date du dernier changement du texte ;
+// - doubleAuthentification : passer à true seulement quand l’accès à Netlify et à la messagerie
+//   est réellement protégé par une double authentification (SEC-05) ;
+// - gsap : true dès que les animations GSAP sont en place (crédit de licence).
+export const confidentialite = { miseAJour: '2026-12-05', doubleAuthentification: false, gsap: true };

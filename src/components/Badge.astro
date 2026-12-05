@@ -1,0 +1,41 @@
+---
+// Badge de preuve (cahier v3, 4.2) : il n’existe que si sa preuve est enregistrée dans le contenu.
+// Sans champ « preuve », rien n’est affiché (contrôle AUTO-11 : le schéma n’a pas de champ « badge » seul).
+import Icone from './Icone.astro';
+import { badges } from '../data/badges.js';
+
+interface Props {
+  preuve?: { type: keyof typeof badges };
+}
+const { preuve } = Astro.props;
+const badge = preuve ? badges[preuve.type] : undefined;
+---
+
+{badge && (
+  <span class="badge">
+    <Icone nom={`badge-${preuve.type}`} classe="badge__icone" />
+    {badge.libelle}
+  </span>
+)}
+
+<style>
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--espace-8);
+    padding: var(--espace-4) var(--espace-8);
+    border: var(--trait-fin) solid transparent;
+    border-radius: var(--rayon-petit);
+    font-size: var(--taille-petit);
+    font-weight: var(--graisse-forte);
+    line-height: var(--interligne-petit);
+    color: var(--principale);
+    background: var(--accent-doux);
+  }
+
+  .badge :global(.badge__icone) {
+    flex: none;
+    width: var(--taille-icone-petite);
+    height: var(--taille-icone-petite);
+  }
+</style>

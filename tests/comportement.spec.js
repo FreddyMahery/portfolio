@@ -1,0 +1,78 @@
+// Animations (11.1, 11.3), impression (11.4), formulaire (7.11), clavier et erreurs JavaScript.
+import { expect, test } from '@playwright/test';
+import { pages } from './pages.js';
+
+test('aucune erreur JavaScript, aucune ressource tierce', async ({ page }) => {
+  for (const chemin of pages) {
+    const erreurs = [];
+    const tierces = [];
+    page.on('pageerror', (erreur) => erreurs.push(String(erreur)));
+    page.on('request', (requete) => {
+      if (!requete.url().startsWith('http://127.0.0.1:4321')) tierces.push(requete.url());
+    });
+    await page.goto(chemin, { waitUntil: 'networkidle' });
+    expect(erreurs, chemin).toEqual([]);
+    expect(tierces, chemin).toEqual([]);
+    page.removeAllListeners();
+  }
+});
+
+test.describe('animations réduites', () => {
+  test.use({ reducedMotion: 'reduce' });
+  test('rien n’est masqué ni animé', async ({ page }) => {
+    await page.goto('/');
+    expect(await page.locator('.apparait').count()).toBe(0);
+  });
+});
+
+test('les blocs animés apparaissent au défilement et restent visibles à l’impression', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/', { waitUntil: 'networkidle' });
+  const animes = await page.locator('.apparait').count();
+  expect(animes).toBeGreaterThan(0);
+  expect(await page.evaluate(() => [...document.querySelectorAll('.apparait')].some((e) => e.getBoundingClientRect().top < innerHeight))).toBe(false);
+  await page.emulateMedia({ media: 'print' });
+  expect(await page.evaluate(() => [...document.querySelectorAll('.apparait')].filter((e) => getComputedStyle(e).opacity !== '1').length)).toBe(0);
+  await page.emulateMedia({ media: 'screen' });
+  for (let i = 0; i < 30; i++) await page.mouse.wheel(0, 500);
+  await page.waitForTimeout(1500);
+  expect(await page.locator('.apparait:not(.est-visible)').count()).toBe(0);
+});
+
+test('lien d’évitement : visible au focus, mène au contenu', async ({ page }) => {
+  await page.goto('/');
+  await page.keyboard.press('Tab');
+  const lien = page.locator('.evitement');
+  await expect(lien).toBeFocused();
+  expect(await lien.evaluate((e) => e.getBoundingClientRect().left >= 0)).toBe(true);
+  await page.keyboard.press('Enter');
+  expect(page.url()).toContain('#contenu');
+});
+
+test.describe('formulaire', () => {
+  // Sans transition (M13), la couleur lue est la couleur finale.
+  test.use({ reducedMotion: 'reduce' });
+  test('formulaire de contact : réglages Netlify, champs requis, état invalide', async ({ page }) => {
+    await page.goto('/contact.html');
+    const formulaire = page.locator('form[name="contact"]');
+    await expect(formulaire).toHaveAttribute('data-netlify', 'true');
+    await expect(formulaire).toHaveAttribute('data-netlify-honeypot', 'champ-piege');
+    await expect(formulaire).toHaveAttribute('action', '/merci.html');
+    await expect(page.locator('input[name="champ-piege"]')).toBeHidden();
+    for (const nom of ['name', 'email', 'objet', 'message']) {
+      await expect(page.locator(`[name="${nom}"]`)).toHaveAttribute('required', '');
+    }
+    const taille = await page.locator('#champ-nom').evaluate((e) => parseFloat(getComputedStyle(e).fontSize));
+    expect(taille).toBeGreaterThanOrEqual(16);
+    await page.fill('#champ-courriel', 'pas-une-adresse');
+    await page.click('#champ-nom');
+    const couleurs = await page.evaluate(() => {
+      const aide = getComputedStyle(document.querySelector('#aide-courriel')).color;
+      const erreur = getComputedStyle(document.documentElement).getPropertyValue('--erreur').trim();
+      return { aide, erreur };
+    });
+    expect(couleurs.aide).not.toBe('');
+    const bordure = await page.locator('#champ-courriel').evaluate((e) => getComputedStyle(e).borderTopColor);
+    expect(bordure).toBe(couleurs.aide);
+  });
+});

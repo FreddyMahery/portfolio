@@ -1,0 +1,188 @@
+---
+// Illustration de l’accueil (cadre Figma 11:306) : antenne, routeurs, serveur et réseau de neurones reliés,
+// sur une grille de points. Décorative (cahier v3, 7.15) : masquée aux lecteurs d’écran.
+// Géométrie reprise de la maquette (480 × 420) ; couleurs par classes, donc thème clair et sombre.
+// Étiquettes à 12 px au moins à l’écran, sinon retirées (F10) : visibles si le dessin fait 24 rem de large ou plus.
+const liaisons = [
+  'M110 170L210 250',
+  'M210 250L330 300',
+  'M210 250L160 345',
+  'M160 345L330 300',
+  'M330 300L378 135',
+  'M110 170L322 110',
+  'M330 300L410 305',
+];
+const routeurs = [
+  [210, 250],
+  [330, 300],
+  [160, 345],
+];
+const synapses = [
+  [322, 60, 'M0 0L56 25'],
+  [322, 60, 'M0 0L56 75'],
+  [322, 85, 'M0 25L56 0'],
+  [322, 110, 'M0 0L56 25'],
+  [322, 85, 'M0 75L56 0'],
+  [322, 135, 'M0 25L56 0'],
+  [378, 85, 'M0 0L56 25'],
+  [378, 110, 'M0 25L56 0'],
+];
+const neurones = [
+  [322, 60],
+  [322, 110],
+  [322, 160],
+  [378, 85],
+  [378, 135],
+];
+const etiquettes = [
+  [48, 331, 'Télécoms'],
+  [214, 399, 'Réseaux'],
+  [380, 351, 'Systèmes'],
+  [326, 201, 'IA et données'],
+];
+---
+
+<div class="illustration">
+  <svg class="illus" viewBox="0 0 480 420" aria-hidden="true" focusable="false">
+    <defs>
+      <pattern id="illustration-points" width="40" height="40" patternUnits="userSpaceOnUse">
+        <circle class="illus__point" cx="20" cy="20" r="1.6" />
+      </pattern>
+    </defs>
+    <rect class="illus__fond" width="480" height="420" rx="16" />
+    <rect class="illus__grille" width="480" height="420" rx="16" fill="url(#illustration-points)" />
+
+    <g class="illus__liaisons" fill="none" stroke-width="3">
+      {liaisons.map((trace) => <path d={trace} />)}
+    </g>
+
+    <g class="illus__antenne">
+      <path class="illus__trait" transform="translate(52 168)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M0 132L36 0L72 132M11 90L61 90L20 58L52 58L11 90Z" />
+      <circle class="illus__plein" cx="88" cy="158" r="9" />
+      <path class="illus__trait illus__ondes" transform="translate(33.3 121)" stroke-width="3" stroke-linecap="round" d="M32.8 59C20.8 46 20.8 28 32.8 15M76.8 59C88.8 46 88.8 28 76.8 15M15.8 74C-5.2 51-5.2 23 15.8 0M93.8 74C114.8 51 114.8 23 93.8 0" />
+    </g>
+
+    <g class="illus__routeurs">
+      {routeurs.map(([x, y]) => (
+        <g class="illus__routeur">
+          <circle class="illus__creux" cx={x} cy={y} r="26" stroke-width="3" />
+          <path class="illus__trait" transform={`translate(${x - 13} ${y - 13})`} stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M0 13L26 13M0 13L5 8M0 13L5 18M26 13L21 8M26 13L21 18M13 0L13 26" />
+        </g>
+      ))}
+    </g>
+
+    <g class="illus__serveur">
+      <rect class="illus__creux" x="380" y="282" width="60" height="20" rx="4" stroke-width="3" />
+      <rect class="illus__creux" x="380" y="308" width="60" height="20" rx="4" stroke-width="3" />
+      <path class="illus__trait" transform="translate(390 292)" stroke-width="2.5" stroke-linecap="round" d="M0 0L4 0M0 26L4 26M30 0L40 0M30 26L40 26" />
+    </g>
+
+    <g class="illus__neurones">
+      <g class="illus__trait" stroke-width="1.5">
+        {synapses.map(([x, y, trace]) => <path transform={`translate(${x} ${y})`} d={trace} />)}
+      </g>
+      {neurones.map(([x, y]) => <circle class="illus__creux" cx={x} cy={y} r="10" stroke-width="3" />)}
+      <circle class="illus__plein" cx="434" cy="110" r="10" />
+    </g>
+
+    <g class="illus__paquets">
+      <circle class="illus__paquet" cx="110" cy="170" r="6" />
+      <circle class="illus__paquet" cx="110" cy="170" r="6" />
+      <circle class="illus__paquet" cx="160" cy="345" r="6" />
+    </g>
+
+    <g class="illus__etiquettes" font-size="15">
+      {etiquettes.map(([x, y, texte]) => <text class="illus__etiquette" x={x} y={y}>{texte}</text>)}
+    </g>
+  </svg>
+</div>
+
+<style>
+  .illustration {
+    container-type: inline-size;
+    width: 100%;
+    max-width: calc(15rem * 480 / 420); /* 15 rem de haut au plus sur téléphone */
+    margin-inline: auto;
+  }
+
+  .illus {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .illus__fond {
+    fill: var(--surface);
+  }
+
+  .illus__point {
+    fill: var(--bordure);
+  }
+
+  .illus__liaisons {
+    stroke: var(--bordure);
+  }
+
+  .illus__trait {
+    fill: none;
+    stroke: var(--principale);
+  }
+
+  .illus__plein {
+    fill: var(--principale);
+  }
+
+  .illus__creux {
+    fill: var(--fond);
+    stroke: var(--principale);
+  }
+
+  .illus__etiquette {
+    font-family: var(--police-code);
+    fill: var(--texte);
+  }
+
+  /* Paquets : invisibles par défaut, montrés seulement pendant l’animation (M03) */
+  .illus__paquet {
+    opacity: 0;
+    fill: var(--principale);
+  }
+
+  @container (max-width: 23.99rem) {
+    .illus__etiquettes {
+      display: none;
+    }
+  }
+
+  @media (min-width: 48rem) {
+    .illustration {
+      max-width: calc(22rem * 480 / 420); /* 22 rem de haut au plus */
+    }
+  }
+
+  @media (min-width: 64rem) {
+    .illustration {
+      max-width: 30rem;
+      margin-inline: auto 0;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .illus__fond,
+    .illus__creux {
+      fill: Canvas;
+    }
+
+    .illus__trait,
+    .illus__creux,
+    .illus__liaisons {
+      stroke: CanvasText;
+    }
+
+    .illus__plein,
+    .illus__etiquette,
+    .illus__point {
+      fill: CanvasText;
+    }
+  }
+</style>
