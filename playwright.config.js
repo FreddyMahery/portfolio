@@ -15,7 +15,8 @@ export default defineConfig({
     launchOptions: process.env.CHROMIUM_CHEMIN ? { executablePath: process.env.CHROMIUM_CHEMIN } : {},
   },
   webServer: {
-    command: 'npx astro preview --host 127.0.0.1 --port 4321',
+    // Serveur statique du dépôt (outils/serveur.mjs) : « astro preview » passe en arrière-plan avec Astro 7.
+    command: 'node outils/serveur.mjs 4321',
     url: 'http://127.0.0.1:4321',
     reuseExistingServer: !process.env.CI,
   },

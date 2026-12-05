@@ -7,8 +7,8 @@ export const fiche = [
   { etiquette: 'Basé à', valeur: 'Antananarivo, Madagascar' },
   { etiquette: 'Formation', valeur: 'Master 2 MISA, Université d’Antananarivo' },
   { etiquette: 'Domaines', valeur: 'Télécoms, réseaux, systèmes, données et IA' },
-  // D50 : « niveau déclaré » porté par l’étiquette (aucun certificat de langue n’est cité).
-  { etiquette: 'Langues (niveaux déclarés)', valeur: 'Malagasy, français (B2), anglais (B1)' },
+  // D50 (A40, 5 décembre) : texte validé, sans « niveau déclaré » (pratique courante, aucun certificat n’est cité).
+  { etiquette: 'Langues', valeur: 'Malagasy, français (B2), anglais (B1)' },
   { etiquette: 'Recherche', valeur: 'Un stage de mémoire de 6 mois au minimum, dès décembre 2026' },
 ];
 
@@ -28,6 +28,7 @@ export const parcours = [
     repere: '2018',
     titre: 'Baccalauréat série C',
     lieu: 'Lycée Andrianampoinimerina, Sabotsy Namehana',
+    pastille: { texte: 'Obtenu', variante: 'obtenu' },
   },
   {
     piste: 'universite',
@@ -49,6 +50,7 @@ export const parcours = [
     titre: 'Licence en télécommunication',
     lieu: 'CNTEMAD, formation à distance',
     detail: 'Parcours Génie des réseaux et transmissions.',
+    pastille: { texte: 'Obtenue', variante: 'obtenu' },
   },
   {
     piste: 'telecoms',
@@ -61,8 +63,10 @@ export const parcours = [
     piste: 'universite',
     repere: '2023-2024',
     titre: 'Licence MISA',
-    lieu: 'Mathématiques, informatique et statistique appliquées, Université d’Antananarivo',
+    // Intitulé exact du diplôme (repris de la liste des formations, J22)
+    lieu: 'Mention Informatique et technologie, parcours Mathématiques, informatique et statistique appliquées · Université d’Antananarivo',
     detail: 'Admission après entretien. Programmation, systèmes, statistique.',
+    pastille: { texte: 'Obtenue', variante: 'obtenu' },
   },
   {
     piste: 'universite',
@@ -172,7 +176,8 @@ export const methode = [
   },
 ];
 
-// Formations, expérience et attestations : liste compacte et groupée. Aucune mention d’examen (D33).
+// Formations, expérience et attestations, groupées : source du CV (outils/cv.mjs). Sur le site, la frise du parcours
+// porte ces informations (J22, 5 décembre 2026). Aucune mention d’examen (D33).
 export const formations = [
   {
     groupe: 'En cours',
@@ -244,6 +249,13 @@ export const formations = [
       { intitule: 'Session TECHLAB-ODOO', lieu: 'etech consulting' },
     ],
   },
+];
+
+// Attestations : seule partie de la liste des formations absente de la frise (J22).
+export const attestations = [
+  { intitule: 'Participation au Science Hack Day Antananarivo, 9e édition', lieu: 'CIDST', annees: '2023' },
+  { intitule: 'Stage d’administration réseau', lieu: 'ORTM', annees: '2021' },
+  { intitule: 'Session TECHLAB-ODOO', lieu: 'etech consulting' },
 ];
 
 export const horsCours = {

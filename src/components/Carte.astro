@@ -9,7 +9,7 @@ interface Props {
   texte?: string;
   icone?: string;
   numero?: number;
-  variante?: 'bordee' | 'douce';
+  variante?: 'bordee' | 'douce' | 'liste';
   centre?: boolean;
 }
 const { titre, texte, icone, numero, variante = 'bordee', centre = false } = Astro.props;
@@ -41,6 +41,29 @@ const { titre, texte, icone, numero, variante = 'bordee', centre = false } = Ast
     background: var(--surface);
   }
 
+  @media (min-width: 48rem) {
+    .carte {
+      padding: var(--espace-24);
+    }
+  }
+
+  /* Liste sur téléphone : ni cadre ni fond, un filet entre deux entrées ; carte à partir de 48 rem */
+  .carte--liste {
+    padding: 0 0 var(--espace-12);
+    border-width: 0 0 var(--trait-fin);
+    border-radius: 0;
+    background: transparent;
+  }
+
+  @media (min-width: 48rem) {
+    .carte--liste {
+      padding: var(--espace-24);
+      border-width: var(--trait-fin);
+      border-radius: var(--rayon-moyen);
+      background: var(--fond);
+    }
+  }
+
   .carte--centree {
     align-items: center;
     text-align: center;
@@ -58,12 +81,6 @@ const { titre, texte, icone, numero, variante = 'bordee', centre = false } = Ast
 
   .carte--icone > :global(*:not(.icone, .carte__titre)) {
     grid-column: 1 / -1;
-  }
-
-  @media (min-width: 48rem) {
-    .carte {
-      padding: var(--espace-24);
-    }
   }
 
   .carte__numero {

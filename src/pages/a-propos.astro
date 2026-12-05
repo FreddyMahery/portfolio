@@ -9,10 +9,9 @@ import Fiche from '../components/Fiche.astro';
 import Frise from '../components/Frise.astro';
 import Icone from '../components/Icone.astro';
 import LienFleche from '../components/LienFleche.astro';
-import Pastille from '../components/Pastille.astro';
 import TitrePage from '../components/TitrePage.astro';
 import TitreSection from '../components/TitreSection.astro';
-import { competences, fiche, formations, histoire, horsCours, methode, motivation, outils, parcours } from '../data/a-propos.js';
+import { attestations, competences, fiche, histoire, horsCours, methode, motivation, outils, parcours } from '../data/a-propos.js';
 import { cv, nom, profils } from '../data/site.js';
 import { adresseProjet, nombreDeProjets, projetsVisibles } from '../lib/projets.js';
 import { fr } from '../lib/typo.js';
@@ -43,7 +42,8 @@ const etapes = methode
 const prix = visibles.find((projet) => projet.id === 'photobioreacteur');
 
 // Numérotation des sections : elle suit les sections réellement présentes.
-const sections = ['histoire', 'parcours', 'competences', ...(etapes.length ? ['methode'] : []), 'formations', 'hors-cours'];
+// Formations fusionnées dans la frise du parcours (J22) : cinq sections au plus.
+const sections = ['histoire', 'parcours', 'competences', ...(etapes.length ? ['methode'] : []), 'hors-cours'];
 const numero = (cle) => sections.indexOf(cle) + 1;
 ---
 
@@ -109,6 +109,18 @@ const numero = (cle) => sections.indexOf(cle) + 1;
         intro="Chaque étape m’a apporté une base que j’utilise aujourd’hui."
       />
       <Frise etapes={parcours} variante="pistes" titres="h3" />
+      <div class="attestations">
+        <h3 class="attestations__titre">Attestations</h3>
+        <ul class="attestations__liste liste-nue">
+          {attestations.map((ligne) => (
+            <li>
+              <strong>{fr(ligne.intitule)}</strong>
+              <span class="texte-secondaire">{' · '}{fr([ligne.lieu, ligne.annees].filter(Boolean).join(' · '))}</span>
+            </li>
+          ))}
+        </ul>
+        <p class="texte-secondaire attestations__note">Copies des diplômes et attestations disponibles sur demande.</p>
+      </div>
     </div>
   </section>
 
@@ -124,7 +136,7 @@ const numero = (cle) => sections.indexOf(cle) + 1;
       <ul class="grille-competences liste-nue">
         {cartes.map((carte) => (
           <li>
-            <Carte titre={carte.titre} texte={carte.texte} icone={carte.icone}>
+            <Carte titre={carte.titre} texte={carte.texte} icone={carte.icone} variante="liste">
               {carte.preuves.length > 0 && (
                 <p class="preuves">
                   <span class="preuves__etiquette">{fr('Preuves :')}</span>
@@ -178,40 +190,7 @@ const numero = (cle) => sections.indexOf(cle) + 1;
     </section>
   )}
 
-  <section class:list={['section', { 'section--surface': !etapes.length }]} aria-labelledby="titre-formations">
-    <div class="conteneur">
-      <TitreSection
-        id="titre-formations"
-        numero={numero('formations')}
-        surtitre="Formations"
-        titre="Formations, expérience et attestations"
-      />
-      <div class="formations">
-        {formations.map((groupe) => (
-          <div class="formations__groupe">
-            <h3 class="formations__titre">{groupe.groupe}</h3>
-            <ul class="liste-nue formations__liste">
-              {groupe.lignes.map((ligne) => (
-                <li class="formation">
-                  <div class="formation__texte">
-                    <p class="formation__ligne">
-                      <strong class="formation__intitule">{fr(ligne.intitule)}</strong>
-                      <span class="formation__lieu">{' · '}{fr([ligne.lieu, ligne.annees].filter(Boolean).join(' · '))}</span>
-                    </p>
-                    {ligne.detail && <p class="formation__detail">{fr(ligne.detail)}</p>}
-                  </div>
-                  {ligne.pastille && <Pastille texte={ligne.pastille.texte} variante={ligne.pastille.variante} />}
-                </li>
-              ))}
-            </ul>
-          </div>
-        ))}
-      </div>
-      <p class="texte-secondaire">Copies des diplômes et attestations disponibles sur demande.</p>
-    </div>
-  </section>
-
-  <section class:list={['section', { 'section--surface': etapes.length > 0 }]} aria-labelledby="titre-hors-cours">
+  <section class:list={['section', { 'section--surface': !etapes.length }]} aria-labelledby="titre-hors-cours">
     <div class="conteneur">
       <TitreSection
         id="titre-hors-cours"
@@ -221,12 +200,12 @@ const numero = (cle) => sections.indexOf(cle) + 1;
       />
       <ul class="grille-auto liste-nue">
         <li>
-          <Carte titre={horsCours.prix.titre} texte={horsCours.prix.texte} icone="trophee">
+          <Carte titre={horsCours.prix.titre} texte={horsCours.prix.texte} icone="trophee" variante="liste">
             {prix && <LienFleche href={adresseProjet(prix)} texte="Voir le projet" />}
           </Carte>
         </li>
         {horsCours.cartes.map((carte) => (
-          <li><Carte titre={carte.titre} texte={carte.texte} icone={carte.icone} /></li>
+          <li><Carte titre={carte.titre} texte={carte.texte} icone={carte.icone} variante="liste" /></li>
         ))}
       </ul>
     </div>

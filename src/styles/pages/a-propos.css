@@ -93,18 +93,40 @@
 /* Comment je mène un projet */
 .methode {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
-  gap: var(--gouttiere);
+  gap: var(--espace-24);
+}
+
+/* À partir de 48 rem : cartes de 18 rem au moins, la dernière ligne s’étire (3 + 2 pour cinq étapes) */
+@media (min-width: 48rem) {
+  .methode {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gouttiere);
+  }
+
+  .methode__etape {
+    flex: 1 1 18rem;
+  }
 }
 
 .methode__etape {
   display: flex;
   flex-direction: column;
-  gap: var(--espace-8);
-  padding: var(--espace-16);
-  border-top: var(--trait-repere) solid var(--principale);
-  border-radius: var(--rayon-moyen);
-  background: var(--fond);
+  gap: var(--espace-4);
+  padding: 0 0 0 var(--espace-16);
+  border-left: var(--trait-repere) solid var(--principale);
+}
+
+/* À partir de 48 rem : cartes, filet en haut */
+@media (min-width: 48rem) {
+  .methode__etape {
+    gap: var(--espace-8);
+    padding: var(--espace-24);
+    border-top: var(--trait-repere) solid var(--principale);
+    border-left: 0;
+    border-radius: var(--rayon-moyen);
+    background: var(--fond);
+  }
 }
 
 .methode__numero {
@@ -125,14 +147,15 @@
   color: var(--secondaire);
 }
 
-/* Formations : une ligne par entrée, pastille sous le texte, sans cartes (F14) */
-.formations {
-  display: grid;
-  gap: var(--espace-32);
-  margin-bottom: var(--espace-24);
+/* Attestations, sous la frise du parcours (J22) */
+.attestations {
+  max-width: var(--largeur-lecture);
+  margin-top: var(--espace-24);
+  padding-top: var(--espace-16);
+  border-top: var(--trait-fin) solid var(--bordure);
 }
 
-.formations__titre {
+.attestations__titre {
   margin-bottom: var(--espace-8);
   font-family: var(--police-code);
   font-size: var(--taille-code);
@@ -142,48 +165,17 @@
   color: var(--principale);
 }
 
-.formations__liste {
-  border-top: var(--trait-fin) solid var(--bordure);
-}
-
-.formation {
+.attestations__liste {
   display: grid;
   gap: var(--espace-8);
-  padding-block: var(--espace-8);
-  border-bottom: var(--trait-fin) solid var(--bordure);
-}
-
-.formation__ligne,
-.formation__detail {
-  margin: 0;
+  margin-bottom: var(--espace-12);
+  font-size: var(--taille-petit);
   line-height: var(--interligne-petit);
 }
 
-.formation__lieu,
-.formation__detail {
+.attestations__note {
+  margin: 0;
   font-size: var(--taille-petit);
-  color: var(--secondaire);
-}
-
-.formation__detail {
-  margin-top: var(--espace-4);
-}
-
-.formation > .pastille {
-  justify-self: start;
-}
-
-@media (min-width: 48rem) {
-  .methode__etape {
-    padding: var(--espace-24);
-  }
-
-  .formation {
-    padding-block: var(--espace-12);
-    grid-template-columns: minmax(0, 1fr) auto;
-    column-gap: var(--gouttiere);
-    align-items: start;
-  }
 }
 
 /* Frise à deux pistes (composant Frise, variante « pistes ») : une seule liste triée par année sous 64 rem ;

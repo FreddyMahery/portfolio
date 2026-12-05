@@ -4,6 +4,7 @@
 // - « pistes » (À propos) : une seule liste triée par année de début, chaque étape portant l’étiquette de sa piste ;
 //   à partir de 64 rem, deux colonnes (Télécoms à gauche, Université à droite) et l’étape finale en bas.
 //   L’ordre du code reste chronologique ; seule la disposition change (aucun élément focalisable dedans).
+import Pastille from './Pastille.astro';
 import { fr } from '../lib/typo.js';
 
 interface Etape {
@@ -13,6 +14,7 @@ interface Etape {
   detail?: string;
   piste?: 'telecoms' | 'universite' | 'les-deux';
   finale?: boolean;
+  pastille?: { texte: string; variante: 'recherche' | 'en-cours' | 'obtenu' };
 }
 interface Props {
   etapes: Etape[];
@@ -40,6 +42,9 @@ const pistes = { telecoms: 'Télécoms', universite: 'Université', 'les-deux': 
       <Titre class="frise__titre">{fr(etape.titre)}</Titre>
       {etape.lieu && <p class="frise__lieu">{fr(etape.lieu)}</p>}
       {etape.detail && <p class="frise__detail">{fr(etape.detail)}</p>}
+      {etape.pastille && (
+        <p class="frise__statut"><Pastille texte={etape.pastille.texte} variante={etape.pastille.variante} /></p>
+      )}
     </li>
   ))}
 </ol>
@@ -53,7 +58,7 @@ const pistes = { telecoms: 'Télécoms', universite: 'Université', 'les-deux': 
 
   .frise__etape {
     position: relative;
-    padding: 0 0 var(--espace-16) var(--espace-24);
+    padding: 0 0 var(--espace-12) var(--espace-24);
     border-left: var(--trait-bordure) solid var(--bordure);
     margin-left: var(--espace-8);
   }
@@ -111,6 +116,10 @@ const pistes = { telecoms: 'Télécoms', universite: 'Université', 'les-deux': 
 
   .frise__lieu {
     color: var(--texte);
+  }
+
+  .frise__statut {
+    margin: var(--espace-4) 0 0;
   }
 
   @media (min-width: 48rem) {

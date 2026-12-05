@@ -7,12 +7,16 @@ Site statique (Astro) : télécommunications, réseaux, systèmes et IA.
 Il faut Node.js 22.23.4 ou plus récent (`node -v`).
 
 1. `npm install`
-2. Créer à la racine un fichier nommé `.env` avec une ligne : `COURRIEL_CONTACT=` suivie de votre adresse e-mail
+2. Créer le fichier `.env` à partir du modèle : `cp exemple.env .env`, puis ouvrir `.env`
+   (`nano .env` ou l’éditeur de votre choix) et remplacer `contact@exemple.test` par votre adresse e-mail
 3. `npm run dev`, puis ouvrir l’adresse affichée
 
-Pour voir aussi les projets qui ne sont pas encore publiés (brouillons), ajouter dans `.env` la ligne
-`AFFICHER_BROUILLONS=1`. Ils portent alors un bandeau « Brouillon ». Ne jamais définir cette variable
-sur Netlify : la construction de production échouerait, et c’est voulu.
+Le fichier `.env` reste sur votre ordinateur : il n’est jamais envoyé sur GitHub (`.gitignore`).
+Sur Netlify, la même variable `COURRIEL_CONTACT` se règle dans les paramètres du site.
+
+`AFFICHER_BROUILLONS=1` (déjà dans le modèle) montre aussi les projets non publiés, avec un bandeau
+« Brouillon ». Ne jamais définir cette variable sur Netlify : la construction de production échouerait,
+et c’est voulu.
 
 ## Commandes
 
@@ -26,6 +30,7 @@ sur Netlify : la construction de production échouerait, et c’est voulu.
 | `npm run cv` | CV public en PDF dans `brouillons/` ; `-- --complet` : version avec téléphone (`TELEPHONE_CV`), jamais publiée ; `-- --publier` : CV public dans `public/cv/` |
 
 La première fois, `npm test` demande un navigateur : `npx playwright install chromium`.
+Les tests servent `dist/` avec `outils/serveur.mjs` (pages `.html`, page 404, fichiers compressés comme sur Netlify).
 Le rapport détaillé s’ouvre avec `npx playwright show-report rapport-tests`.
 
 ## Faire apparaître
