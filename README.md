@@ -23,6 +23,7 @@ sur Netlify : la construction de production échouerait, et c’est voulu.
 | `npm run preview` | voir la version construite |
 | `npm run verifier` | construire puis contrôler les règles (AUTO-01 à AUTO-18) |
 | `npm test` | tests d’affichage, d’accessibilité et de comportement sur `dist/` (après `npm run verifier`) |
+| `npm run cv` | CV public en PDF dans `brouillons/` ; `-- --complet` : version avec téléphone (`TELEPHONE_CV`), jamais publiée ; `-- --publier` : CV public dans `public/cv/` |
 
 La première fois, `npm test` demande un navigateur : `npx playwright install chromium`.
 Le rapport détaillé s’ouvre avec `npx playwright show-report rapport-tests`.
