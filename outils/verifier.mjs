@@ -209,6 +209,17 @@ else {
     if (sansIndexation.has(cible)) erreurs.push(`sitemap.xml : page non indexable ${adresse}`);
   }
 }
+// Adresses canoniques : celle de chaque page indexable figure au plan du site (accueil : « / », cahier 6.1)
+const plan = new Set(
+  existsSync('dist/sitemap.xml')
+    ? [...lire('dist/sitemap.xml').matchAll(/<loc>https?:\/\/[^/<]+(\/[^<]*)<\/loc>/g)].map(([, adresse]) => adresse)
+    : [],
+);
+for (const page of pages.filter((p) => !sansIndexation.has(p))) {
+  const adresse = lire(page).match(/<link rel="canonical" href="https?:\/\/[^/"]+(\/[^"]*)"/)?.[1];
+  if (!adresse) erreurs.push(`${page} : adresse canonique absente`);
+  else if (!plan.has(adresse)) erreurs.push(`${page} : adresse canonique ${adresse} absente du plan du site`);
+}
 if (!existsSync('dist/robots.txt')) erreurs.push('robots.txt manquant');
 else {
   const robots = lire('dist/robots.txt');

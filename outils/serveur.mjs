@@ -3,7 +3,7 @@
 // Sans dépendance ; Astro 7 lance sa propre prévisualisation en arrière-plan, ce qui gêne Playwright.
 import { createServer } from 'node:http';
 import { existsSync, readFileSync, statSync } from 'node:fs';
-import { extname, join, normalize } from 'node:path';
+import { extname, join, normalize, sep } from 'node:path';
 import { gzipSync } from 'node:zlib';
 
 const racine = 'dist';
@@ -15,16 +15,22 @@ const types = {
 };
 
 createServer((requete, reponse) => {
-  const chemin = decodeURIComponent(new URL(requete.url, 'http://localhost').pathname);
+  let chemin;
+  try {
+    chemin = decodeURIComponent(new URL(requete.url, 'http://localhost').pathname);
+  } catch {
+    reponse.writeHead(400).end();
+    return;
+  }
   let fichier = normalize(join(racine, chemin === '/' ? 'index.html' : chemin));
-  if (!fichier.startsWith(racine)) fichier = join(racine, '404.html');
+  if (!fichier.startsWith(racine + sep)) fichier = join(racine, '404.html');
   if (existsSync(fichier) && statSync(fichier).isDirectory()) fichier = join(fichier, 'index.html');
   if (!existsSync(fichier) && existsSync(`${fichier}.html`)) fichier = `${fichier}.html`;
   const trouve = existsSync(fichier);
   const servi = trouve ? fichier : join(racine, '404.html');
   const type = types[extname(servi)] ?? 'application/octet-stream';
   let corps = readFileSync(servi);
-  const entetes = { 'Content-Type': type };
+  const entetes = { 'Content-Type': type, Vary: 'Accept-Encoding' };
   if (/text|javascript|xml|svg/.test(type) && /gzip/.test(requete.headers['accept-encoding'] ?? '')) {
     corps = gzipSync(corps);
     entetes['Content-Encoding'] = 'gzip';

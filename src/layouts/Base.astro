@@ -15,9 +15,10 @@ interface Props {
 }
 const { titre, description, actif, noindex = false, brouillon = false } = Astro.props;
 
-// Adresse de la page telle qu’elle est publiée : /a-propos.html (build.format: 'file').
+// Adresse de la page telle qu’elle est publiée : /a-propos.html (build.format: 'file') ; l’accueil est « / » (cahier, 6.1).
 const brut = Astro.url.pathname;
-const chemin = brut === '/' || brut.endsWith('.html') ? brut : `${brut.replace(/\/$/, '')}.html`;
+const chemin =
+  brut === '/' || brut === '/index.html' ? '/' : brut.endsWith('.html') ? brut : `${brut.replace(/\/$/, '')}.html`;
 const canonique = new URL(chemin, Astro.site).href;
 const image = new URL('/img/partage-1200x630.jpg', Astro.site).href;
 

@@ -4,3 +4,8 @@
 
 [build.environment]
   NODE_VERSION = "24"
+
+# Adresses en .html servies telles quelles, sans réécriture des liens ni redirection (cahier 19.1, point 9 ;
+# LIG-04). Ce réglage remplace celui de l'interface de Netlify (Post processing > Pretty URLs).
+[build.processing.html]
+  pretty_urls = false
