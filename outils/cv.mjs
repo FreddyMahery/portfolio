@@ -1,0 +1,151 @@
+// Génère le CV en PDF (cahier v3, D40 ; tests CV-01 à CV-03) à partir des données du site.
+//   npm run cv                      → version publique, dans brouillons/ (jamais publiée)
+//   npm run cv -- --complet         → version complète (avec téléphone), dans brouillons/
+//   npm run cv -- --publier         → version publique, dans public/cv/ (le bouton « CV » apparaît alors sur le site)
+// L’adresse e-mail vient de COURRIEL_CONTACT, le téléphone de TELEPHONE_CV (version complète seulement) :
+// ni l’une ni l’autre n’est écrite dans le code. Le téléphone n’entre jamais dans public/ (CV-02).
+import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { chromium } from '@playwright/test';
+import { PDFDocument } from 'pdf-lib';
+import { formations } from '../src/data/a-propos.js';
+
+const complet = process.argv.includes('--complet');
+const publier = process.argv.includes('--publier');
+if (complet && publier) throw new Error('La version complète (avec téléphone) ne se publie jamais sur le site (D40).');
+
+const courriel = process.env.COURRIEL_CONTACT ?? '';
+const telephone = complet ? process.env.TELEPHONE_CV ?? '' : '';
+if (complet && !telephone) throw new Error('Version complète : définir TELEPHONE_CV (le numéro n’est jamais écrit dans le code).');
+const site = process.env.ADRESSE_SITE ?? 'freddy-mahery-nomena.netlify.app'; // D47, à confirmer
+const miseAJour = '5 décembre 2026';
+const nom = 'Freddy MAHERY NOMENA';
+
+const echapper = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const fr = (t) =>
+  echapper(t)
+    .replace(/ ([:;!?»%])/g, ' $1')
+    .replace(/« /g, '« ')
+    .replace(/(\d) (\d{3})(?!\d)/g, '$1 $2');
+
+// Formations et expérience : reprises telles quelles du site (intitulés exacts, sans mention d’examen).
+const groupe = (nomGroupe) => formations.find((g) => g.groupe === nomGroupe)?.lignes ?? [];
+// Ordre chronologique inverse, selon l’année de début (« depuis 2023 » → 2023).
+const debut = (ligne) => Number(ligne.annees?.match(/\d{4}/)?.[0] ?? 0);
+const lignesFormation = [...groupe('En cours'), ...groupe('Diplômes'), ...groupe('Études')].sort((a, b) => debut(b) - debut(a));
+const experience = groupe('Expérience');
+
+const projets = [
+  ['Réseau de 25 routeurs en OSPF multi-zones', 'Huawei eNSP : six zones, cœur en anneau à Antananarivo, plan d’adressage par région, aucune route statique.'],
+  ['Webmail sur une messagerie Linux', 'PHP (Twig) branché sur Dovecot (IMAPS), Postfix (SMTP 587, STARTTLS), Apache en HTTPS et BIND9 ; recette documentée de 28 contrôles.'],
+  ['Prévoir le départ des clients d’un opérateur télécom', 'Python, scikit-learn, XGBoost : séparation des données d’abord, références simples, seuil choisi selon le coût des erreurs.'],
+  ['Photobioréacteur instrumenté · 2e prix, Science Hack Day Antananarivo 2023', 'En équipe de 4 : capteurs, carte Arduino, serveur Node.js et tableau de bord web ; maquette, électronique et logiciel réalisés par moi.'],
+];
+
+const competences = [
+  ['Réseaux', 'Adressage IP, routage statique, OSPF multi-zones, Huawei eNSP'],
+  ['Systèmes', 'Linux, Apache, Dovecot, Postfix, BIND9, PAM, TLS'],
+  ['Données et IA', 'Python, scikit-learn, XGBoost, PyTorch ; classes déséquilibrées, validation sans fuite de données'],
+  ['Développement', 'PHP, JavaScript, Node.js, C++ (Arduino)'],
+  ['Outils', 'Git, GitHub, LaTeX'],
+];
+
+const coordonnees = [
+  'Antananarivo, Madagascar',
+  courriel && `<a href="mailto:${echapper(courriel)}">${echapper(courriel)}</a>`,
+  telephone && echapper(telephone),
+  `<a href="https://${echapper(site)}">${echapper(site)}</a>`,
+].filter(Boolean);
+
+const police = (fichier) => pathToFileURL(resolve('public/fonts', fichier)).href;
+
+const html = `<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>CV · ${nom}</title>
+<style>
+  @font-face { font-family: "Inter"; font-weight: 400; src: url("${police('inter-latin-400.woff2')}") format("woff2"); }
+  @font-face { font-family: "Inter"; font-weight: 700; src: url("${police('inter-latin-700.woff2')}") format("woff2"); }
+  @font-face { font-family: "JetBrains Mono"; src: url("${police('jetbrains-mono-latin-400.woff2')}") format("woff2"); }
+  @page { size: A4; margin: 14mm 15mm 12mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 400 9.6pt/1.42 "Inter", sans-serif; color: #1b1b2f; }
+  a { color: #4338ca; text-decoration: none; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; gap: 8mm; padding-bottom: 3.5mm; border-bottom: 1.2pt solid #4338ca; }
+  h1 { margin: 0; font-size: 21pt; line-height: 1.1; letter-spacing: -0.01em; }
+  .titre { margin: 1.5mm 0 0; font-size: 10.5pt; color: #4b4b66; }
+  .coordonnees { flex: none; margin: 0; padding: 0; list-style: none; text-align: right; font-size: 8.8pt; color: #4b4b66; }
+  .coordonnees li { white-space: nowrap; }
+  .objectif { margin: 3.5mm 0 0; padding: 2.5mm 3.5mm; border-left: 2.5pt solid #4338ca; background: #f3f3fb; }
+  h2 { margin: 4.2mm 0 1.6mm; font: 400 8.2pt/1.3 "JetBrains Mono", monospace; letter-spacing: 0.08em; text-transform: uppercase; color: #4338ca; }
+  .ligne { display: grid; grid-template-columns: 27mm 1fr; column-gap: 4mm; margin-bottom: 1.4mm; break-inside: avoid; }
+  .date { font: 400 8.2pt/1.5 "JetBrains Mono", monospace; color: #4b4b66; }
+  .intitule { font-weight: 700; }
+  .lieu, .detail { color: #4b4b66; }
+  .projet { margin-bottom: 1.6mm; break-inside: avoid; }
+  .competences { display: grid; grid-template-columns: 27mm 1fr; column-gap: 4mm; row-gap: 0.8mm; margin: 0; }
+  .competences dt { font-weight: 700; }
+  .competences dd { margin: 0; }
+  .langues { margin: 0; }
+  footer { margin-top: 4mm; padding-top: 2mm; border-top: 0.6pt solid #c9c9e0; font-size: 7.8pt; color: #4b4b66; display: flex; justify-content: space-between; }
+</style></head>
+<body>
+<header>
+  <div><h1>${nom}</h1><p class="titre">${fr('Étudiant en Master 2 MISA · Télécommunications, réseaux, systèmes et IA')}</p></div>
+  <ul class="coordonnees">${coordonnees.map((c) => `<li>${c}</li>`).join('')}</ul>
+</header>
+<p class="objectif"><strong>${fr('Recherche un stage de mémoire')}</strong>${fr(' de 6 mois au minimum, dès décembre 2026, à Antananarivo : IA appliquée à la supervision et à l’exploitation des réseaux.')}</p>
+
+<h2>Formation</h2>
+${lignesFormation
+  .map(
+    (l) => `<div class="ligne"><span class="date">${fr(l.annees ?? '')}</span><div><span class="intitule">${fr(l.intitule)}</span><span class="lieu"> · ${fr(l.lieu)}</span>${l.pastille ? `<span class="lieu"> · ${fr(l.pastille.texte)}</span>` : ''}</div></div>`,
+  )
+  .join('')}
+
+<h2>Expérience</h2>
+${experience
+  .map(
+    (l) => `<div class="ligne"><span class="date">${fr(l.annees)}</span><div><span class="intitule">${fr(l.intitule)}</span><span class="lieu"> · ${fr(l.lieu)}</span><br><span class="detail">${fr(l.detail)}</span></div></div>`,
+  )
+  .join('')}
+
+<h2>Projets</h2>
+${projets.map(([titre, texte]) => `<div class="projet"><span class="intitule">${fr(titre)}</span><br><span class="detail">${fr(texte)}</span></div>`).join('')}
+
+<h2>Compétences</h2>
+<dl class="competences">${competences.map(([titre, texte]) => `<dt>${fr(titre)}</dt><dd>${fr(texte)}</dd>`).join('')}</dl>
+
+<h2>Langues</h2>
+<p class="langues">${fr('Malagasy, français (B2), anglais (B1) : niveaux déclarés')}</p>
+
+<footer><span>${fr(`Mis à jour le ${miseAJour}`)}</span><span>${fr('Copies des diplômes et attestations sur demande')}</span></footer>
+</body></html>`;
+
+const dossier = publier ? 'public/cv' : 'brouillons';
+mkdirSync(dossier, { recursive: true });
+const fichier = join(dossier, complet ? 'CV_Freddy_MAHERY_NOMENA_complet.pdf' : 'CV_Freddy_MAHERY_NOMENA.pdf');
+
+const navigateur = await chromium.launch(process.env.CHROMIUM_CHEMIN ? { executablePath: process.env.CHROMIUM_CHEMIN } : {});
+const page = await navigateur.newPage();
+// Ouvert depuis un fichier local, pour que les polices du site (fichiers locaux) se chargent.
+const source = resolve('brouillons', 'cv-source.html');
+mkdirSync('brouillons', { recursive: true });
+writeFileSync(source, html);
+await page.goto(pathToFileURL(source).href, { waitUntil: 'networkidle' });
+await page.evaluate(() => document.fonts.ready);
+const brut = await page.pdf({ format: 'A4', printBackground: true, preferCSSPageSize: true });
+const pages = await page.evaluate(() => Math.ceil(document.documentElement.scrollHeight / ((297 - 26) * 96 / 25.4)));
+await navigateur.close();
+rmSync(source);
+
+// Métadonnées propres (CV-03) : titre et auteur ; aucune trace de l’outil.
+const pdf = await PDFDocument.load(brut);
+pdf.setTitle(`CV · ${nom}`);
+pdf.setAuthor(nom);
+pdf.setSubject('Curriculum vitae');
+pdf.setKeywords(['télécommunications', 'réseaux', 'IA', 'stage de mémoire']);
+pdf.setCreator(nom);
+pdf.setProducer(nom);
+pdf.setLanguage('fr-FR');
+writeFileSync(fichier, await pdf.save());
+console.log(`${fichier} : ${pdf.getPageCount()} page(s)${pdf.getPageCount() > 1 || pages > 1 ? ' (au-delà d’une page A4 : à raccourcir, CV-01)' : ''}`);

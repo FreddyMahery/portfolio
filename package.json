@@ -11,7 +11,8 @@
     "build": "astro build",
     "preview": "astro preview",
     "verifier": "astro build && node outils/verifier.mjs",
-    "test": "playwright test"
+    "test": "playwright test",
+    "cv": "node outils/cv.mjs"
   },
   "dependencies": {
     "astro": "7.4.14",
@@ -20,6 +21,7 @@
   "devDependencies": {
     "@axe-core/playwright": "4.14.1",
     "@playwright/test": "1.65.2",
-    "html-validate": "11.25.0"
+    "html-validate": "11.25.0",
+    "pdf-lib": "1.17.1"
   }
 }
