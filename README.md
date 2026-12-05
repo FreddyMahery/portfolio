@@ -1,6 +1,6 @@
 # Portfolio de Freddy MAHERY NOMENA
 
-Site statique : télécommunications, réseaux, systèmes et IA.
+Site statique (Astro) : télécommunications, réseaux, systèmes et IA.
 
 ## Voir le site en local
 
@@ -10,6 +10,10 @@ Il faut Node.js 22.23.4 ou plus récent (`node -v`).
 2. Créer à la racine un fichier nommé `.env` avec une ligne : `COURRIEL_CONTACT=` suivie de votre adresse e-mail
 3. `npm run dev`, puis ouvrir l’adresse affichée
 
+Pour voir aussi les projets qui ne sont pas encore publiés (brouillons), ajouter dans `.env` la ligne
+`AFFICHER_BROUILLONS=1`. Ils portent alors un bandeau « Brouillon ». Ne jamais définir cette variable
+sur Netlify : la construction de production échouerait, et c’est voulu.
+
 ## Commandes
 
 | Commande | Effet |
@@ -17,13 +21,21 @@ Il faut Node.js 22.23.4 ou plus récent (`node -v`).
 | `npm run dev` | voir le site pendant l’écriture |
 | `npm run build` | construire le site dans `dist/` |
 | `npm run preview` | voir la version construite |
-| `npm run verifier` | construire puis contrôler les règles |
+| `npm run verifier` | construire puis contrôler les règles (AUTO-01 à AUTO-18) |
+| `npm test` | tests d’affichage, d’accessibilité et de comportement sur `dist/` (après `npm run verifier`) |
+
+La première fois, `npm test` demande un navigateur : `npx playwright install chromium`.
+Le rapport détaillé s’ouvre avec `npx playwright show-report rapport-tests`.
 
 ## Faire apparaître
 
 - le bouton « CV (PDF) » : déposer `public/cv/CV_Freddy_MAHERY_NOMENA.pdf` ;
-- LinkedIn et GitHub dans le pied de page : `publie: true` dans `src/data/site.js` ;
-- l’adresse e-mail : variable `COURRIEL_CONTACT`.
+- LinkedIn et GitHub : `publie: true` dans `src/data/site.js` ;
+- l’adresse e-mail : variable `COURRIEL_CONTACT` ;
+- un projet : `publie: true` dans son fichier `src/content/projets/…`, une fois les conditions
+  de publication du cahier remplies (5.2) ; un badge : son champ `preuve` ;
+- la phrase sur la double authentification (mentions légales) : `doubleAuthentification: true`
+  dans `src/data/site.js`, seulement quand c’est vrai.
 
 ## Structure et règles de codage
 
@@ -32,13 +44,15 @@ Voir [REGLES.md](REGLES.md).
 ## État
 
 - [x] Étape 1 : structure, variables CSS, en-tête, pied de page, en-têtes des pages
-- [ ] Étape 2 : Accueil et À propos
-- [ ] Étape 3 : liste des projets et quatre pages projet
-- [ ] Étape 4 : Stage, Contact, Merci, Mentions légales, 404
-- [ ] Étape 5 : animations
-- [ ] Étape 6 : tests et mise en ligne
+- [x] Étape 2 : Accueil et À propos
+- [x] Étape 3 : liste des projets et pages projet (en brouillon jusqu’à leur validation)
+- [x] Étape 4 : Stage, Contact, Merci, Mentions légales, 404, Ce portfolio (brouillon)
+- [x] Étape 5 : animations
+- [ ] Étape 6 : tests en ligne (aperçu Netlify) et mise en ligne
 
 ## Licence et crédits
 
 Code : licence MIT (`LICENSE`). Textes, photos, schémas et logo : tous droits réservés.
 Polices Inter et JetBrains Mono : SIL Open Font License 1.1 (`public/fonts/`).
+Animations : GSAP, licence standard gratuite.
+Site conçu et réalisé par Freddy MAHERY NOMENA avec l’aide d’un assistant d’IA (Claude, d’Anthropic).
