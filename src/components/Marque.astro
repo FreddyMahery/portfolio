@@ -2,12 +2,15 @@
 // Logo suivi du nom : lien vers l’accueil, dans l’en-tête et le pied de page.
 // Le logo est décoratif ; le nom donne le texte du lien.
 import Logo from './Logo.astro';
-import { nom } from '../data/site.js';
+import { nom, prenom } from '../data/site.js';
+
+// Le nom de famille ne se coupe jamais : sur un écran étroit, le nom passe à la ligne après le prénom.
+const famille = nom.slice(prenom.length).trim();
 ---
 
 <a class="marque" href="/">
   <Logo />
-  <span class="marque__nom">{nom}</span>
+  <span class="marque__nom">{prenom} <span class="marque__famille">{famille}</span></span>
 </a>
 
 <style is:global>
@@ -26,6 +29,10 @@ import { nom } from '../data/site.js';
     font-weight: var(--graisse-forte);
     line-height: var(--interligne-petit);
     color: var(--texte);
+  }
+
+  .marque__famille {
+    white-space: nowrap;
   }
 
   .marque:hover .marque__nom {
