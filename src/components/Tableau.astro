@@ -1,6 +1,8 @@
 ---
 // Tableau de résultats (cahier v3, 9.6) : vrai tableau avec légende, en-têtes de ligne et de colonne,
-// dans une zone qui défile au clavier si le tableau est plus large que la page.
+// dans une zone qui défile de côté (doigt, souris, clavier) si le tableau est plus large que la page.
+// Aucun mot n’est coupé : chaque colonne fait au moins 8 rem et s’élargit jusqu’à son mot le plus long ;
+// une ombre sur le bord indique que le tableau continue.
 // La zone est une <section> nommée par la légende : c’est l’équivalent natif de role="region" (9.6).
 import { fr } from '../lib/typo.js';
 
@@ -32,11 +34,20 @@ const estNombre = (valeur) => /^[\d\s ,.%×+−-]+$/.test(valeur.trim());
 </section>
 
 <style>
+  /* Ombres de défilement : les deux premiers fonds suivent le contenu (local) et cachent l’ombre du bord
+     quand le tableau y est arrivé ; les deux derniers restent sur les bords de la zone. */
   .tableau {
     overflow-x: auto;
     margin-bottom: var(--espace-16);
     border: var(--trait-fin) solid var(--bordure);
     border-radius: var(--rayon-moyen);
+    container-type: inline-size; /* la légende se mesure sur la partie visible (100cqw) */
+    background:
+      linear-gradient(to right, var(--fond) 30%, transparent) left / var(--espace-32) 100% no-repeat local,
+      linear-gradient(to left, var(--fond) 30%, transparent) right / var(--espace-32) 100% no-repeat local,
+      radial-gradient(farthest-side at 0 50%, var(--ombre-defilement), transparent) left / var(--espace-12) 100% no-repeat,
+      radial-gradient(farthest-side at 100% 50%, var(--ombre-defilement), transparent) right / var(--espace-12) 100% no-repeat
+      var(--fond);
   }
 
   table {
@@ -46,20 +57,26 @@ const estNombre = (valeur) => /^[\d\s ,.%×+−-]+$/.test(valeur.trim());
     line-height: var(--interligne-petit);
   }
 
+  /* Légende toujours lisible : large comme la partie visible, elle reste en place quand le tableau défile. */
   caption {
+    position: sticky;
+    inset-inline-start: 0;
+    max-width: 100cqw;
     padding: var(--espace-12) var(--espace-16);
     font-weight: var(--graisse-forte);
     text-align: left;
     background: var(--surface);
   }
 
+  /* Mots entiers (ni césure, ni coupure de secours) : une colonne trop étroite élargit le tableau, qui défile. */
   th,
   td {
+    min-width: 8rem;
     padding: var(--espace-8) var(--espace-16);
     border-top: var(--trait-fin) solid var(--bordure);
     text-align: left;
     vertical-align: top;
-    hyphens: auto;
+    overflow-wrap: normal;
   }
 
   thead th {
@@ -69,11 +86,8 @@ const estNombre = (valeur) => /^[\d\s ,.%×+−-]+$/.test(valeur.trim());
     color: var(--secondaire);
   }
 
-  tbody th {
-    min-width: 8rem;
-  }
-
   .nombre {
+    min-width: 0;
     text-align: right;
     white-space: nowrap;
   }
