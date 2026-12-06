@@ -4,9 +4,11 @@ Site statique (Astro) : télécommunications, réseaux, systèmes et IA.
 
 ## Voir le site en local
 
-Il faut Node.js 22.23.4 ou plus récent (`node -v`).
+Il faut **Node.js 24**, la version de Netlify, indiquée dans `.nvmrc` (au minimum 22.23.4 pour Astro ;
+vérifier avec `node -v`). Avec nvm, dans ce dossier : `nvm install`, puis `nvm use`. Avec une autre
+version, `npm install` s’arrête (`.npmrc` : `engine-strict`).
 
-1. `npm install`
+1. `npm ci` (installe exactement les versions de `package-lock.json`)
 2. Créer le fichier `.env` à partir du modèle : `cp exemple.env .env`, puis ouvrir `.env`
    (`nano .env` ou l’éditeur de votre choix) et remplacer `contact@exemple.test` par votre adresse e-mail
 3. `npm run dev`, puis ouvrir l’adresse affichée

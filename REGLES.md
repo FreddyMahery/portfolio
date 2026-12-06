@@ -64,6 +64,8 @@ Une règle qui ne sert qu’à une page n’a rien à faire dans `communs.css` :
   grilles intrinsèques (`repeat(auto-fit, minmax(min(100%, 16rem), 1fr))`), unités `cqi` pour les titres.
 - Noms de classes en français, sans accent : `.carte`, `.carte__titre`, `.carte--douce`.
 - Téléphone d’abord ; `flex` et `grid` ; aucune largeur fixe qui puisse dépasser 320 px.
+- **(test)** Cartes et encadrés d’une même rangée : même hauteur, celle du plus grand ; le contenu reste
+  en haut. Pas de `align-items: start` dans une grille de cartes. Sur téléphone, les blocs s’empilent.
 - Une nouvelle couleur s’ajoute aux **deux** thèmes. **(auto)** Contraste du texte : 4,5:1 au moins ;
   bordure des champs, anneaux de focus et couleur d’erreur : 3:1 au moins sur leurs fonds.
 - Toute animation reste sous `prefers-reduced-motion: no-preference` ; seuls `transform`, `opacity`

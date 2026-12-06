@@ -220,6 +220,11 @@ for (const page of pages.filter((p) => !sansIndexation.has(p))) {
   if (!adresse) erreurs.push(`${page} : adresse canonique absente`);
   else if (!plan.has(adresse)) erreurs.push(`${page} : adresse canonique ${adresse} absente du plan du site`);
 }
+// Même version de Node.js en local (.nvmrc) et sur Netlify (NODE_VERSION de netlify.toml)
+const nodeLocal = existsSync('.nvmrc') ? lire('.nvmrc').trim() : '';
+const nodeNetlify = lire('netlify.toml').match(/NODE_VERSION\s*=\s*"([^"]+)"/)?.[1] ?? '';
+if (!nodeLocal || nodeLocal !== nodeNetlify)
+  erreurs.push(`version de Node.js : .nvmrc (${nodeLocal || 'absent'}) et netlify.toml (${nodeNetlify || 'absent'}) diffèrent`);
 if (!existsSync('dist/robots.txt')) erreurs.push('robots.txt manquant');
 else {
   const robots = lire('dist/robots.txt');

@@ -92,7 +92,8 @@
   }
 }
 
-/* Deux blocs côte à côte à partir de 48 rem (Problème et Rôle ; Limites et Exploitation ; Appris et Liens) */
+/* Deux blocs côte à côte à partir de 48 rem (Problème et Rôle ; Limites et Exploitation ; Appris et Liens).
+   Les deux blocs prennent la hauteur du plus grand : les encadrés d'une même rangée sont égaux. */
 .paire {
   display: grid;
   gap: var(--espace-32) var(--gouttiere);
@@ -101,7 +102,6 @@
 @media (min-width: 48rem) {
   .paire {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    align-items: start;
   }
 }
 
