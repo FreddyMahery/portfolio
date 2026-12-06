@@ -16,7 +16,7 @@ src/
 │   ├── icones.js         icônes du système de design (tracés Figma, currentColor)
 │   └── schema-ospf.js    géométrie du schéma OSPF (une source pour les deux versions et le fichier autonome)
 ├── lib/
-│   ├── typo.js           fr() : espaces insécables ; enLettres() ; dateLongue()
+│   ├── typo.js           fr() : espaces insécables, traits d’union collés ; frMeta() ; enLettres() ; dateLongue()
 │   ├── projets.js        projets visibles (publiés, ou brouillons si AFFICHER_BROUILLONS=1 hors production)
 │   ├── theme.js          bouton de thème : clé de stockage, valeurs, script de tête (D51)
 │   └── jetons.js         lecture des couleurs de jetons.css (vérificateur, schéma OSPF en grand)
@@ -94,6 +94,8 @@ Une règle qui ne sert qu’à une page n’a rien à faire dans `communs.css` :
 - Composants en `PascalCase` (`TitrePage.astro`), propriétés typées, une seule responsabilité.
 - Une information répétée vient de `data/` ou de `content/`, jamais d’une copie.
 - Tableaux : `table`, `caption`, `th` avec `scope`, dans une `section.tableau` qui défile au clavier.
+  **(test)** Aucun mot coupé dans un tableau : colonnes de 8 rem au moins ; trop large pour l’écran, le
+  tableau défile de côté dans sa zone (ombre sur le bord qui continue), sa légende reste lisible.
 - Une `figcaption` est le premier ou le dernier élément de sa `figure`.
 
 ## 5. JavaScript
@@ -137,6 +139,9 @@ Une règle qui ne sert qu’à une page n’a rien à faire dans `communs.css` :
 - **(auto)** Apostrophe typographique (’) ; espace insécable avant `: ; ! ? %`, après `«` et avant `»`,
   et entre les milliers. Dans le code : `fr(texte)` pour une chaîne, `&nbsp;` dans un gabarit.
 - **(auto)** Aucune information entre crochets, aucune mention d’examen, aucun numéro de téléphone.
+- **(test)** Aucun mot coupé en fin de ligne, à aucune largeur : pas de `hyphens: auto` ; `fr()` colle le trait
+  d’union au mot qui le suit (gluon invisible U+2060) ; `frMeta()` pour les balises de tête. Seule exception :
+  une adresse e-mail (`.lien-long`), qui peut être plus longue qu’une ligne.
 - Une information inconnue, non confirmée ou non prouvée n’est pas affichée : la ligne est retirée.
 - Une phrase vraie sous condition est commandée par un interrupteur (`confidentialite` dans `site.js`) :
   double authentification, crédit GSAP.
