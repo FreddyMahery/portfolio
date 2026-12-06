@@ -25,7 +25,7 @@ const stylesDe = (fichier) => {
   const source = lire(fichier);
   const styles = fichier.endsWith('.css')
     ? source
-    : [...source.matchAll(/<style>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join('\n');
+    : [...source.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]).join('\n'); // <style> et <style is:global>
   return styles.replace(/\/\*[\s\S]*?\*\//g, '');
 };
 

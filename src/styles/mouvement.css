@@ -4,7 +4,8 @@
   Rien ne bouge si le visiteur demande à réduire les animations : tout est dans « no-preference ».
   Les animations au défilement (M03, M04, M06, M07, M08, M15) sont dans src/scripts/animations.js (GSAP).
   Une animation propre à une seule page est dans la feuille de cette page (REGLES.md, 2) : M02 (accueil.css),
-  M12 (introuvable.css), M13 (contact.css), M14 (merci.css) ; M05 dans le composant Frise.
+  M12 (introuvable.css), M13 (contact.css), M14 (merci.css) ; M05 dans le composant Frise. Le bouton de thème (M16) est
+  ici : il est sur toutes les pages.
 */
 @media (prefers-reduced-motion: no-preference) {
   /* M01 : fondu entre les pages ; l’en-tête reste en place */
@@ -27,6 +28,26 @@
 
   .bouton:active {
     transform: scale(var(--echelle-appui));
+  }
+
+  /* M16 : bouton de thème ; teinte au survol, échelle à l’appui, l’icône tourne d’un quart de tour (soleil ↔ lune).
+     Le fondu de la page d’un thème à l’autre est fait par src/scripts/theme.js (View Transitions). */
+  .bascule-theme {
+    transition:
+      background-color var(--duree-rapide),
+      color var(--duree-rapide),
+      transform var(--duree-instant);
+  }
+
+  .bascule-theme:active {
+    transform: scale(var(--echelle-appui));
+  }
+
+  .bascule-theme__soleil,
+  .bascule-theme__lune {
+    transition:
+      transform var(--duree-lente) var(--courbe-sortie),
+      opacity var(--duree-normale) var(--courbe-sortie);
   }
 
   /* M09 : cartes ; la carte se soulève de 4 px, la flèche du lien avance */
