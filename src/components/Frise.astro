@@ -133,7 +133,8 @@ const pistes = { telecoms: 'Télécoms', universite: 'Université', 'les-deux': 
   /* Animation du composant (catalogue 11.3), coupée si le visiteur demande à réduire les animations. */
   @media (prefers-reduced-motion: no-preference) {
     /* M05 : frises ; la ligne se remplit au défilement, chaque point s’allume ; les étapes restent visibles.
-       Sans prise en charge de animation-timeline, la ligne est pleine. */
+       Sans prise en charge de animation-timeline, la ligne est pleine. Propriétés détaillées, jamais le raccourci
+       « animation » : la minification le fusionnerait avec la frise de défilement, ce que les navigateurs refusent. */
     @supports (animation-timeline: view()) {
       .frise__etape::after {
         content: "";
@@ -143,7 +144,9 @@ const pistes = { telecoms: 'Télécoms', universite: 'Université', 'les-deux': 
         left: calc(-1 * var(--trait-bordure));
         border-left: var(--trait-bordure) solid var(--principale);
         transform-origin: top;
-        animation: remplit linear both;
+        animation-name: remplit;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
         animation-timeline: view();
         animation-range: entry 60% cover 50%;
       }
@@ -153,7 +156,9 @@ const pistes = { telecoms: 'Télécoms', universite: 'Université', 'les-deux': 
       }
 
       .frise__etape::before {
-        animation: allume linear both;
+        animation-name: allume;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
         animation-timeline: view();
         animation-range: entry 80% cover 40%;
       }

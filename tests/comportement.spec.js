@@ -39,6 +39,20 @@ test('les blocs animés apparaissent au défilement et restent visibles à l’i
   expect(await page.locator('.apparait:not(.est-visible)').count()).toBe(0);
 });
 
+test.describe('animations liées au défilement (M05, M11)', () => {
+  test.use({ viewport: { width: 1280, height: 800 } });
+  test('l’en-tête et la frise gardent leur animation après la minification', async ({ page }) => {
+    await page.goto('/a-propos.html');
+    test.skip(!(await page.evaluate(() => CSS.supports('animation-timeline: view()'))), 'navigateur sans frise de défilement');
+    const noms = await page.evaluate(() => ({
+      entete: getComputedStyle(document.querySelector('.entete')).animationName,
+      logo: getComputedStyle(document.querySelector('.entete .logo')).animationName,
+      frise: getComputedStyle(document.querySelector('.frise__etape'), '::after').animationName,
+    }));
+    expect(noms).toEqual({ entete: 'ombre-entete', logo: 'reduit-logo', frise: 'remplit' });
+  });
+});
+
 test('lien d’évitement : visible au focus, mène au contenu', async ({ page }) => {
   await page.goto('/');
   await page.keyboard.press('Tab');

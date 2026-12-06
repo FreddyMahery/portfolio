@@ -2,7 +2,7 @@
 
 Elles complètent la section 10 du cahier des charges (version 3) et la précisent pour le code.
 `npm run verifier` construit le site puis contrôle automatiquement les règles marquées **(auto)**
-(contrôles AUTO-01 à AUTO-18 du cahier, section 18.2). `npm test` lance les tests de navigation et
+(contrôles AUTO-01 à AUTO-18 du cahier, section 18.2, et AUTO-20, ajouté depuis). `npm test` lance les tests de navigation et
 d’accessibilité (Playwright et axe-core) sur le site construit.
 
 ## 1. Organisation
@@ -70,6 +70,10 @@ Une règle qui ne sert qu’à une page n’a rien à faire dans `communs.css` :
   bordure des champs, anneaux de focus et couleur d’erreur : 3:1 au moins sur leurs fonds.
 - Toute animation reste sous `prefers-reduced-motion: no-preference` ; seuls `transform`, `opacity`
   et le tracé des SVG bougent ; aucune boucle.
+- **(auto)** Une animation liée au défilement (`animation-timeline: scroll()` ou `view()`) s’écrit en
+  propriétés détaillées (`animation-name`, `animation-timing-function`, `animation-fill-mode`,
+  `animation-timeline`), jamais avec le raccourci `animation` : la minification fusionnerait les deux en
+  une déclaration que les navigateurs refusent, et l’animation disparaîtrait du site construit (AUTO-20).
 - **(auto)** Budgets : 30 Ko de CSS par page, non compressé (1 Ko = 1 024 octets dans les contrôles) ;
   60 Ko de JavaScript compressé ; 300 Ko pour l’accueil et 800 Ko pour une page projet, tout compris.
 

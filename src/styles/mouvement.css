@@ -56,18 +56,23 @@
   }
 
   /* M11 : en-tête collant ; ombre légère et logo réduit (48 → 40 px) au défilement,
-     seulement à partir de 48 rem de large et 32 rem de haut. */
+     seulement à partir de 48 rem de large et 32 rem de haut. Propriétés détaillées, jamais le raccourci « animation »
+     avec une frise de défilement : la minification les fusionnerait, ce que les navigateurs refusent (voir M05). */
   @supports (animation-timeline: scroll()) {
     @media (min-width: 48rem) and (min-height: 32rem) {
       .entete {
-        animation: ombre-entete linear both;
+        animation-name: ombre-entete;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
         animation-timeline: scroll();
         animation-range: 0 var(--espace-64);
       }
 
       .entete .logo {
         transform-origin: left center;
-        animation: reduit-logo linear both;
+        animation-name: reduit-logo;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
         animation-timeline: scroll();
         animation-range: 0 var(--espace-64);
       }

@@ -1,4 +1,5 @@
-// Contrôles automatiques de REGLES.md (cahier v3, 18.2 : AUTO-01 à AUTO-18). Lancer avec « npm run verifier ».
+// Contrôles automatiques de REGLES.md (cahier v3, 18.2 : AUTO-01 à AUTO-18 ; AUTO-20 ajouté le 6 décembre).
+// Lancer avec « npm run verifier ».
 // AUTO-19 (construction depuis un clone neuf) se fait à la main : npm ci, puis npm run verifier.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
@@ -181,6 +182,13 @@ for (const page of pages) {
   if (css > 30 * 1024) signaler(page, `CSS ${ko(css)} Ko au-delà de 30 Ko (PF08)`);
 }
 
+// AUTO-20 : une animation liée au défilement (scroll(), view()) reste en propriétés détaillées dans le CSS construit ;
+// fusionnée dans le raccourci « animation » par la minification, elle est refusée par les navigateurs (M05, M11).
+for (const feuille of lister('dist').filter((f) => f.endsWith('.css'))) {
+  const fusion = lire(feuille).match(/animation:[^;}]*\b(?:scroll|view)\(/);
+  if (fusion) signaler(feuille, `animation liée au défilement écrite en raccourci (« ${fusion[0]} ») : utiliser animation-name, animation-timeline…`);
+}
+
 // AUTO-15 : HTML valide (html-validate, règles recommandées ; réglages dans .htmlvalidate.json)
 const validateur = new HtmlValidate(JSON.parse(lire('.htmlvalidate.json')));
 for (const page of pages) {
@@ -291,4 +299,4 @@ if (erreurs.length) {
   console.error(`${erreurs.length} problème(s) :\n- ${erreurs.join('\n- ')}`);
   process.exit(1);
 }
-console.log(`Règles respectées : ${pages.length} pages contrôlées (AUTO-01 à AUTO-18).`);
+console.log(`Règles respectées : ${pages.length} pages contrôlées (AUTO-01 à AUTO-18, AUTO-20).`);
