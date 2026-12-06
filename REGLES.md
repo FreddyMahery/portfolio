@@ -17,12 +17,14 @@ src/
 │   └── schema-ospf.js    géométrie du schéma OSPF (une source pour les deux versions et le fichier autonome)
 ├── lib/
 │   ├── typo.js           fr() : espaces insécables ; enLettres() ; dateLongue()
-│   └── projets.js        projets visibles (publiés, ou brouillons si AFFICHER_BROUILLONS=1 hors production)
-├── layouts/Base.astro    squelette de toutes les pages (balises de 13.2, en-tête, pied, script des animations)
+│   ├── projets.js        projets visibles (publiés, ou brouillons si AFFICHER_BROUILLONS=1 hors production)
+│   ├── theme.js          bouton de thème : clé de stockage, valeurs, script de tête (D51)
+│   └── jetons.js         lecture des couleurs de jetons.css (vérificateur, schéma OSPF en grand)
+├── layouts/Base.astro    squelette de toutes les pages (balises de 13.2, script de tête du thème, en-tête, pied, scripts)
 ├── components/           un fichier par bloc réutilisé (cahier, 8.6)
 ├── content/projets/      un fichier par projet : tout le contenu est dans l’en-tête YAML (voir 6)
 ├── pages/                un fichier par adresse ; robots.txt, sitemap.xml et .well-known/security.txt sont produits ici
-├── scripts/animations.js seul point d’entrée JavaScript (GSAP et ScrollTrigger)
+├── scripts/              animations.js (GSAP et ScrollTrigger) et theme.js (bouton de thème), chargés par Base.astro
 └── styles/
     ├── global.css        point d’entrée des styles communs (l’ordre compte)
     ├── jetons.css        toutes les valeurs : couleurs, tailles, espaces, durées
@@ -30,7 +32,7 @@ src/
     ├── base.css          balises sans classe
     ├── mise-en-page.css  conteneur, sections, grilles
     ├── communs.css       classes partagées par plusieurs pages
-    ├── mouvement.css     animations CSS et règles d’apparition (.apparait, .est-visible)
+    ├── mouvement.css     animations présentes sur toutes les pages, règles d’apparition (.apparait, .est-visible)
     ├── impression.css    feuille d’impression (11.4)
     └── pages/            une feuille par page (projet.css : pages projet ; projets.css : page Projets)
 outils/verifier.mjs       contrôles automatiques
@@ -45,7 +47,8 @@ tests/                    tests Playwright et axe-core
 | une balise partout (`h1`, `a`, `body`) | `styles/base.css` |
 | la largeur et le rythme des sections | `styles/mise-en-page.css` |
 | une classe utilisée par plusieurs pages | `styles/communs.css` |
-| un seul composant | le bloc `<style>` de ce composant |
+| un seul composant | le bloc `<style>` de ce composant (`is:global` pour l’en-tête, le pied, la marque, le logo et le bouton de thème : présents partout, noms uniques, CSS plus léger) |
+| l’impression d’un composant | le bloc `<style>` de ce composant, dans `@media print` (`impression.css` est lue avant les composants) |
 | une seule page | `styles/pages/<page>.css`, importé par la page |
 | un dessin SVG inséré brut (`set:html`) | la feuille de la page, avec des classes préfixées (`s-…`) |
 
@@ -95,12 +98,27 @@ Une règle qui ne sert qu’à une page n’a rien à faire dans `communs.css` :
 
 ## 5. JavaScript
 
-- Le site est complet sans JavaScript ; il ne sert qu’aux animations.
-- Un seul point d’entrée, `src/scripts/animations.js`, chargé en module par `Base.astro`.
+- Le site est complet sans JavaScript ; il sert aux animations et au bouton de thème. Sans lui, le thème suit le
+  système et le bouton n’est pas affiché.
+- Deux modules, chargés par `Base.astro` : `src/scripts/theme.js`, puis `src/scripts/animations.js`.
+- Un seul script écrit dans la page : le script de tête du thème (`src/lib/theme.js`), classique et placé avant
+  les feuilles de style, pour que le thème choisi s’applique avant le premier affichage. Astro ne calcule pas
+  l’empreinte d’un script « is:inline » : `Base.astro` l’ajoute à la politique de sécurité.
 - Un bloc n’est masqué pour une animation que s’il est sous le premier écran, par la classe `.apparait`
   (jamais par un style écrit dans le HTML) ; il s’affiche au plus tard 3 s après son entrée dans l’écran,
   et toujours à l’impression.
 - Pas de bibliothèque chargée depuis un CDN ; GSAP en version exacte dans `package.json`.
+
+### Bouton de thème (décision D51)
+
+- Sans choix, le site suit le réglage du système. Un clic affiche l’autre thème et garde ce choix dans le
+  navigateur (`localStorage`, clé `theme`, valeur `clair` ou `sombre`), posé sur `<html data-theme>` ; un choix
+  égal au thème du système est effacé. Les autres onglets suivent.
+- Un bouton par disposition dans `Entete.astro` (téléphone : en haut à droite ; ordinateur : après le menu), un
+  seul affiché, pour que l’ordre du code reste celui de l’écran. `<button aria-pressed>` nommé « Thème sombre ».
+- Masqué sans JavaScript, à l’impression et en couleurs forcées. Changement en fondu (View Transitions) et
+  icône qui tourne (M16), rien avec « réduire les animations ».
+- **(test)** `tests/theme.spec.js`. Le composant Figma « Bouton de thème » fait référence pour le dessin.
 
 ## 6. Contenu des projets
 
@@ -128,6 +146,8 @@ Une règle qui ne sert qu’à une page n’a rien à faire dans `communs.css` :
 - **(auto)** Aucune adresse e-mail réelle dans `src/` ou `public/` : elle vient de la variable
   `COURRIEL_CONTACT` (fichier `.env` en local, variable d’environnement sur Netlify).
   **(auto)** En production, la construction échoue si elle est vide.
+- Seule donnée gardée dans le navigateur du visiteur : le choix du thème (clé `theme`), dit dans les mentions
+  légales. Aucun cookie.
 - Le fichier `.env` n’est jamais envoyé sur GitHub. Pour une construction d’essai :
   `COURRIEL_CONTACT=contact@exemple.test npm run verifier`.
 - Les fichiers produits par l’assistant peuvent contenir un manifeste de provenance (C2PA) signé par
@@ -143,6 +163,6 @@ Une règle qui ne sert qu’à une page n’a rien à faire dans `communs.css` :
 ## 10. Une étape est terminée quand…
 
 - [ ] `npm run verifier` réussit (avec et sans `AFFICHER_BROUILLONS=1`)
-- [ ] `npm test` réussit (affichage aux 10 largeurs, clair et sombre ; axe-core ; comportement)
+- [ ] `npm test` réussit (affichage aux 10 largeurs, clair et sombre ; axe-core ; comportement ; bouton de thème)
 - [ ] la navigation au clavier fonctionne, le focus est visible
 - [ ] les textes correspondent au cahier des charges, et aucune information en attente n’est affichée
