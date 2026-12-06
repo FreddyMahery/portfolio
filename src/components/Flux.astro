@@ -44,7 +44,10 @@ const { forme, boites, branches = [], autour, legende } = Astro.props;
   <figcaption class="flux__legende">{fr(legende)}</figcaption>
 </figure>
 
-<style>
+<style is:global>
+  /* Styles globaux (is:global) : les noms .flux… n’existent qu’ici, et l’attribut de portée qu’Astro ajoutait à
+     chacun des 35 sélecteurs pesait près de 900 octets sur chaque page projet (budget CSS de 30 Ko, PF08). */
+
   .flux {
     container-type: inline-size;
     margin: 0;
