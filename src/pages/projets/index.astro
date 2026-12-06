@@ -121,7 +121,7 @@ const travaux = [
         {travaux.map((travail) => (
           <div class="travaux__ligne">
             <dt class="travaux__nom">{travail.nom}</dt>
-            <dd class="travaux__texte">{travail.texte.replace(/ ;/g, ' ;').replace(/ :/g, ' :')}</dd>
+            <dd class="travaux__texte">{fr(travail.texte)}</dd>
           </div>
         ))}
       </dl>

@@ -5,7 +5,7 @@ import '../styles/global.css';
 import Entete from '../components/Entete.astro';
 import Pied from '../components/Pied.astro';
 import { enProduction, nom, accroche } from '../data/site.js';
-import { fr } from '../lib/typo.js';
+import { fr, frMeta } from '../lib/typo.js';
 import { scriptTete } from '../lib/theme.js';
 
 interface Props {
@@ -38,15 +38,15 @@ Astro.csp.insertScriptHash(`sha256-${createHash('sha256').update(scriptTete).dig
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <script is:inline set:html={scriptTete} />
-    <title>{fr(titre)}</title>
-    {description && <meta name="description" content={fr(description)}>}
+    <title>{frMeta(titre)}</title>
+    {description && <meta name="description" content={frMeta(description)}>}
     {!indexable && <meta name="robots" content="noindex">}
     {!noindex && <link rel="canonical" href={canonique}>}
     <meta property="og:type" content="website">
     <meta property="og:locale" content="fr_FR">
     <meta property="og:site_name" content={nom}>
-    <meta property="og:title" content={fr(titre)}>
-    {description && <meta property="og:description" content={fr(description)}>}
+    <meta property="og:title" content={frMeta(titre)}>
+    {description && <meta property="og:description" content={frMeta(description)}>}
     {!noindex && <meta property="og:url" content={canonique}>}
     <meta property="og:image" content={image}>
     <meta property="og:image:width" content="1200">

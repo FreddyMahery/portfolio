@@ -20,6 +20,7 @@
   --anneau-focus: var(--principale);
   --anneau-focus-inverse: var(--sur-principale); /* sur un fond « principale » */
   --ombre-entete: 0 1px 10px rgb(27 27 47 / 0.08);
+  --ombre-defilement: rgb(27 27 47 / 0.18); /* bord d’un tableau qui continue (Tableau.astro) */
   --sombre: 0; /* 1 dans les blocs du thème sombre : les icônes du bouton de thème en dépendent */
 
   /* Polices */
@@ -138,6 +139,7 @@
     --accent-doux: #272943;
     --erreur: #ffb4ab;
     --ombre-entete: 0 1px 10px rgb(0 0 0 / 0.45);
+    --ombre-defilement: rgb(0 0 0 / 0.6);
     --sombre: 1;
   }
 }
@@ -156,6 +158,7 @@
     --accent-doux: #272943;
     --erreur: #ffb4ab;
     --ombre-entete: 0 1px 10px rgb(0 0 0 / 0.45);
+    --ombre-defilement: rgb(0 0 0 / 0.6);
     --sombre: 1;
   }
 }
