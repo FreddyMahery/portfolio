@@ -1,10 +1,12 @@
 ---
 // Gabarit commun : balises de l’en-tête HTML (cahier v3, 13.2), en-tête du site, contenu et pied de page.
+import { createHash } from 'node:crypto';
 import '../styles/global.css';
 import Entete from '../components/Entete.astro';
 import Pied from '../components/Pied.astro';
 import { enProduction, nom, accroche } from '../data/site.js';
 import { fr } from '../lib/typo.js';
+import { scriptTete } from '../lib/theme.js';
 
 interface Props {
   titre: string;
@@ -24,6 +26,10 @@ const image = new URL('/img/partage-1200x630.jpg', Astro.site).href;
 
 // Hors production (aperçus Netlify, poste de travail), aucune page n’est indexée (S11).
 const indexable = enProduction && !noindex;
+
+// Script de tête du thème (D51, src/lib/theme.js) : écrit tel quel, il n’est pas couvert par les empreintes
+// qu’Astro calcule pour ses propres scripts ; son empreinte rejoint script-src ici.
+Astro.csp.insertScriptHash(`sha256-${createHash('sha256').update(scriptTete).digest('base64')}`);
 ---
 
 <!DOCTYPE html>
@@ -31,6 +37,7 @@ const indexable = enProduction && !noindex;
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script is:inline set:html={scriptTete} />
     <title>{fr(titre)}</title>
     {description && <meta name="description" content={fr(description)}>}
     {!indexable && <meta name="robots" content="noindex">}
