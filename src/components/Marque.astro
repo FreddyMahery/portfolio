@@ -10,7 +10,9 @@ import { nom } from '../data/site.js';
   <span class="marque__nom">{nom}</span>
 </a>
 
-<style>
+<style is:global>
+  /* Styles globaux (is:global) : les noms .marque… n’existent qu’ici ; voir Entete.astro (budget PF08). */
+
   .marque {
     display: inline-flex;
     align-items: center;

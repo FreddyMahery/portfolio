@@ -35,7 +35,10 @@ const { actif } = Astro.props;
   </div>
 </header>
 
-<style>
+<style is:global>
+  /* Styles globaux (is:global) : les noms .entete… et .menu… n’existent qu’ici. Sans l’attribut de portée qu’Astro
+     ajouterait à chaque sélecteur, le CSS de chaque page reste sous le budget de 30 Ko (PF08). */
+
   .entete {
     background: var(--fond);
     border-bottom: var(--trait-fin) solid var(--bordure);
