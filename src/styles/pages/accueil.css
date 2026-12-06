@@ -124,3 +124,52 @@
     transform-origin: left;
   }
 }
+
+/* Animation de cette page (catalogue 11.3), coupée si le visiteur demande à réduire les animations. */
+@media (prefers-reduced-motion: no-preference) {
+  /* M02 : accroche ; le titre glisse de 12 px sans jamais être masqué, le reste apparaît en échelonné */
+  @keyframes glisse-titre {
+    from {
+      transform: translateY(var(--glissement-titre));
+    }
+  }
+
+  @keyframes apparait {
+    from {
+      opacity: 0;
+      transform: translateY(var(--decalage));
+    }
+  }
+
+  .accroche h1 {
+    animation: glisse-titre var(--duree-lente) var(--courbe-sortie) both;
+  }
+
+  .accroche .surtitre,
+  .accroche .chapeau,
+  .accroche .accroche__forte,
+  .accroche .groupe-boutons,
+  .accroche .ligne-technique {
+    animation: apparait var(--duree-lente) var(--courbe-sortie) both;
+  }
+
+  .accroche .surtitre {
+    animation-delay: calc(1 * var(--echelonnement));
+  }
+
+  .accroche .chapeau {
+    animation-delay: calc(2 * var(--echelonnement));
+  }
+
+  .accroche .accroche__forte {
+    animation-delay: calc(3 * var(--echelonnement));
+  }
+
+  .accroche .groupe-boutons {
+    animation-delay: calc(4 * var(--echelonnement));
+  }
+
+  .accroche .ligne-technique {
+    animation-delay: calc(5 * var(--echelonnement));
+  }
+}

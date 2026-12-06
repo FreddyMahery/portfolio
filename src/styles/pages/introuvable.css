@@ -13,3 +13,29 @@
 .traceroute__ligne--echec {
   color: var(--erreur);
 }
+
+/* Animation de cette page (catalogue 11.3), coupée si le visiteur demande à réduire les animations. */
+@media (prefers-reduced-motion: no-preference) {
+  /* M12 : page 404 ; les lignes du traceroute s’affichent une à une */
+  .traceroute__ligne {
+    animation: apparait-ligne var(--duree-rapide) steps(1, end) both;
+  }
+
+  .traceroute__ligne:nth-child(2) {
+    animation-delay: calc(4 * var(--duree-rapide));
+  }
+
+  .traceroute__ligne:nth-child(3) {
+    animation-delay: calc(8 * var(--duree-rapide));
+  }
+
+  .traceroute__ligne:nth-child(4) {
+    animation-delay: calc(12 * var(--duree-rapide));
+  }
+
+  @keyframes apparait-ligne {
+    from {
+      opacity: 0;
+    }
+  }
+}

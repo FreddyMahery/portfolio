@@ -3,6 +3,8 @@
   opacity et le tracé des SVG sont animés ; de 150 à 700 ms ; aucune boucle ; tout reste lisible sans animation.
   Rien ne bouge si le visiteur demande à réduire les animations : tout est dans « no-preference ».
   Les animations au défilement (M03, M04, M06, M07, M08, M15) sont dans src/scripts/animations.js (GSAP).
+  Une animation propre à une seule page est dans la feuille de cette page (REGLES.md, 2) : M02 (accueil.css),
+  M12 (introuvable.css), M13 (contact.css), M14 (merci.css) ; M05 dans le composant Frise.
 */
 @media (prefers-reduced-motion: no-preference) {
   /* M01 : fondu entre les pages ; l’en-tête reste en place */
@@ -25,52 +27,6 @@
 
   .bouton:active {
     transform: scale(var(--echelle-appui));
-  }
-
-  /* M02 : accroche ; le titre glisse de 12 px sans jamais être masqué, le reste apparaît en échelonné */
-  @keyframes glisse-titre {
-    from {
-      transform: translateY(var(--glissement-titre));
-    }
-  }
-
-  @keyframes apparait {
-    from {
-      opacity: 0;
-      transform: translateY(var(--decalage));
-    }
-  }
-
-  .accroche h1 {
-    animation: glisse-titre var(--duree-lente) var(--courbe-sortie) both;
-  }
-
-  .accroche .surtitre,
-  .accroche .chapeau,
-  .accroche .accroche__forte,
-  .accroche .groupe-boutons,
-  .accroche .ligne-technique {
-    animation: apparait var(--duree-lente) var(--courbe-sortie) both;
-  }
-
-  .accroche .surtitre {
-    animation-delay: calc(1 * var(--echelonnement));
-  }
-
-  .accroche .chapeau {
-    animation-delay: calc(2 * var(--echelonnement));
-  }
-
-  .accroche .accroche__forte {
-    animation-delay: calc(3 * var(--echelonnement));
-  }
-
-  .accroche .groupe-boutons {
-    animation-delay: calc(4 * var(--echelonnement));
-  }
-
-  .accroche .ligne-technique {
-    animation-delay: calc(5 * var(--echelonnement));
   }
 
   /* M09 : cartes ; la carte se soulève de 4 px, la flèche du lien avance */
@@ -99,101 +55,8 @@
     transform: translateX(var(--avance-fleche));
   }
 
-  /* M12 : page 404 ; les lignes du traceroute s’affichent une à une */
-  .traceroute__ligne {
-    animation: apparait-ligne var(--duree-rapide) steps(1, end) both;
-  }
-
-  .traceroute__ligne:nth-child(2) {
-    animation-delay: calc(4 * var(--duree-rapide));
-  }
-
-  .traceroute__ligne:nth-child(3) {
-    animation-delay: calc(8 * var(--duree-rapide));
-  }
-
-  .traceroute__ligne:nth-child(4) {
-    animation-delay: calc(12 * var(--duree-rapide));
-  }
-
-  @keyframes apparait-ligne {
-    from {
-      opacity: 0;
-    }
-  }
-
-  /* M13 : formulaire ; bordure plus épaisse au focus (sans changer la mise en page), aucune secousse */
-  .champ__saisie {
-    transition:
-      border-color var(--duree-rapide),
-      box-shadow var(--duree-rapide);
-  }
-
-  .champ__saisie:focus-visible {
-    box-shadow: inset 0 0 0 var(--trait-fin) var(--principale);
-  }
-
-  /* M14 : page Merci ; la coche se dessine */
-  .merci__coche path {
-    stroke-dasharray: 16;
-    animation: dessine var(--duree-scene) var(--courbe-sortie) var(--duree-rapide) both;
-  }
-
-  @keyframes dessine {
-    from {
-      stroke-dashoffset: 16;
-    }
-
-    to {
-      stroke-dashoffset: 0;
-    }
-  }
-
-  /* M05 : frises ; la ligne se remplit au défilement, chaque point s’allume ; les étapes restent visibles.
-     Sans prise en charge de animation-timeline, la ligne est pleine. */
-  @supports (animation-timeline: view()) {
-    .frise__etape::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      bottom: 0;
-      left: calc(-1 * var(--trait-bordure));
-      border-left: var(--trait-bordure) solid var(--principale);
-      transform-origin: top;
-      animation: remplit linear both;
-      animation-timeline: view();
-      animation-range: entry 60% cover 50%;
-    }
-
-    .frise__etape:last-child::after {
-      content: none;
-    }
-
-    .frise__etape::before {
-      animation: allume linear both;
-      animation-timeline: view();
-      animation-range: entry 80% cover 40%;
-    }
-
-    @keyframes remplit {
-      from {
-        transform: scaleY(0);
-      }
-    }
-
-    @keyframes allume {
-      from {
-        background-color: var(--fond);
-      }
-
-      to {
-        background-color: var(--principale);
-      }
-    }
-  }
-
   /* M11 : en-tête collant ; ombre légère et logo réduit (48 → 40 px) au défilement,
-     seulement à partir de 48 rem de large et 32 rem de haut */
+     seulement à partir de 48 rem de large et 32 rem de haut. */
   @supports (animation-timeline: scroll()) {
     @media (min-width: 48rem) and (min-height: 32rem) {
       .entete {
