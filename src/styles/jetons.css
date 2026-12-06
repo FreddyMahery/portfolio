@@ -20,6 +20,7 @@
   --anneau-focus: var(--principale);
   --anneau-focus-inverse: var(--sur-principale); /* sur un fond « principale » */
   --ombre-entete: 0 1px 10px rgb(27 27 47 / 0.08);
+  --sombre: 0; /* 1 dans les blocs du thème sombre : les icônes du bouton de thème en dépendent */
 
   /* Polices */
   --police-texte: "Inter", system-ui, sans-serif;
@@ -91,6 +92,7 @@
   --taille-photo-ronde: 4.5rem;
   --taille-icone: 2rem;
   --taille-icone-petite: 1rem;
+  --taille-icone-bouton: 1.25rem; /* icône de 20 px dans un bouton rond de 44 px (bouton de thème) */
   --taille-point: 0.875rem;
   --taille-noeud: 3.5rem;
   --largeur-portrait: 20rem;
@@ -112,10 +114,19 @@
   --echelonnement: 60ms;
   --echelonnement-couches: 80ms;
   --echelle-appui: 0.98;
+  --rotation-bascule: 90deg; /* M16 : quart de tour du soleil et de la lune */
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
+/*
+  Thème sombre (cahier v3, 8.1 ; bouton de thème, décision D51). Deux blocs aux valeurs identiques, contrôlés par
+  npm run verifier (AUTO-21) : toute couleur sombre s’écrit dans les deux.
+  1. Réglage du système, sauf si le visiteur a choisi le thème clair avec le bouton ;
+  2. thème sombre choisi avec le bouton (attribut data-theme posé sur <html> par le script de tête, Base.astro).
+  À l’écran seulement : une page s’imprime toujours en thème clair.
+*/
+@media screen and (prefers-color-scheme: dark) {
+  :root:not([data-theme="clair"]) {
+    color-scheme: dark;
     --fond: #111122;
     --surface: #1e1e33;
     --texte: #e5e5f5;
@@ -127,7 +138,31 @@
     --accent-doux: #272943;
     --erreur: #ffb4ab;
     --ombre-entete: 0 1px 10px rgb(0 0 0 / 0.45);
+    --sombre: 1;
   }
+}
+
+@media screen {
+  :root[data-theme="sombre"] {
+    color-scheme: dark;
+    --fond: #111122;
+    --surface: #1e1e33;
+    --texte: #e5e5f5;
+    --secondaire: #a5a5c0;
+    --principale: #a5b4fc;
+    --principale-survol: #c7d2fe;
+    --sur-principale: #111122;
+    --bordure: #3a3a5c;
+    --accent-doux: #272943;
+    --erreur: #ffb4ab;
+    --ombre-entete: 0 1px 10px rgb(0 0 0 / 0.45);
+    --sombre: 1;
+  }
+}
+
+/* Thème clair choisi avec le bouton : formulaires et barres de défilement clairs, même si le système est sombre. */
+:root[data-theme="clair"] {
+  color-scheme: light;
 }
 
 /* Deux points de rupture de page seulement : 48 rem et 64 rem (cahier, 8.5). */

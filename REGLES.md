@@ -2,7 +2,7 @@
 
 Elles complètent la section 10 du cahier des charges (version 3) et la précisent pour le code.
 `npm run verifier` construit le site puis contrôle automatiquement les règles marquées **(auto)**
-(contrôles AUTO-01 à AUTO-18 du cahier, section 18.2, et AUTO-20, ajouté depuis). `npm test` lance les tests de navigation et
+(contrôles AUTO-01 à AUTO-18 du cahier, section 18.2, et AUTO-20 et AUTO-21, ajoutés depuis). `npm test` lance les tests de navigation et
 d’accessibilité (Playwright et axe-core) sur le site construit.
 
 ## 1. Organisation
@@ -68,6 +68,9 @@ Une règle qui ne sert qu’à une page n’a rien à faire dans `communs.css` :
   en haut. Pas de `align-items: start` dans une grille de cartes. Sur téléphone, les blocs s’empilent.
 - Une nouvelle couleur s’ajoute aux **deux** thèmes. **(auto)** Contraste du texte : 4,5:1 au moins ;
   bordure des champs, anneaux de focus et couleur d’erreur : 3:1 au moins sur leurs fonds.
+- **(auto)** Le thème sombre tient dans deux blocs identiques de `jetons.css` : réglage du système
+  (`:root:not([data-theme="clair"])`) et choix du bouton de thème (`:root[data-theme="sombre"]`) ; une
+  valeur sombre s’écrit dans les deux (AUTO-21). Ces blocs ne valent qu’à l’écran : l’impression est claire.
 - Toute animation reste sous `prefers-reduced-motion: no-preference` ; seuls `transform`, `opacity`
   et le tracé des SVG bougent ; aucune boucle.
 - **(auto)** Une animation liée au défilement (`animation-timeline: scroll()` ou `view()`) s’écrit en

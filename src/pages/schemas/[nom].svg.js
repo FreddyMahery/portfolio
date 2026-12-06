@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { schemaGrand, titreSchema } from '../../data/schema-ospf.js';
 import { projetVisible } from '../../lib/projets.js';
+import { lireThemes } from '../../lib/jetons.js';
 
 export async function getStaticPaths() {
   return (await projetVisible('reseau-ospf')) ? [{ params: { nom: 'reseau-ospf' } }] : [];
@@ -13,12 +14,7 @@ export async function getStaticPaths() {
 const noms = ['fond', 'surface', 'texte', 'secondaire', 'principale', 'bordure', 'accent-doux'];
 
 function lireCouleurs() {
-  const jetons = readFileSync(join(process.cwd(), 'src/styles/jetons.css'), 'utf8');
-  const [clairSource, reste] = jetons.split('prefers-color-scheme: dark');
-  const sombreSource = reste.split('@media')[0];
-  const extraire = (bloc) => Object.fromEntries([...bloc.matchAll(/--([\w-]+):\s*(#[0-9a-f]{6})/gi)].map((m) => [m[1], m[2]]));
-  const clair = extraire(clairSource);
-  return { clair, sombre: { ...clair, ...extraire(sombreSource) } };
+  return lireThemes(readFileSync(join(process.cwd(), 'src/styles/jetons.css'), 'utf8'));
 }
 
 const regles = (c) => `

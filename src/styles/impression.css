@@ -2,8 +2,13 @@
   Impression (cahier v3, 11.4 ; FN10 pour les pages projet) : en-tête réduit au nom ; menu, bandeau, navigation
   de projet et pied de page masqués, sauf la ligne « © » ; fonds retirés ; liens soulignés ; cartes, figures et
   tableaux jamais coupés entre deux pages. Les blocs animés sont visibles : leur masquage ne vaut qu’à l’écran.
+  Toujours en thème clair : les blocs du thème sombre de jetons.css ne valent qu’à l’écran.
 */
 @media print {
+  :root {
+    color-scheme: light;
+  }
+
   *,
   *::before,
   *::after {

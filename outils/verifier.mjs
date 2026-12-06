@@ -1,10 +1,11 @@
-// Contrôles automatiques de REGLES.md (cahier v3, 18.2 : AUTO-01 à AUTO-18 ; AUTO-20 ajouté le 6 décembre).
+// Contrôles automatiques de REGLES.md (cahier v3, 18.2 : AUTO-01 à AUTO-18 ; AUTO-20 et AUTO-21 ajoutés le 6 décembre).
 // Lancer avec « npm run verifier ».
 // AUTO-19 (construction depuis un clone neuf) se fait à la main : npm ci, puis npm run verifier.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { gzipSync } from 'node:zlib';
 import { HtmlValidate } from 'html-validate';
+import { declarations, lireThemes } from '../src/lib/jetons.js';
 
 const erreurs = [];
 const lire = (chemin) => readFileSync(chemin, 'utf8');
@@ -240,22 +241,18 @@ else {
   if (!production && !/Disallow: \//.test(robots)) erreurs.push('robots.txt : indexation non bloquée hors production');
 }
 
-// AUTO-09 et AUTO-14 : contrastes, thèmes clair et sombre
+// AUTO-09 et AUTO-14 : contrastes, thèmes clair et sombre (lecture commune : src/lib/jetons.js)
 const jetons = lire('src/styles/jetons.css');
-const valeurs = (bloc) =>
-  Object.fromEntries([...bloc.matchAll(/--([\w-]+):\s*(#[0-9a-f]{6}|var\(--[\w-]+\))/gi)].map((m) => [m[1], m[2]]));
-const [clairSource, sombreSource] = jetons.split('prefers-color-scheme: dark');
-const resoudre = (theme) => {
-  const sortie = {};
-  for (const nom of Object.keys(theme)) {
-    let valeur = theme[nom];
-    for (let i = 0; i < 5 && valeur?.startsWith('var('); i++) valeur = theme[valeur.slice(6, -1)];
-    if (/^#[0-9a-f]{6}$/i.test(valeur ?? '')) sortie[nom] = valeur; // seules les couleurs comptent ici
-  }
-  return sortie;
-};
-const clair = valeurs(clairSource);
-const themes = { clair: resoudre(clair), sombre: resoudre({ ...clair, ...valeurs(sombreSource.split('@media')[0]) }) };
+const { clair, sombre, blocs } = lireThemes(jetons);
+const themes = { clair, sombre };
+
+// AUTO-21 : thème sombre du système et thème sombre choisi avec le bouton (D51), mêmes déclarations
+if (!blocs.sombreSysteme || !blocs.sombreChoisi) {
+  erreurs.push('jetons.css : bloc du thème sombre absent (système ou bouton de thème)');
+} else if (JSON.stringify(declarations(blocs.sombreSysteme)) !== JSON.stringify(declarations(blocs.sombreChoisi))) {
+  erreurs.push('jetons.css : les deux blocs du thème sombre diffèrent (AUTO-21) ; écrire chaque valeur dans les deux');
+}
+
 const luminance = (hex) => {
   const [r, v, b] = [1, 3, 5].map((i) => {
     const c = parseInt(hex.slice(i, i + 2), 16) / 255;
@@ -299,4 +296,4 @@ if (erreurs.length) {
   console.error(`${erreurs.length} problème(s) :\n- ${erreurs.join('\n- ')}`);
   process.exit(1);
 }
-console.log(`Règles respectées : ${pages.length} pages contrôlées (AUTO-01 à AUTO-18, AUTO-20).`);
+console.log(`Règles respectées : ${pages.length} pages contrôlées (AUTO-01 à AUTO-18, AUTO-20, AUTO-21).`);
