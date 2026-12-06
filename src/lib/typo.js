@@ -1,14 +1,24 @@
 // Typographie française (cahier v3, 4.5) : espaces insécables là où elles sont exigées.
 const insecable = ' ';
 
-/** Remplace l’espace ordinaire avant « : ; ! ? » % », après « et entre les milliers. */
+// Gluon de mots (U+2060, « word joiner ») : invisible, il interdit la coupure de ligne là où il est placé.
+const gluon = '\u2060';
+
+/**
+ * Remplace l’espace ordinaire avant « : ; ! ? » % », après « et entre les milliers ; colle le trait d’union
+ * au mot qui le suit (« multi-agents », « GPT-2 », « ci-dessus » ne se coupent jamais en fin de ligne).
+ */
 export function fr(texte) {
   if (typeof texte !== 'string') return texte;
   return texte
     .replace(/ ([:;!?»%])/g, `${insecable}$1`)
     .replace(/« /g, `«${insecable}`)
-    .replace(/(\d) (\d{3})(?!\d)/g, `$1${insecable}$2`);
+    .replace(/(\d) (\d{3})(?!\d)/g, `$1${insecable}$2`)
+    .replace(/(?<=[\p{L}\p{N}])-(?=[\p{L}\p{N}])/gu, `-${gluon}`);
 }
+
+/** fr() pour les balises de tête (titre de l’onglet, description, partage) : sans gluon invisible. */
+export const frMeta = (texte) => (typeof texte === 'string' ? fr(texte).replaceAll(gluon, '') : texte);
 
 const nombres = ['Aucun', 'Un', 'Deux', 'Trois', 'Quatre', 'Cinq', 'Six'];
 
