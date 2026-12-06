@@ -170,3 +170,17 @@
 .encart__texte {
   margin: 0;
 }
+
+/* Animation de cette page (catalogue 11.3), coupée si le visiteur demande à réduire les animations. */
+@media (prefers-reduced-motion: no-preference) {
+  /* M13 : formulaire ; bordure plus épaisse au focus (sans changer la mise en page), aucune secousse */
+  .champ__saisie {
+    transition:
+      border-color var(--duree-rapide),
+      box-shadow var(--duree-rapide);
+  }
+
+  .champ__saisie:focus-visible {
+    box-shadow: inset 0 0 0 var(--trait-fin) var(--principale);
+  }
+}

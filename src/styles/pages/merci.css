@@ -26,3 +26,22 @@
 .merci__boutons {
   justify-content: center;
 }
+
+/* Animation de cette page (catalogue 11.3), coupée si le visiteur demande à réduire les animations. */
+@media (prefers-reduced-motion: no-preference) {
+  /* M14 : page Merci ; la coche se dessine */
+  .merci__coche path {
+    stroke-dasharray: 16;
+    animation: dessine var(--duree-scene) var(--courbe-sortie) var(--duree-rapide) both;
+  }
+
+  @keyframes dessine {
+    from {
+      stroke-dashoffset: 16;
+    }
+
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+}

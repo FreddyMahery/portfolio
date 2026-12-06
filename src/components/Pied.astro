@@ -45,7 +45,9 @@ const trouver = Boolean(courriel) || publies.length > 0 || cv.disponible;
   </div>
 </footer>
 
-<style>
+<style is:global>
+  /* Styles globaux (is:global) : les noms .pied… n’existent qu’ici ; voir Entete.astro (budget PF08). */
+
   .pied {
     --hauteur-logo: var(--hauteur-logo-pied);
     padding-top: var(--espace-32);
@@ -142,6 +144,18 @@ const trouver = Boolean(courriel) || publies.length > 0 || cv.disponible;
 
     .pied__lien {
       min-height: var(--espace-32);
+    }
+  }
+
+  /* Impression (cahier v3, 11.4) : seule la ligne « © » reste (voir Entete.astro). */
+  @media print {
+    .pied {
+      padding-top: 0;
+    }
+
+    .pied__grille,
+    .pied__bas a {
+      display: none;
     }
   }
 </style>

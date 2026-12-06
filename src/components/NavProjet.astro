@@ -71,4 +71,11 @@ const { precedent, suivant } = Astro.props;
       text-align: right;
     }
   }
+
+  /* Impression (cahier v3, 11.4) : pas de navigation entre projets sur papier (voir Entete.astro). */
+  @media print {
+    .nav-projet {
+      display: none;
+    }
+  }
 </style>

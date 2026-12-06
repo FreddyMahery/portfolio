@@ -1,0 +1,91 @@
+---
+// Bouton de thème (décision D51 ; composant Figma « Bouton de thème », page Système de design).
+// Bouton rond de 44 px, icône de 20 px : soleil en thème clair, lune en thème sombre ; l’icône montre le thème
+// affiché. Nommé « Thème sombre », avec aria-pressed (enfoncé = thème sombre) : src/scripts/theme.js le tient à jour.
+// Sans JavaScript, il n’est pas affiché (classe js posée par le script de tête) : le thème suit alors le système.
+// Styles globaux (is:global) : les noms .bascule-theme… sont uniques, et le CSS de chaque page reste sous
+// le budget de 30 Ko sans l’attribut de portée qu’Astro ajouterait à chaque sélecteur.
+---
+
+<button class="bascule-theme" type="button" aria-pressed="false">
+  <span class="visuellement-cache">Thème sombre</span>
+  <svg
+    class="bascule-theme__icone"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+    aria-hidden="true"
+    focusable="false"
+  >
+    <g class="bascule-theme__soleil">
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2.5V5M12 19V21.5M2.5 12H5M19 12H21.5M5.28 5.28L7.05 7.05M16.95 16.95L18.72 18.72M5.28 18.72L7.05 16.95M16.95 7.05L18.72 5.28" />
+    </g>
+    <path class="bascule-theme__lune" d="M19.99 12.49A8 8 0 1 1 11.51 4.01A6 6 0 0 0 19.99 12.49Z" />
+  </svg>
+</button>
+
+<style is:global>
+  .bascule-theme {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: var(--hauteur-cible);
+    height: var(--hauteur-cible);
+    padding: 0;
+    border: var(--trait-fin) solid var(--bordure);
+    border-radius: var(--rayon-pilule);
+    color: var(--texte);
+    background: var(--fond);
+    cursor: pointer;
+  }
+
+  .bascule-theme:hover {
+    color: var(--principale);
+    background: var(--accent-doux);
+  }
+
+  /* Sans JavaScript, le bouton ne servirait à rien ; en couleurs forcées, le thème choisi n’a aucun effet. */
+  :root:not(.js) .bascule-theme {
+    display: none;
+  }
+
+  @media (forced-colors: active) {
+    .bascule-theme {
+      display: none;
+    }
+  }
+
+  .bascule-theme__icone {
+    width: var(--taille-icone-bouton);
+    height: var(--taille-icone-bouton);
+  }
+
+  /* L’icône suit le thème affiché : --sombre vaut 0 en clair et 1 en sombre (jetons.css). Transitions : M16. */
+  .bascule-theme__soleil,
+  .bascule-theme__lune {
+    transform-box: view-box;
+    transform-origin: center;
+  }
+
+  .bascule-theme__soleil {
+    opacity: calc(1 - var(--sombre));
+    transform: rotate(calc(var(--sombre) * var(--rotation-bascule))) scale(calc(1 - var(--sombre) / 2));
+  }
+
+  .bascule-theme__lune {
+    opacity: var(--sombre);
+    transform: rotate(calc((var(--sombre) - 1) * var(--rotation-bascule))) scale(calc(0.5 + var(--sombre) / 2));
+  }
+
+  /* Impression : pas de bouton sur papier (impression.css est lue avant ce composant). */
+  @media print {
+    .bascule-theme {
+      display: none;
+    }
+  }
+</style>

@@ -129,4 +129,55 @@ const pistes = { telecoms: 'Télécoms', universite: 'Université', 'les-deux': 
   }
 
   /* Variante « pistes » (deux colonnes à partir de 64 rem) : styles dans pages/a-propos.css, seule page qui l’utilise. */
+
+  /* Animation du composant (catalogue 11.3), coupée si le visiteur demande à réduire les animations. */
+  @media (prefers-reduced-motion: no-preference) {
+    /* M05 : frises ; la ligne se remplit au défilement, chaque point s’allume ; les étapes restent visibles.
+       Sans prise en charge de animation-timeline, la ligne est pleine. Propriétés détaillées, jamais le raccourci
+       « animation » : la minification le fusionnerait avec la frise de défilement, ce que les navigateurs refusent. */
+    @supports (animation-timeline: view()) {
+      .frise__etape::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: calc(-1 * var(--trait-bordure));
+        border-left: var(--trait-bordure) solid var(--principale);
+        transform-origin: top;
+        animation-name: remplit;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: entry 60% cover 50%;
+      }
+
+      .frise__etape:last-child::after {
+        content: none;
+      }
+
+      .frise__etape::before {
+        animation-name: allume;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: view();
+        animation-range: entry 80% cover 40%;
+      }
+
+      @keyframes remplit {
+        from {
+          transform: scaleY(0);
+        }
+      }
+
+      @keyframes allume {
+        from {
+          background-color: var(--fond);
+        }
+
+        to {
+          background-color: var(--principale);
+        }
+      }
+    }
+  }
 </style>
