@@ -146,4 +146,16 @@ const trouver = Boolean(courriel) || publies.length > 0 || cv.disponible;
       min-height: var(--espace-32);
     }
   }
+
+  /* Impression (cahier v3, 11.4) : seule la ligne « © » reste (voir Entete.astro). */
+  @media print {
+    .pied {
+      padding-top: 0;
+    }
+
+    .pied__grille,
+    .pied__bas a {
+      display: none;
+    }
+  }
 </style>

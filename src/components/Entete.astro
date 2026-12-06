@@ -156,4 +156,12 @@ const { actif } = Astro.props;
       padding-inline: var(--espace-24);
     }
   }
+
+  /* Impression (cahier v3, 11.4) : l’en-tête reprend sa place dans la page. Écrit ici, car impression.css est
+     lue avant les styles des composants et perdrait face à eux. */
+  @media print {
+    .entete {
+      position: static;
+    }
+  }
 </style>

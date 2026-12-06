@@ -81,4 +81,11 @@
     opacity: var(--sombre);
     transform: rotate(calc((var(--sombre) - 1) * var(--rotation-bascule))) scale(calc(0.5 + var(--sombre) / 2));
   }
+
+  /* Impression : pas de bouton sur papier (impression.css est lue avant ce composant). */
+  @media print {
+    .bascule-theme {
+      display: none;
+    }
+  }
 </style>

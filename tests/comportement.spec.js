@@ -53,6 +53,31 @@ test.describe('animations liées au défilement (M05, M11)', () => {
   });
 });
 
+test('impression : en-tête réduit au nom ; menu, bouton de thème, navigation et pied masqués, sauf « © »', async ({ page }) => {
+  // Page projet si l’une est construite (elle a la navigation entre projets), sinon l’accueil.
+  const chemin = pages.find((p) => p.startsWith('/projets/')) ?? '/';
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto(chemin);
+  await page.emulateMedia({ media: 'print' });
+  const etat = await page.evaluate(() => {
+    const affichage = (selecteur) => {
+      const element = document.querySelector(selecteur);
+      return element ? getComputedStyle(element).display : 'absent';
+    };
+    const masques = ['.entete__nav', '.entete .logo', '.bascule-theme', '.bandeau', '.nav-projet', '.pied__grille', '.pied__bas a'];
+    return {
+      visibles: masques.filter((s) => !['none', 'absent'].includes(affichage(s))),
+      position: getComputedStyle(document.querySelector('.entete')).position,
+      marge: getComputedStyle(document.querySelector('.pied')).paddingTop,
+      droits: affichage('.pied__droits'),
+    };
+  });
+  expect(etat.visibles, chemin).toEqual([]);
+  expect(etat.position).toBe('static');
+  expect(etat.marge).toBe('0px');
+  expect(etat.droits).not.toBe('none');
+});
+
 test('lien d’évitement : visible au focus, mène au contenu', async ({ page }) => {
   await page.goto('/');
   await page.keyboard.press('Tab');

@@ -3,6 +3,8 @@
   de projet, bouton de thème et pied de page masqués, sauf la ligne « © » ; fonds retirés ; liens soulignés ;
   cartes, figures et tableaux jamais coupés entre deux pages. Les blocs animés sont visibles : leur masquage ne
   vaut qu’à l’écran. Toujours en thème clair : les blocs du thème sombre de jetons.css ne valent qu’à l’écran.
+  Une règle qui contredit le style d’un composant est écrite dans ce composant (en-tête, pied de page, navigation
+  de projet, bouton de thème) : cette feuille est lue avant eux et perdrait.
 */
 @media print {
   :root {
@@ -25,22 +27,9 @@
   .entete__nav,
   .entete .logo,
   .bandeau,
-  .nav-projet,
-  .pied__grille,
-  .pied__bas a,
   .schema-ospf__rejouer,
-  .groupe-boutons,
-  .bascule-theme {
+  .groupe-boutons {
     display: none;
-  }
-
-  .entete {
-    position: static;
-    border-bottom: var(--trait-fin) solid var(--bordure);
-  }
-
-  .pied {
-    padding-top: 0;
   }
 
   .section {
