@@ -4,6 +4,7 @@
 //   il est effacé : le site suit de nouveau le système.
 // - Le bouton dit son état avec aria-pressed (« Thème sombre », enfoncé ou non).
 // - Les autres onglets suivent (événement storage), comme une page rouverte par « Précédent » (pageshow).
+// - Un lien marqué data-adresse-theme (schéma OSPF en grand) mène au fichier du thème choisi.
 // - Le changement se fait en fondu (View Transitions), sauf si le visiteur demande à réduire les animations.
 // Le thème gardé est posé avant le premier affichage par le script de tête (src/lib/theme.js, Base.astro).
 import { cleTheme, themes } from '../lib/theme.js';
@@ -40,6 +41,10 @@ function appliquer(choix) {
   else delete racine.dataset.theme;
   const sombre = String(themeAffiche() === 'sombre');
   for (const bouton of boutons) bouton.setAttribute('aria-pressed', sombre);
+  // Schéma OSPF « en grand » : le fichier du thème choisi, ou celui qui suit le système.
+  for (const lien of document.querySelectorAll('a[data-adresse-theme]')) {
+    lien.href = `${lien.dataset.adresseTheme}${choix ? `-${choix}` : ''}.svg`;
+  }
 }
 
 function basculer() {
