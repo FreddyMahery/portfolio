@@ -24,7 +24,8 @@ src/
 ├── components/           un fichier par bloc réutilisé (cahier, 8.6)
 ├── content/projets/      un fichier par projet : tout le contenu est dans l’en-tête YAML (voir 6)
 ├── pages/                un fichier par adresse ; robots.txt, sitemap.xml et .well-known/security.txt sont produits ici
-├── scripts/              animations.js (GSAP et ScrollTrigger) et theme.js (bouton de thème), chargés par Base.astro
+├── scripts/              animations.js (GSAP et ScrollTrigger) et theme.js (bouton de thème), chargés par Base.astro ;
+│                         contact.js (copie de l’adresse, contrôle de la pièce jointe), chargé par la page Contact
 └── styles/
     ├── global.css        point d’entrée des styles communs (l’ordre compte)
     ├── jetons.css        toutes les valeurs : couleurs, tailles, espaces, durées
@@ -91,6 +92,13 @@ Une règle qui ne sert qu’à une page n’a rien à faire dans `communs.css` :
   indexable ; `noindex` sur Merci et 404, et sur toutes les pages hors production.
 - Un lien navigue (`a`), un bouton agit (`button`). Zone tactile : `--hauteur-cible` (44 px) pour le menu,
   les boutons et les champs ; 24 px au moins partout ailleurs.
+- Un lien qui ouvre un nouvel onglet le dit (« (nouvel onglet) », texte masqué à l’écran) et porte
+  `rel="noopener noreferrer"`.
+- **(test)** En-tête du téléphone : menu sur une ligne, CV compris, et 120 px au plus, de 320 à 767 px
+  (écart `--ecart-menu-telephone` : 12 px, réduit jusqu’à 8 px sous 360 px).
+- Formulaire de contact (7.11, D52) : envoi Netlify en `multipart/form-data` ; pièce jointe facultative, un
+  fichier PDF, `.docx` ou `.odt` de 3 Mo au plus (Netlify : 8 Mo par requête, 30 secondes par envoi), vérifié par
+  `contact.js` (champ `aria-invalid`, aide en couleur d’erreur). **(test)** Réglages, formats, taille.
 - Composants en `PascalCase` (`TitrePage.astro`), propriétés typées, une seule responsabilité.
 - Une information répétée vient de `data/` ou de `content/`, jamais d’une copie.
 - Tableaux : `table`, `caption`, `th` avec `scope`, dans une `section.tableau` qui défile au clavier.
@@ -100,9 +108,12 @@ Une règle qui ne sert qu’à une page n’a rien à faire dans `communs.css` :
 
 ## 5. JavaScript
 
-- Le site est complet sans JavaScript ; il sert aux animations et au bouton de thème. Sans lui, le thème suit le
-  système et le bouton n’est pas affiché.
-- Deux modules, chargés par `Base.astro` : `src/scripts/theme.js`, puis `src/scripts/animations.js`.
+- Le site est complet sans JavaScript ; il sert aux animations, au bouton de thème et, sur la page Contact, à la
+  copie de l’adresse et au contrôle de la pièce jointe. Sans lui, le thème suit le système, le bouton de thème et
+  « Copier l’adresse » ne sont pas affichés.
+- Deux modules, chargés par `Base.astro` : `src/scripts/theme.js`, puis `src/scripts/animations.js`. Un module
+  propre à une page est importé par cette page seulement (`src/scripts/contact.js`) ; Astro l’écrit dans la page
+  et ajoute son empreinte à la politique de sécurité.
 - Un seul script écrit dans la page : le script de tête du thème (`src/lib/theme.js`), classique et placé avant
   les feuilles de style, pour que le thème choisi s’applique avant le premier affichage. Astro ne calcule pas
   l’empreinte d’un script « is:inline » : `Base.astro` l’ajoute à la politique de sécurité.
@@ -151,8 +162,12 @@ Une règle qui ne sert qu’à une page n’a rien à faire dans `communs.css` :
 - **(auto)** Aucune adresse e-mail réelle dans `src/` ou `public/` : elle vient de la variable
   `COURRIEL_CONTACT` (fichier `.env` en local, variable d’environnement sur Netlify).
   **(auto)** En production, la construction échoue si elle est vide.
-- Seule donnée gardée dans le navigateur du visiteur : le choix du thème (clé `theme`), dit dans les mentions
-  légales. Aucun cookie.
+- Seule donnée gardée dans le navigateur du visiteur : le choix du thème (clé `theme`), d’une visite à l’autre,
+  dit dans les mentions légales. Aucun cookie. Pour la CNIL, ce stockage est un « traceur », exempté de
+  consentement (personnalisation de l’interface demandée par le visiteur) : la page ne dit donc pas « aucun
+  traceur ».
+- Une pièce jointe envoyée par le formulaire est gardée avec le message (Netlify, puis messagerie), un an au plus,
+  comme le message : les mentions légales le disent.
 - Le fichier `.env` n’est jamais envoyé sur GitHub. Pour une construction d’essai :
   `COURRIEL_CONTACT=contact@exemple.test npm run verifier`.
 - Les fichiers produits par l’assistant peuvent contenir un manifeste de provenance (C2PA) signé par
