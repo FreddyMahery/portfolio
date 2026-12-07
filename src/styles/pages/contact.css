@@ -53,6 +53,24 @@
   border-color: var(--principale);
 }
 
+/* Pièce jointe : le bouton du navigateur prend l’allure d’un bouton secondaire */
+.champ__saisie--fichier {
+  padding-block: var(--espace-4);
+  cursor: pointer;
+}
+
+.champ__saisie--fichier::file-selector-button {
+  margin-inline-end: var(--espace-12);
+  padding: var(--espace-4) var(--espace-12);
+  border: var(--trait-bordure) solid var(--principale);
+  border-radius: var(--rayon-petit);
+  font: inherit;
+  font-weight: var(--graisse-forte);
+  color: var(--principale);
+  background: transparent;
+  cursor: pointer;
+}
+
 .champ__aide {
   display: flex;
   align-items: center;
@@ -72,15 +90,16 @@
   color: currentColor;
 }
 
-.champ__saisie:user-invalid {
+/* Erreur : après saisie (:user-invalid), ou signalée par le script (aria-invalid, pièce jointe refusée) */
+.champ__saisie:is(:user-invalid, [aria-invalid="true"]) {
   border-color: var(--erreur);
 }
 
-.champ__saisie:user-invalid + .champ__aide {
+.champ__saisie:is(:user-invalid, [aria-invalid="true"]) + .champ__aide {
   color: var(--erreur);
 }
 
-.champ__saisie:user-invalid + .champ__aide svg {
+.champ__saisie:is(:user-invalid, [aria-invalid="true"]) + .champ__aide svg {
   display: block;
 }
 

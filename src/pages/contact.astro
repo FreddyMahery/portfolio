@@ -1,5 +1,6 @@
 ---
-// Contact (cahier v3, 7.11) : formulaire Netlify sans JavaScript, puis encart « Autres moyens » (adresse e-mail,
+// Contact (cahier v3, 7.11) : formulaire Netlify sans JavaScript (pièce jointe facultative, D52), puis encart
+// « Autres moyens » (adresse e-mail,
 // « Écrire avec Gmail » et « Copier l’adresse », ce dernier seulement avec JavaScript).
 // États : focus (anneau), champ invalide après saisie (:user-invalid) : bordure d’erreur et aide en couleur
 // d’erreur précédée d’une icône ; à l’envoi, messages du navigateur.
@@ -16,6 +17,18 @@ const publies = profils.filter((profil) => profil.publie);
 // visiteur qui n’a pas de logiciel de messagerie. Le lien de l’adresse garde mailto: (messagerie de l’appareil,
 // application Gmail comprise sur téléphone).
 const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(courriel)}`;
+
+// Pièce jointe (D52, demande de Freddy du 7 décembre) : Netlify Forms accepte un fichier par champ, dans une requête
+// de 8 Mo au plus, envoyée en 30 secondes au plus. Formats sans macros : PDF, .docx, .odt (pas de .doc ni de .docm).
+// Taille contrôlée dans le navigateur (src/scripts/contact.js) : 3 Mo au plus.
+const formatsPiece = [
+  '.pdf',
+  '.docx',
+  '.odt',
+  'application/pdf',
+  'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  'application/vnd.oasis.opendocument.text',
+].join(',');
 ---
 
 <Base
@@ -37,6 +50,7 @@ const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponen
         name="contact"
         method="post"
         action="/merci.html"
+        enctype="multipart/form-data"
         data-netlify="true"
         data-netlify-honeypot="champ-piege"
       >
@@ -91,8 +105,21 @@ const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponen
           <p class="champ__aide" id="aide-message"><Icone nom="anomalie" classe="champ__icone" />{fr('Entre 10 et 3 000 caractères.')}</p>
         </div>
 
+        <div class="champ">
+          <label class="champ__etiquette" for="champ-piece">Pièce jointe (facultative)</label>
+          <input
+            class="champ__saisie champ__saisie--fichier"
+            id="champ-piece"
+            type="file"
+            name="piece-jointe"
+            accept={formatsPiece}
+            aria-describedby="aide-piece"
+          >
+          <p class="champ__aide" id="aide-piece"><Icone nom="anomalie" classe="champ__icone" />{fr('PDF, Word (.docx) ou OpenDocument (.odt), 3\u00a0Mo au plus : une fiche de poste ou un sujet de stage, par exemple.')}</p>
+        </div>
+
         <p class="formulaire__note">
-          {fr('Tous les champs sont obligatoires. Ces informations servent uniquement à vous répondre :')}{' '}
+          {fr('Tous les champs sont obligatoires, sauf la pièce jointe. Ces informations servent uniquement à vous répondre :')}{' '}
           <a href="/confidentialite.html">Mentions légales et confidentialité</a>
         </p>
         <button class="bouton formulaire__envoi" type="submit">Envoyer le message</button>
