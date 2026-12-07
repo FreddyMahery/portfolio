@@ -32,6 +32,10 @@ et c’est voulu.
 | `npm run cv` | CV public en PDF dans `brouillons/` ; `-- --complet` : version avec téléphone (`TELEPHONE_CV`), jamais publiée ; `-- --publier` : CV public dans `public/cv/` |
 
 La première fois, `npm test` demande un navigateur : `npx playwright install chromium`.
+Si Playwright refuse de démarrer (« Executable doesn't exist ») : la version 1.65.2 attend la version 159 de Chromium ; un poste ou un
+environnement qui n’a qu’une version plus ancienne, sans accès pour télécharger l’autre, peut la désigner avec `CHROMIUM_CHEMIN`
+(chemin de `chrome` ou de `chrome-headless-shell`). Les 137 tests passent avec la version 158. Les deux tests du formulaire
+sont sautés tant que `COURRIEL_CONTACT` est vide : mettre une adresse de test dans `.env`.
 Les tests servent `dist/` avec `outils/serveur.mjs` (pages `.html`, page 404, fichiers compressés comme sur Netlify).
 Le rapport détaillé s’ouvre avec `npx playwright show-report rapport-tests`.
 
