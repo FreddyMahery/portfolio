@@ -14,7 +14,7 @@ const photosDuPrix = (photobioreacteur?.data.photos.length ?? 0) > 0;
 
 <Base
   titre="Mentions légales et confidentialité · Freddy MAHERY NOMENA"
-  description="Éditeur, hébergement, données personnelles et absence de traceurs."
+  description="Éditeur, hébergement, données du formulaire, cookies et choix du thème."
 >
   <TitrePage
     fil={[{ texte: 'Accueil', href: '/' }, { texte: 'Mentions légales et confidentialité' }]}
@@ -48,11 +48,11 @@ const photosDuPrix = (photobioreacteur?.data.photos.length ?? 0) > 0;
           <dt>Pourquoi</dt>
           <dd>{fr('Uniquement pour répondre à votre message (stage, entretien ou question) ; aucune autre utilisation, aucune prospection, aucune cession.')}</dd>
           <dt>Quelles données</dt>
-          <dd>{fr('Votre nom, votre adresse e-mail, l’objet et votre message ; tous les champs sont obligatoires, car sans eux je ne peux pas vous répondre.')}</dd>
+          <dd>{fr('Votre nom, votre adresse e-mail, l’objet, votre message et, si vous en ajoutez une, une pièce jointe. Tous les champs sont obligatoires, sauf la pièce jointe : sans eux, je ne peux pas vous répondre. Merci de ne joindre ni pièce d’identité ni autre document sensible.')}</dd>
           <dt>Qui les reçoit</dt>
-          <dd>{fr('Moi seul. Les messages passent par Netlify, l’hébergeur du site, qui les conserve dans son tableau de bord, puis arrivent dans ma messagerie. Ces deux prestataires sont situés hors de Madagascar, notamment aux États-Unis : en envoyant le formulaire, vous acceptez ce transfert.')}</dd>
+          <dd>{fr('Moi seul. Les messages et leurs pièces jointes passent par Netlify, l’hébergeur du site, qui les conserve dans son tableau de bord, puis arrivent dans ma messagerie. Ces deux prestataires sont situés hors de Madagascar, notamment aux États-Unis : en envoyant le formulaire, vous acceptez ce transfert.')}</dd>
           <dt>Combien de temps</dt>
-          <dd>{fr('Un an au plus après leur réception, ou moins si vous le demandez.')}</dd>
+          <dd>{fr('Un an au plus après leur réception, pièces jointes comprises, ou moins si vous le demandez.')}</dd>
           <dt>Vos droits</dt>
           <dd>{fr('Vous pouvez demander l’accès à vos données, leur rectification ou leur effacement, et vous opposer à leur traitement, en m’écrivant à l’adresse ci-dessus. Ces droits sont prévus par la loi n° 2014-038 du 9 janvier 2015 sur la protection des données à caractère personnel.')}</dd>
           <dt>Sécurité</dt>
@@ -68,9 +68,9 @@ const photosDuPrix = (photobioreacteur?.data.photos.length ?? 0) > 0;
 
       <section aria-labelledby="titre-cookies">
         <h2 id="titre-cookies">Cookies et mesure d’audience</h2>
-        <p>Ce site n’utilise ni cookie, ni traceur, ni outil de mesure d’audience.</p>
+        <p>Ce site n’utilise ni cookie ni outil de mesure d’audience.</p>
         <p>
-          {fr('Si vous choisissez un thème (clair ou sombre) avec le bouton de l’en-tête, ce choix est gardé dans votre navigateur (stockage local) : il ne quitte pas votre appareil. Pour l’effacer, revenez au thème de votre appareil, ou effacez les données du site dans votre navigateur.')}
+          {fr('Une seule information peut être gardée dans votre navigateur : le thème (clair ou sombre), si vous en choisissez un avec le bouton de l’en-tête. Elle sert seulement à l’afficher sur les autres pages et lors de vos prochaines visites, et n’est envoyée nulle part. Pour l’effacer, revenez au thème de votre appareil avec le même bouton, ou effacez les données de ce site dans votre navigateur.')}
         </p>
       </section>
 

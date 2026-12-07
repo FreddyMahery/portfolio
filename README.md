@@ -28,7 +28,7 @@ et c’est voulu.
 | `npm run build` | construire le site dans `dist/` |
 | `npm run preview` | voir la version construite |
 | `npm run verifier` | construire puis contrôler les règles (AUTO-01 à AUTO-18, AUTO-20, AUTO-21) |
-| `npm test` | tests d’affichage, d’accessibilité, de comportement et du bouton de thème sur `dist/` (après `npm run verifier`) |
+| `npm test` | tests d’affichage, d’accessibilité, de comportement (formulaire, pièce jointe, copie de l’adresse), des mots entiers et du bouton de thème sur `dist/` (après `npm run verifier`) |
 | `npm run cv` | CV public en PDF dans `brouillons/` ; `-- --complet` : version avec téléphone (`TELEPHONE_CV`), jamais publiée ; `-- --publier` : CV public dans `public/cv/` |
 
 La première fois, `npm test` demande un navigateur : `npx playwright install chromium`.
@@ -57,6 +57,7 @@ Voir [REGLES.md](REGLES.md).
 - [x] Étape 4 : Stage, Contact, Merci, Mentions légales, 404, Ce portfolio (brouillon)
 - [x] Étape 5 : animations
 - [x] Bouton de thème clair ou sombre (décision D51, 6 décembre 2026)
+- [x] Contact : « Écrire avec Gmail », « Copier l’adresse », pièce jointe facultative (D52, 7 décembre 2026)
 - [ ] Étape 6 : tests en ligne (aperçu Netlify) et mise en ligne
 
 ## Licence et crédits

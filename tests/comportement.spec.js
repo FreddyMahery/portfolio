@@ -88,6 +88,17 @@ test('lien d’évitement : visible au focus, mène au contenu', async ({ page }
   expect(page.url()).toContain('#contenu');
 });
 
+// Couleur --erreur telle que le navigateur l’applique (rgb(…)), pour la comparer aux couleurs calculées.
+const couleurErreur = (page) =>
+  page.evaluate(() => {
+    const temoin = document.createElement('span');
+    temoin.style.color = 'var(--erreur)';
+    document.body.append(temoin);
+    const couleur = getComputedStyle(temoin).color;
+    temoin.remove();
+    return couleur;
+  });
+
 test.describe('formulaire', () => {
   // Sans transition (M13), la couleur lue est la couleur finale.
   test.use({ reducedMotion: 'reduce' });
@@ -101,17 +112,72 @@ test.describe('formulaire', () => {
     for (const nom of ['name', 'email', 'objet', 'message']) {
       await expect(page.locator(`[name="${nom}"]`)).toHaveAttribute('required', '');
     }
+    // Pièce jointe (D52) : envoi en plusieurs parties, champ facultatif, formats annoncés au sélecteur de fichiers.
+    await expect(formulaire).toHaveAttribute('enctype', 'multipart/form-data');
+    const piece = page.locator('#champ-piece');
+    await expect(piece).toHaveAttribute('type', 'file');
+    await expect(piece).toHaveAttribute('name', 'piece-jointe');
+    await expect(piece).toHaveAttribute('accept', /\.pdf,\.docx,\.odt/);
+    await expect(piece).toHaveAttribute('aria-describedby', 'aide-piece');
+    expect(await piece.getAttribute('required')).toBeNull();
     const taille = await page.locator('#champ-nom').evaluate((e) => parseFloat(getComputedStyle(e).fontSize));
     expect(taille).toBeGreaterThanOrEqual(16);
     await page.fill('#champ-courriel', 'pas-une-adresse');
     await page.click('#champ-nom');
-    const couleurs = await page.evaluate(() => {
-      const aide = getComputedStyle(document.querySelector('#aide-courriel')).color;
-      const erreur = getComputedStyle(document.documentElement).getPropertyValue('--erreur').trim();
-      return { aide, erreur };
-    });
-    expect(couleurs.aide).not.toBe('');
-    const bordure = await page.locator('#champ-courriel').evaluate((e) => getComputedStyle(e).borderTopColor);
-    expect(bordure).toBe(couleurs.aide);
+    // Couleur d’erreur calculée par le navigateur (même format que les couleurs lues ensuite).
+    const erreur = await couleurErreur(page);
+    expect(await page.evaluate(() => getComputedStyle(document.querySelector('#aide-courriel')).color)).toBe(erreur);
+    expect(await page.locator('#champ-courriel').evaluate((e) => getComputedStyle(e).borderTopColor)).toBe(erreur);
+  });
+
+  test('pièce jointe : format et taille contrôlés dès le choix du fichier', async ({ page }) => {
+    await page.goto('/contact.html');
+    const piece = page.locator('#champ-piece');
+    const valide = () => piece.evaluate((e) => e.validity.valid);
+    await piece.setInputFiles({ name: 'fiche-de-poste.pdf', mimeType: 'application/pdf', buffer: Buffer.alloc(1024, 1) });
+    expect(await valide(), 'PDF de 1 Ko').toBe(true);
+    await piece.setInputFiles({ name: 'sujet.docx', mimeType: 'application/octet-stream', buffer: Buffer.alloc(3 * 1024 * 1024, 1) });
+    expect(await valide(), '.docx de 3 Mo tout juste').toBe(true);
+    await piece.setInputFiles({ name: 'trop-gros.pdf', mimeType: 'application/pdf', buffer: Buffer.alloc(3 * 1024 * 1024 + 1, 1) });
+    expect(await valide(), 'fichier de plus de 3 Mo').toBe(false);
+    await expect(piece).toHaveAttribute('aria-invalid', 'true');
+    const erreur = await couleurErreur(page);
+    expect(await page.evaluate(() => getComputedStyle(document.querySelector('#aide-piece')).color), 'aide en couleur d’erreur').toBe(erreur);
+    expect(await piece.evaluate((e) => getComputedStyle(e).borderTopColor), 'bordure en couleur d’erreur').toBe(erreur);
+    await piece.setInputFiles({ name: 'ancien.doc', mimeType: 'application/msword', buffer: Buffer.alloc(10, 1) });
+    expect(await valide(), '.doc refusé (macros possibles)').toBe(false);
+    await piece.setInputFiles([]);
+    expect(await valide(), 'aucun fichier').toBe(true);
+    expect(await piece.getAttribute('aria-invalid')).toBeNull();
+  });
+});
+
+test.describe('contact : autres moyens', () => {
+  test.use({ permissions: ['clipboard-read', 'clipboard-write'] });
+  test('adresse en mailto:, « Écrire avec Gmail » dans un nouvel onglet, « Copier l’adresse »', async ({ page }) => {
+    await page.goto('/contact.html');
+    const lien = page.locator('.encart a[href^="mailto:"]');
+    test.skip((await lien.count()) === 0, 'construction sans COURRIEL_CONTACT');
+    const adresse = (await lien.getAttribute('href')).slice('mailto:'.length);
+    const gmail = page.locator('.encart a[href^="https://mail.google.com/"]');
+    await expect(gmail).toHaveAttribute('href', `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(adresse)}`);
+    await expect(gmail).toHaveAttribute('target', '_blank');
+    await expect(gmail).toHaveAttribute('rel', /noopener/);
+    await expect(gmail).toContainText('nouvel onglet');
+    const copier = page.locator('.copier');
+    await expect(copier).toBeVisible();
+    await copier.click();
+    await expect(page.locator('#etat-copie')).toHaveText('Adresse copiée.');
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(adresse);
+  });
+});
+
+test.describe('contact sans JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+  test('pas de bouton « Copier » ; adresse et lien Gmail présents', async ({ page }) => {
+    await page.goto('/contact.html');
+    test.skip((await page.locator('.encart a[href^="mailto:"]').count()) === 0, 'construction sans COURRIEL_CONTACT');
+    await expect(page.locator('.copier')).toBeHidden();
+    await expect(page.locator('.encart a[href^="https://mail.google.com/"]')).toBeVisible();
   });
 });

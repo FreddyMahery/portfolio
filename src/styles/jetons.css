@@ -86,6 +86,9 @@
   --colonne-min: 16rem;
   --largeur-bande: 13rem;
   --hauteur-cible: 2.75rem; /* zone tactile minimale : 44 px */
+  /* Écart entre les entrées du menu sur téléphone : 12 px dès 360 px de large, 8 px à 320 px, pour que les cinq
+     entrées (CV compris) tiennent sur une ligne et que l’en-tête reste sous 120 px. */
+  --ecart-menu-telephone: clamp(var(--espace-8), 10vw - 1.5rem, var(--espace-12));
   --hauteur-logo-entete: 2.5rem;
   --hauteur-logo-pied: 3rem; /* 48 px sur téléphone, 64 px au-delà (cahier, 6.4 et 8.7) */
   --hauteur-entete: 4.625rem; /* en-tête sur une ligne : logo de 48 px et marges */

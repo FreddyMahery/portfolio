@@ -1,6 +1,7 @@
 ---
 // En-tête du site (cahier v3, 6.3) :
-// - moins de 48 rem : deux lignes (marque ; menu en 14 px), 120 px au plus, non collant ;
+// - moins de 48 rem : deux lignes (marque ; menu en 14 px, écart de 12 px, réduit jusqu’à 8 px sous 360 px pour
+//   que le menu tienne sur une ligne avec le CV), 120 px au plus, non collant ;
 // - 48 à 64 rem : une ligne, menu en 16 px, écart de 16 px, collant si l’écran fait 32 rem de haut ;
 // - 64 rem et plus : écart de 32 px.
 // Aucun menu caché : les quatre entrées et le CV restent visibles à toutes les largeurs.
@@ -90,7 +91,7 @@ const { actif } = Astro.props;
   .menu {
     display: flex;
     flex-wrap: wrap; /* un texte agrandi passe à la ligne au lieu de déborder */
-    column-gap: var(--espace-12);
+    column-gap: var(--ecart-menu-telephone);
     margin: 0;
     padding: 0;
     list-style: none;

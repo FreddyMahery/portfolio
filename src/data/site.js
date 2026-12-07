@@ -58,4 +58,4 @@ export const profils = [
 // - doubleAuthentification : passer à true seulement quand l’accès à Netlify et à la messagerie
 //   est réellement protégé par une double authentification (SEC-05) ;
 // - gsap : true dès que les animations GSAP sont en place (crédit de licence).
-export const confidentialite = { miseAJour: '2026-12-06', doubleAuthentification: false, gsap: true };
+export const confidentialite = { miseAJour: '2026-12-07', doubleAuthentification: false, gsap: true };

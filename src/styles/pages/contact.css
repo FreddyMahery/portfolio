@@ -53,6 +53,24 @@
   border-color: var(--principale);
 }
 
+/* Pièce jointe : le bouton du navigateur prend l’allure d’un bouton secondaire */
+.champ__saisie--fichier {
+  padding-block: var(--espace-4);
+  cursor: pointer;
+}
+
+.champ__saisie--fichier::file-selector-button {
+  margin-inline-end: var(--espace-12);
+  padding: var(--espace-4) var(--espace-12);
+  border: var(--trait-bordure) solid var(--principale);
+  border-radius: var(--rayon-petit);
+  font: inherit;
+  font-weight: var(--graisse-forte);
+  color: var(--principale);
+  background: transparent;
+  cursor: pointer;
+}
+
 .champ__aide {
   display: flex;
   align-items: center;
@@ -72,15 +90,16 @@
   color: currentColor;
 }
 
-.champ__saisie:user-invalid {
+/* Erreur : après saisie (:user-invalid), ou signalée par le script (aria-invalid, pièce jointe refusée) */
+.champ__saisie:is(:user-invalid, [aria-invalid="true"]) {
   border-color: var(--erreur);
 }
 
-.champ__saisie:user-invalid + .champ__aide {
+.champ__saisie:is(:user-invalid, [aria-invalid="true"]) + .champ__aide {
   color: var(--erreur);
 }
 
-.champ__saisie:user-invalid + .champ__aide svg {
+.champ__saisie:is(:user-invalid, [aria-invalid="true"]) + .champ__aide svg {
   display: block;
 }
 
@@ -165,6 +184,34 @@
   display: block;
   font-size: var(--taille-petit);
   color: var(--secondaire);
+}
+
+/* « Écrire avec Gmail » et « Copier l’adresse » : boutons secondaires sous l’adresse, côte à côte s’il y a la place */
+.encart__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-8);
+  margin-top: var(--espace-8);
+}
+
+.encart__actions .bouton {
+  flex: 1 1 auto; /* pleine largeur quand ils s’empilent (téléphone), largeur partagée sinon */
+  padding-inline: var(--espace-16);
+}
+
+/* Sans JavaScript, la copie ne marche pas : le bouton n’est pas affiché. */
+:root:not(.js) .copier {
+  display: none;
+}
+
+.copier__etat {
+  display: block;
+  font-size: var(--taille-petit);
+  color: var(--secondaire);
+}
+
+.copier__etat:not(:empty) {
+  margin-top: var(--espace-4);
 }
 
 .encart__texte {
