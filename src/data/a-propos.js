@@ -2,6 +2,8 @@
 // Une information qui attend une réponse de Freddy n’est pas écrite ici (règle 4.1) :
 // bac A2 (A25), années à l’IT Club (A33), statut du M1 (A18), année TECHLAB-ODOO (A32),
 // Java, MariaDB et MongoDB (C05).
+import { debutStage } from './site.js';
+
 
 export const fiche = [
   { etiquette: 'Basé à', valeur: 'Antananarivo, Madagascar' },
@@ -9,7 +11,7 @@ export const fiche = [
   { etiquette: 'Domaines', valeur: 'Télécoms, réseaux, systèmes, données et IA' },
   // D50 (A40, 5 décembre) : texte validé, sans « niveau déclaré » (pratique courante, aucun certificat n’est cité).
   { etiquette: 'Langues', valeur: 'Malagasy, français (B2), anglais (B1)' },
-  { etiquette: 'Recherche', valeur: 'Un stage de mémoire de 6 mois au minimum, dès décembre 2026' },
+  { etiquette: 'Recherche', valeur: `Un stage de mémoire de 6 mois au minimum, dès ${debutStage}` },
 ];
 
 export const histoire = [

@@ -7,7 +7,7 @@
 import Base from '../layouts/Base.astro';
 import TitrePage from '../components/TitrePage.astro';
 import Icone from '../components/Icone.astro';
-import { courriel, cv, nom, profils, ville } from '../data/site.js';
+import { courriel, cv, debutStage, nom, profils, ville } from '../data/site.js';
 import { fr } from '../lib/typo.js';
 import '../styles/pages/contact.css';
 
@@ -158,7 +158,7 @@ const formatsPiece = [
           </>
         )}
         <h2 class="encart__titre">Disponibilité</h2>
-        <p class="encart__texte">Dès décembre 2026, pour un stage de 6 mois au minimum</p>
+        <p class="encart__texte">Dès {debutStage}, pour un stage de 6 mois au minimum</p>
       </aside>
     </div>
   </div>

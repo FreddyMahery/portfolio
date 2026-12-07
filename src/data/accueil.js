@@ -1,11 +1,13 @@
 // Textes de l’accueil (cahier v3, 7.1, textes validés). La page les met en forme.
+import { debutStage } from './site.js';
+
 export const ficheStage = [
   { etiquette: 'Type', valeur: 'Stage de mémoire, Master 2 MISA' },
   { etiquette: 'Domaines', valeur: 'Réseaux, télécommunications, systèmes' },
   { etiquette: 'Thème envisagé', valeur: 'IA appliquée à la supervision et à l’exploitation des réseaux' },
   { etiquette: 'Sujet', valeur: 'Construit avec l’entreprise, à partir de ses problèmes' },
   { etiquette: 'Lieu', valeur: 'Antananarivo, Madagascar' },
-  { etiquette: 'Début et durée', valeur: 'Dès décembre 2026 · 6 mois au minimum' },
+  { etiquette: 'Début et durée', valeur: `Dès ${debutStage} · 6 mois au minimum` },
 ];
 
 export const noeuds = [

@@ -1,7 +1,8 @@
 ---
-# Brouillon (D38) : la page peut venir après la mise en ligne. À compléter le jour de la mise en ligne :
-# chiffres (registre 4.3), résultats datés (Lighthouse, poids, tests, en-têtes), captures, « Ce que j’ai appris »
-# (trois points à écrire avec Freddy), lien vers le dépôt du site.
+# Brouillon (D38, complété le 7 décembre 2026, D54) : publié avec les autres projets à la mise en ligne.
+# À refaire le jour de la mise en ligne : les mesures de « resultats » et de « chiffres » (relancer npm run verifier,
+# npm test et Lighthouse sur le site déployé), puis ajouter le lien du dépôt dans « liens ».
+# Reste à écrire avec Freddy : « appris » (trois points, ses mots, pas ceux de l’assistant).
 ordre: 5
 publie: false
 couche: "methode"
@@ -16,6 +17,11 @@ surtitre: "Méthode · Conception"
 resume: "Comment j’ai conduit ce site, du besoin à la mise en ligne : cahier des charges, design, code, tests et sécurité."
 phrase: "Cahier des charges, design, code, tests et sécurité."
 technique: ["Figma", "Astro", "Netlify", "Git"]
+chiffres:
+  - { valeur: "137", libelle: "tests automatiques réussis", source: "Playwright 1.65, 7 décembre 2026, site construit en local" }
+  - { valeur: "0", libelle: "violation d’accessibilité détectée", source: "axe-core, 13 pages, thèmes clair et sombre, 390 et 1 280 px, 7 décembre 2026" }
+  - { valeur: "98 à 99", libelle: "Lighthouse, performance mobile", source: "Lighthouse 12.8.2, build de production, 7 décembre 2026" }
+  - { valeur: "100", libelle: "Lighthouse, accessibilité et référencement", source: "Lighthouse 12.8.2, build de production, 7 décembre 2026" }
 etiquettes:
   pilier: "Méthode"
   techniques: ["Figma", "Astro", "Netlify"]
@@ -31,8 +37,18 @@ demarche:
   - { titre: "Concevoir", texte: "Trois directions comparées, système de design, logo redessiné à partir de ma signature." }
   - { titre: "Construire", texte: "Une page à la fois, règles de code contrôlées automatiquement." }
   - { titre: "Vérifier", texte: "Affichage de 320 à 1 920 px, accessibilité, sécurité, performance." }
-  - { titre: "Publier et entretenir" }
+  - { titre: "Publier et entretenir", texte: "Mise en ligne sur Netlify après le feu vert ; tests et mesures relancés à chaque changement." }
 resultats:
-  note: "Les mesures du jour de la mise en ligne seront publiées ici, avec leur date : Lighthouse, poids des pages, tests réussis, en-têtes de sécurité."
+  legende: "Mesures du 7 décembre 2026, sur le site construit en local. À relancer sur le site déployé le jour de la mise en ligne."
+  colonnes: ["Mesure", "Résultat", "Outil"]
+  lignes:
+    - ["Tests de navigation, d’affichage et de comportement", "137 réussis", "Playwright 1.65"]
+    - ["Règles du code (une information, une source ; styles, sécurité)", "20 contrôles respectés sur 13 pages", "npm run verifier"]
+    - ["Accessibilité", "0 violation sur 13 pages, 2 thèmes, 2 largeurs", "axe-core 4.14"]
+    - ["Performance sur mobile", "98 à 99 sur 100", "Lighthouse 12.8.2"]
+    - ["Accessibilité, bonnes pratiques, référencement", "100 sur 100 chacun", "Lighthouse 12.8.2"]
+    - ["Poids du HTML d’une page", "11 Ko au plus, compressé", "gzip"]
+    - ["Sécurité", "En-têtes HSTS, CSP, X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy ; aucun cookie", "Fichier _headers, lu à la main"]
+  note: "Lighthouse varie d’un point selon la machine : les scores sont mesurés sur un poste partagé. Pas de mesure d’audience."
 limites: "Site conçu avec l’aide d’une IA : ma part est le pilotage, les choix et la vérification. Pas de mesure d’audience : je ne sais pas combien de personnes le visitent."
 ---

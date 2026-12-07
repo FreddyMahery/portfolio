@@ -1,11 +1,13 @@
 // Textes de la page Stage (cahier v3, 7.3, textes validés ; déroulé proposé en D38, accepté le 5 décembre 2026,
 // à accorder avec le règlement du stage MISA).
+import { debutStage } from './site.js';
+
 export const fiche = [
   { etiquette: 'Type', valeur: 'Stage de mémoire de Master 2 MISA' },
   { etiquette: 'Domaines', valeur: 'Réseaux, télécommunications, systèmes' },
   { etiquette: 'Encadrement', valeur: 'Entreprise et formation MISA' },
   { etiquette: 'Lieu', valeur: 'Antananarivo, Madagascar' },
-  { etiquette: 'Début et durée', valeur: 'Dès décembre 2026 · 6 mois au minimum' },
+  { etiquette: 'Début et durée', valeur: `Dès ${debutStage} · 6 mois au minimum` },
 ];
 
 export const methode = [
