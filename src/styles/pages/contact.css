@@ -167,6 +167,34 @@
   color: var(--secondaire);
 }
 
+/* « Écrire avec Gmail » et « Copier l’adresse » : boutons secondaires sous l’adresse, côte à côte s’il y a la place */
+.encart__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-8);
+  margin-top: var(--espace-8);
+}
+
+.encart__actions .bouton {
+  flex: 1 1 auto; /* pleine largeur quand ils s’empilent (téléphone), largeur partagée sinon */
+  padding-inline: var(--espace-16);
+}
+
+/* Sans JavaScript, la copie ne marche pas : le bouton n’est pas affiché. */
+:root:not(.js) .copier {
+  display: none;
+}
+
+.copier__etat {
+  display: block;
+  font-size: var(--taille-petit);
+  color: var(--secondaire);
+}
+
+.copier__etat:not(:empty) {
+  margin-top: var(--espace-4);
+}
+
 .encart__texte {
   margin: 0;
 }

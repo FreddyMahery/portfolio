@@ -1,5 +1,6 @@
 ---
-// Contact (cahier v3, 7.11) : formulaire Netlify sans JavaScript, puis encart « Autres moyens ».
+// Contact (cahier v3, 7.11) : formulaire Netlify sans JavaScript, puis encart « Autres moyens » (adresse e-mail,
+// « Écrire avec Gmail » et « Copier l’adresse », ce dernier seulement avec JavaScript).
 // États : focus (anneau), champ invalide après saisie (:user-invalid) : bordure d’erreur et aide en couleur
 // d’erreur précédée d’une icône ; à l’envoi, messages du navigateur.
 import Base from '../layouts/Base.astro';
@@ -10,6 +11,11 @@ import { fr } from '../lib/typo.js';
 import '../styles/pages/contact.css';
 
 const publies = profils.filter((profil) => profil.publie);
+
+// « Écrire avec Gmail » (demande de Freddy, 7 décembre) : fenêtre de rédaction de Gmail dans le navigateur, pour le
+// visiteur qui n’a pas de logiciel de messagerie. Le lien de l’adresse garde mailto: (messagerie de l’appareil,
+// application Gmail comprise sur téléphone).
+const gmail = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(courriel)}`;
 ---
 
 <Base
@@ -108,6 +114,13 @@ const publies = profils.filter((profil) => profil.publie);
                 <li>
                   <span class="encart__etiquette">E-mail</span>
                   <a class="lien-long" href={`mailto:${courriel}`}>{courriel}</a>
+                  <span class="encart__actions">
+                    <a class="bouton bouton--secondaire" href={gmail} target="_blank" rel="noopener noreferrer">
+                      Écrire avec Gmail<span class="visuellement-cache"> (nouvel onglet)</span>
+                    </a>
+                    <button class="bouton bouton--secondaire copier" type="button" data-adresse={courriel}>Copier l’adresse</button>
+                  </span>
+                  <span class="copier__etat" id="etat-copie" role="status"></span>
                 </li>
               )}
               {publies.map((profil) => (
@@ -123,3 +136,7 @@ const publies = profils.filter((profil) => profil.publie);
     </div>
   </div>
 </Base>
+
+<script>
+  import '../scripts/contact.js';
+</script>

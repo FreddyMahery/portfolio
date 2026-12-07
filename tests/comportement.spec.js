@@ -115,3 +115,33 @@ test.describe('formulaire', () => {
     expect(bordure).toBe(couleurs.aide);
   });
 });
+
+test.describe('contact : autres moyens', () => {
+  test.use({ permissions: ['clipboard-read', 'clipboard-write'] });
+  test('adresse en mailto:, « Écrire avec Gmail » dans un nouvel onglet, « Copier l’adresse »', async ({ page }) => {
+    await page.goto('/contact.html');
+    const lien = page.locator('.encart a[href^="mailto:"]');
+    test.skip((await lien.count()) === 0, 'construction sans COURRIEL_CONTACT');
+    const adresse = (await lien.getAttribute('href')).slice('mailto:'.length);
+    const gmail = page.locator('.encart a[href^="https://mail.google.com/"]');
+    await expect(gmail).toHaveAttribute('href', `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(adresse)}`);
+    await expect(gmail).toHaveAttribute('target', '_blank');
+    await expect(gmail).toHaveAttribute('rel', /noopener/);
+    await expect(gmail).toContainText('nouvel onglet');
+    const copier = page.locator('.copier');
+    await expect(copier).toBeVisible();
+    await copier.click();
+    await expect(page.locator('#etat-copie')).toHaveText('Adresse copiée.');
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(adresse);
+  });
+});
+
+test.describe('contact sans JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+  test('pas de bouton « Copier » ; adresse et lien Gmail présents', async ({ page }) => {
+    await page.goto('/contact.html');
+    test.skip((await page.locator('.encart a[href^="mailto:"]').count()) === 0, 'construction sans COURRIEL_CONTACT');
+    await expect(page.locator('.copier')).toBeHidden();
+    await expect(page.locator('.encart a[href^="https://mail.google.com/"]')).toBeVisible();
+  });
+});
