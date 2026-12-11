@@ -58,12 +58,14 @@ export const menu = [
 export const profils = [
   {
     nom: 'LinkedIn',
+    icone: 'linkedin',
     texte: 'freddy-mahery-nomena',
     href: 'https://www.linkedin.com/in/freddy-mahery-nomena-a6218a2b3/',
     publie: true,
   },
   {
     nom: 'GitHub',
+    icone: 'github',
     texte: 'FreddyMahery',
     href: 'https://github.com/FreddyMahery',
     publie: true,

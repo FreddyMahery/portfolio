@@ -2,6 +2,7 @@
 // Pied de page (cahier v3, 6.4) : compact sur téléphone, trois colonnes à partir de 48 rem.
 // LinkedIn, GitHub, le CV et l’adresse e-mail n’apparaissent que s’ils sont prêts (6.6).
 import Marque from './Marque.astro';
+import Icone from './Icone.astro';
 import { accroche, courriel, cv, menu, nom, profils, whatsapp } from '../data/site.js';
 
 const publies = profils.filter((profil) => profil.publie);
@@ -24,17 +25,26 @@ const trouver = Boolean(courriel) || Boolean(whatsapp) || publies.length > 0 || 
 
     {trouver && (
       <div class="pied__bloc">
-        <h2 class="pied__titre">Me trouver</h2>
+        <h2 class="pied__titre">Me contacter</h2>
         <ul class="pied__liste">
           {courriel && (
             <li class="pied__courriel">
-              <span class="pied__etiquette">E-mail</span>
-              <a class="pied__lien lien-long" href={`mailto:${courriel}`}>{courriel}</a>
+              <a class="pied__lien lien-long" href={`mailto:${courriel}`}>
+                <Icone nom="courriel" classe="pied__icone" /><span class="visuellement-cache">{'E-mail\u00a0: '}</span>{courriel}
+              </a>
             </li>
           )}
-          {whatsapp && <li><a class="pied__lien" href={whatsapp.lien} target="_blank" rel="noopener noreferrer">WhatsApp<span class="visuellement-cache"> (nouvel onglet)</span></a></li>}
-          {publies.map((profil) => <li><a class="pied__lien" href={profil.href}>{profil.nom}</a></li>)}
-          {cv.disponible && <li><a class="pied__lien" href={cv.chemin}>CV (PDF)</a></li>}
+          {whatsapp && (
+            <li>
+              <a class="pied__lien" href={whatsapp.lien} target="_blank" rel="noopener noreferrer">
+                <Icone nom="whatsapp" classe="pied__icone" />WhatsApp<span class="visuellement-cache"> (nouvel onglet)</span>
+              </a>
+            </li>
+          )}
+          {publies.map((profil) => (
+            <li><a class="pied__lien" href={profil.href}><Icone nom={profil.icone} classe="pied__icone" />{profil.nom}</a></li>
+          ))}
+          {cv.disponible && <li><a class="pied__lien" href={cv.chemin}><Icone nom="cv" classe="pied__icone" />CV (PDF)</a></li>}
         </ul>
       </div>
     )}
@@ -96,19 +106,23 @@ const trouver = Boolean(courriel) || Boolean(whatsapp) || publies.length > 0 || 
     flex-basis: 100%;
   }
 
-  .pied__etiquette {
-    display: block;
-    color: var(--secondaire);
-  }
-
   .pied__lien {
     display: inline-flex;
     align-items: center;
+    gap: var(--espace-8);
     min-height: var(--hauteur-cible);
     color: var(--texte);
   }
 
-  .pied__lien:hover {
+  .pied__icone {
+    flex: none;
+    width: var(--taille-icone-bouton);
+    height: var(--taille-icone-bouton);
+    color: var(--secondaire);
+  }
+
+  .pied__lien:hover,
+  .pied__lien:hover .pied__icone {
     color: var(--principale);
   }
 

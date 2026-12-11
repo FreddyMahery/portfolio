@@ -181,9 +181,17 @@
 }
 
 .encart__etiquette {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: var(--espace-8);
   font-size: var(--taille-petit);
   color: var(--secondaire);
+}
+
+.encart__icone {
+  flex: none;
+  width: var(--taille-icone-petite);
+  height: var(--taille-icone-petite);
 }
 
 /* « Écrire avec Gmail » et « Copier l’adresse » : boutons secondaires sous l’adresse, côte à côte s’il y a la place */

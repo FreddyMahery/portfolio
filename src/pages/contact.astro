@@ -139,7 +139,7 @@ const formatsPiece = [
             <ul class="encart__liste">
               {courriel && (
                 <li>
-                  <span class="encart__etiquette">E-mail</span>
+                  <span class="encart__etiquette"><Icone nom="courriel" classe="encart__icone" />E-mail</span>
                   <a class="lien-long" href={`mailto:${courriel}`}>{courriel}</a>
                   <span class="encart__actions">
                     <a class="bouton bouton--secondaire" href={gmail} target="_blank" rel="noopener noreferrer">
@@ -152,16 +152,16 @@ const formatsPiece = [
               )}
               {whatsapp && (
                 <li>
-                  <span class="encart__etiquette">WhatsApp</span>
+                  <span class="encart__etiquette"><Icone nom="whatsapp" classe="encart__icone" />WhatsApp</span>
                   <a href={whatsapp.lien} target="_blank" rel="noopener noreferrer">
                     Écrire sur WhatsApp<span class="visuellement-cache"> (nouvel onglet)</span>
                   </a>
                 </li>
               )}
               {publies.map((profil) => (
-                <li><span class="encart__etiquette">{profil.nom}</span><a href={profil.href}>{profil.texte}</a></li>
+                <li><span class="encart__etiquette"><Icone nom={profil.icone} classe="encart__icone" />{profil.nom}</span><a href={profil.href}>{profil.texte}</a></li>
               ))}
-              {cv.disponible && <li><a href={cv.chemin}>Télécharger le CV (PDF)</a></li>}
+              {cv.disponible && <li><span class="encart__etiquette"><Icone nom="cv" classe="encart__icone" />CV</span><a href={cv.chemin}>Télécharger le CV (PDF)</a></li>}
             </ul>
           </>
         )}
