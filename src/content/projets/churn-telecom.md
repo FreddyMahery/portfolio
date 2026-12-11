@@ -1,8 +1,8 @@
 ---
-# Brouillon : publié seulement après la correction du pipeline et la relance du notebook (cahier v3, 5.3).
-# Les chiffres de la version actuelle ne sont jamais affichés.
+# Publié le 11 décembre 2026 : pipeline corrigé, exécuté le 9 décembre 2026 (dépôt churn-telecom).
+# Seuil retenu : F1 maximal hors-pli (0,35). SMOTE testé, puis écarté. Les règles de coût sont des illustrations.
 ordre: 3
-publie: false
+publie: true
 couche: 4
 domaine: "IA et données"
 nomCourt: "Churn télécom"
@@ -10,49 +10,70 @@ titre: "Prévoir le départ des clients d’un opérateur télécom"
 titreCarte: "Prévoir le départ des clients d’un opérateur télécom"
 titreNav: "Prévoir le départ des clients d’un opérateur"
 titreOnglet: "Churn d’un opérateur télécom"
-description: "Prévoir le départ des clients d’un opérateur avec une méthode vérifiable : validation, références simples, seuil selon le coût."
+description: "Prévoir le départ des clients d’un opérateur : fuite de données trouvée et corrigée, références simples, seuil choisi hors-pli ; 77 départs repérés sur 95 au test."
 surtitre: "Couche 4 · IA et données"
-resume: "Un modèle de classification qui repère les clients susceptibles de résilier, construit avec une méthode vérifiable : séparer les données d’abord, comparer à des références simples, choisir le seuil selon le coût des erreurs."
-phrase: "Un modèle de classification, construit avec une méthode vérifiable."
+resume: "J’ai repris mon modèle de cours, qui annonçait 0,985 d’AUC : le chiffre venait d’une fuite de données. Évalué proprement, il vaut 0,915 en validation croisée et 0,925 sur le jeu de test. Au seuil retenu, il repère 77 clients partants sur 95, pour 11 fausses alertes."
+phrase: "Un modèle de churn évalué sans fuite : 77 départs repérés sur 95."
 technique: ["Python", "scikit-learn", "XGBoost"]
 etiquettes:
   pilier: "IA et données"
   techniques: ["Python", "scikit-learn", "XGBoost"]
-# Badge « Résultats de notebook » : ajouter la preuve après la relance, par exemple
-# preuve: { type: "notebook", date: "AAAA-MM-JJ", lien: "https://github.com/…" }
+preuve:
+  type: "notebook"
+  date: "2026-12-09"
+  lien: "https://github.com/FreddyMahery/churn-telecom/blob/main/notebooks/02_pipeline_corrige.ipynb"
 fiche:
-  - { etiquette: "Année", valeur: "2024-2025" }
+  - { etiquette: "Année", valeur: "2025, repris en décembre 2026" }
   - { etiquette: "Contexte", valeur: "Cours de M. Carraz, formation MISA" }
   - { etiquette: "Équipe", valeur: "Projet individuel" }
-  - { etiquette: "Données", valeur: "Jeu public BigML (« fourni par Orange Telecom » selon l’énoncé)" }
-  - { etiquette: "Rapport", valeur: "20 février 2025" }
-probleme: "Un opérateur perd des abonnés chaque mois. Repérer à l’avance ceux qui risquent de partir permet de leur proposer une offre avant la résiliation. Difficulté : les départs sont rares (14,2 % du jeu de test). Un modèle qui prédit « personne ne part » paraît bon, mais il est inutile."
-role: "Tout le projet : analyse des données, modèles, évaluation et rapport."
+  - { etiquette: "Données", valeur: "Jeu public Telecom Churn (BigML, issu d’Orange Telecom) : 2 666 clients en apprentissage, 667 en test" }
+  - { etiquette: "Exécution", valeur: "9 décembre 2026, versions figées" }
+chiffres:
+  - { valeur: "0,925", libelle: "ROC AUC sur le test (IC 95 % : 0,876 à 0,963)", source: "reports/results/resume.json, 9 décembre 2026" }
+  - { valeur: "0,877", libelle: "PR AUC sur le test, contre 0,14 pour le hasard", source: "reports/results/resume.json" }
+  - { valeur: "77 sur 95", libelle: "départs repérés au seuil 0,35", source: "reports/results/04_test_par_seuil.csv" }
+  - { valeur: "11", libelle: "fausses alertes sur 572 clients fidèles", source: "reports/results/04_test_par_seuil.csv" }
+  - { valeur: "0,985 → 0,915", libelle: "AUC en validation croisée, avant et après correction de la fuite", source: "reports/results/01_ecart_protocole.csv" }
+probleme: "Un opérateur perd des abonnés chaque mois. Repérer à l’avance ceux qui risquent de partir permet de leur proposer une offre avant la résiliation. Difficulté : les départs sont rares (14 % des clients). Un modèle qui prédit « personne ne part » aurait 85 % d’exactitude, et ne servirait à rien."
+role: "Tout le projet : exploration des données, modèles, évaluation, rapport ; puis la reprise de 2026, où j’ai trouvé et corrigé la fuite de données."
 architecture:
   forme: "flux"
   boites:
-    - { titre: "Données", detail: "Séparation entraînement et test" }
-    - { titre: "Préparation", detail: "Codage, normalisation" }
-    - { titre: "Rééquilibrage", detail: "SMOTE dans la validation croisée" }
-    - { titre: "Modèles", detail: "Références, forêt aléatoire, XGBoost" }
-    - { titre: "Seuil", detail: "Selon le coût des erreurs" }
-  legende: "Chaque transformation est apprise sur les données d’entraînement seulement, à l’intérieur de la validation croisée."
+    - { titre: "Données", detail: "Test mis de côté avant tout" }
+    - { titre: "Préparation", detail: "État en one-hot, colonnes redondantes retirées" }
+    - { titre: "Pipeline par pli", detail: "Normalisation apprise dans chaque pli" }
+    - { titre: "Modèles", detail: "Références, forêts, HistGradientBoosting, XGBoost" }
+    - { titre: "Seuil", detail: "Choisi hors-pli : F1 maximal, 0,35" }
+  legende: "Chaque transformation est apprise sur les plis d’apprentissage seulement ; le jeu de test n’est consulté qu’une fois, à la fin."
 demarche:
-  - { titre: "Séparer d’abord", texte: "Le jeu de test est mis de côté avant tout traitement." }
-  - { titre: "Comparer à des références simples", texte: "Un modèle complexe doit faire mieux qu’une règle simple." }
-  - { titre: "Rééquilibrer dans la validation", texte: "SMOTE appliqué seulement aux plis d’entraînement." }
-  - { titre: "Coder correctement les variables", texte: "L’État n’est pas traité comme une échelle." }
-  - { titre: "Choisir le seuil", texte: "Selon le coût d’un client perdu et d’une offre inutile." }
-  - { titre: "Expliquer", texte: "Importance des variables par permutation." }
+  - { titre: "Trouver la fuite", texte: "SMOTE et la normalisation étaient appliqués avant la validation croisée : 0,985 d’AUC, un chiffre faux. Corrigé, 0,915." }
+  - { titre: "Comparer à des références simples", texte: "Classe majoritaire et régression logistique : 0,500 et 0,805 d’AUC." }
+  - { titre: "Tester SMOTE, puis l’écarter", texte: "Il n’apporte rien de mesurable à XGBoost ; le déséquilibre se gère par le seuil." }
+  - { titre: "Coder correctement les variables", texte: "L’État n’est plus une échelle de 0 à 50 ; les colonnes de coût, égales à minutes × tarif, sont retirées." }
+  - { titre: "Choisir le seuil hors-pli", texte: "Fixé sur l’apprentissage (F1 maximal), puis appliqué au test." }
+  - { titre: "Expliquer sans conclure trop vite", texte: "Importance par permutation : des associations, pas des causes." }
 resultats:
-  note: "Seuls les chiffres du pipeline corrigé seront publiés, avec la date d’exécution du notebook."
-limites: "Jeu de données public, différent de celui d’un opérateur malgache. Le test du khi² montre un lien, pas une cause. Résultats à confirmer après la correction du pipeline."
+  legende: "Jeu de test : 667 clients, dont 95 partants (seuils fixés hors-pli, sur l’apprentissage)"
+  colonnes: ["Règle de seuil", "Précision et rappel", "Départs repérés", "Fausses alertes"]
+  lignes:
+    - ["Par défaut, seuil 0,50", "0,94 et 0,72", "68 sur 95", "4"]
+    - ["F1 maximal, seuil 0,35 (retenu)", "0,88 et 0,81", "77 sur 95", "11"]
+    - ["Coût : un départ manqué vaut 5 offres inutiles, seuil 0,29", "0,83 et 0,82", "78 sur 95", "16"]
+    - ["Coût : un départ manqué vaut 10 offres inutiles, seuil 0,17", "0,71 et 0,86", "82 sur 95", "33"]
+  note: "En validation croisée, les arbres boostés dominent : XGBoost 0,907 à 0,913 d’AUC et HistGradientBoosting 0,910, contre 0,805 pour la régression logistique. Les règles de coût sont des illustrations : avec le prix réel d’une offre et la valeur d’un client, en ariary par exemple, le seuil se recalcule."
+captures:
+  - { image: "/img/projets/churn-roc-pr.webp", largeur: 1200, hauteur: 491, alt: "Courbes ROC et précision-rappel du modèle sur le jeu de test.", legende: "Courbes ROC et précision-rappel sur le test (9 décembre 2026)." }
+  - { image: "/img/projets/churn-seuils.webp", largeur: 1050, hauteur: 630, alt: "Précision, rappel et F1 selon le seuil de décision, calculés hors-pli.", legende: "Précision, rappel et F1 selon le seuil, hors-pli : le F1 culmine à 0,35." }
+  - { image: "/img/projets/churn-confusion.webp", largeur: 1200, hauteur: 520, alt: "Matrices de confusion sur le test, au seuil 0,50 et au seuil retenu 0,35.", legende: "Matrices de confusion au seuil 0,50 et au seuil retenu." }
+  - { image: "/img/projets/churn-importance.webp", largeur: 1050, hauteur: 675, alt: "Importance des variables par permutation : minutes de journée, appels au service client et forfait international en tête.", legende: "Variables les plus associées au départ : minutes de journée, appels au service client, forfait international." }
+limites: "Un seul jeu de données public, ancien et américain, sans dimension temporelle : différent des données d’un opérateur malgache. 95 partants au test : les intervalles de confiance restent larges. Les seuils de coût sont illustratifs. Les variables importantes montrent des associations, à valider par une expérience avant toute décision."
 exploitation: "La même méthode s’applique à la prédiction de pannes ou d’alarmes dans un réseau : classes rares, seuil choisi selon le coût, validation honnête."
 appris:
-  - "Une bonne validation compte plus que le choix du modèle"
+  - "Un score trop beau se vérifie : 0,985 cachait une fuite de données"
   - "Les classes rares exigent d’autres mesures que l’exactitude"
   - "Une corrélation n’est pas une cause"
 liens:
-  - { texte: "Notebook et rapport", href: "https://github.com/maheryfreddy-telecom", public: false }
-  - { texte: "Source des données (lien, sans republier les fichiers)", href: "https://www.bigml.com/", public: false }
+  - { texte: "Dépôt GitHub : code, résultats et figures", href: "https://github.com/FreddyMahery/churn-telecom", public: true }
+  - { texte: "Notebook du pipeline corrigé", href: "https://github.com/FreddyMahery/churn-telecom/blob/main/notebooks/02_pipeline_corrige.ipynb", public: true }
+  - { texte: "Source des données (Kaggle)", href: "https://www.kaggle.com/datasets/mnassrib/telecom-churn-datasets", public: true }
 ---

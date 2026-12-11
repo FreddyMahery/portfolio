@@ -303,7 +303,7 @@
 /* Captures et photos : 2 à 4 figures, lien vers l’image en grand */
 .galerie {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
   gap: var(--gouttiere);
 }
 
@@ -314,6 +314,10 @@
 .galerie__figure img {
   width: 100%;
   height: auto;
+  /* Même cadre pour toutes les images d’une rangée, quelle que soit leur proportion (rangées égales). */
+  aspect-ratio: 3 / 2;
+  object-fit: contain;
+  background: var(--surface);
   border: var(--trait-fin) solid var(--bordure);
   border-radius: var(--rayon-moyen);
 }

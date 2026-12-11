@@ -7,7 +7,7 @@
 // Les couleurs viennent des classes CSS (s-…) : thème clair et sombre.
 
 export const titreSchema =
-  'Schéma du réseau : un cœur en anneau de cinq routeurs à Antananarivo, relié à cinq régions (Mahajanga, Antsiranana, Toamasina, Fianarantsoa, Toliary) par un routeur de bordure chacune. Le détail suit dans le tableau des zones.';
+  'Schéma du réseau : un cœur en anneau de cinq routeurs à Antananarivo, relié à cinq régions (Mahajanga, Antsiranana, Toamasina, Fianarantsoa, Toliary) par un routeur de bordure chacune ; un réseau local avec un PC dans chaque région et dans le cœur. Le détail suit dans le tableau des zones.';
 
 const anneau = {
   R25: [520, 230],
@@ -19,7 +19,7 @@ const anneau = {
 const etiquettesAnneau = {
   R25: [520, 212, 'middle'],
   R22: [604, 272, 'start'],
-  R24: [579, 361, 'start'],
+  R24: [574, 342, 'start'],
   R23: [461, 361, 'end'],
   R21: [435, 272, 'end'],
 };
@@ -100,6 +100,12 @@ export function schemaGrand() {
     const [ex, ey, ancre] = etiquettesAnneau[nom];
     cercleAnneau.push(texte(ex, ey, nom, 's-etiquette', ancre));
   }
+  // LAN du cœur : commutateur et PC8 derrière R24 (1.1.6.0/24), à droite du routeur.
+  const [x24, y24] = anneau.R24;
+  cercleAnneau.push(ligne([x24 + 10, y24], [x24 + 24, y24], 's-lien s-lien--fin'));
+  cercleAnneau.push(ligne([x24 + 42, y24], [x24 + 54, y24], 's-lien s-lien--fin'));
+  cercleAnneau.push(`<rect class="s-lan" x="${x24 + 24}" y="${y24 - 6}" width="18" height="12" rx="3" stroke-width="1.5"/>`);
+  cercleAnneau.push(`<rect class="s-lan" x="${x24 + 54}" y="${y24 - 6}" width="16" height="12" rx="3" stroke-width="1.5"/>`);
 
   // Trajet du paquet (M08) : de R4 (zone 1) à R11 (zone 3), à travers le cœur par R21 et R22.
   const trajet = [depart, anneau.R21, anneau.R22, arrivee].map((p) => p.join(',')).join(' ');

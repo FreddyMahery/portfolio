@@ -1,66 +1,77 @@
 ---
-# Brouillon : publié après le dépôt propre et les captures (cahier v3, 5.2 et 5.3).
-# Avant publication : copier les dépendances localement (sinon, remettre la limite sur le CDN).
+# Publié le 11 décembre 2026 : version 1.4.1 du 9 décembre 2026, intégration continue réussie ce jour-là
+# (tests unitaires, style, audit des dépendances et recette d’intégration de 51 contrôles).
 ordre: 2
-publie: false
+publie: true
 couche: 3
 domaine: "Systèmes et services"
 nomCourt: "Webmail"
-titre: "Webmail sur une messagerie Linux complète"
+titre: "Webmail sur une messagerie Postfix et Dovecot"
 titreCarte: "Webmail sur une messagerie Linux"
 titreNav: "Webmail sur une messagerie Linux"
 titreOnglet: "Webmail sur messagerie Linux"
-description: "Interface web en PHP branchée sur Dovecot, Postfix, Apache et BIND9 : architecture, sécurité, recette et limites."
+description: "Webmail en PHP pour un serveur Postfix et Dovecot : TLS vérifié, CSP stricte, recette automatisée de 51 contrôles sur une messagerie jetable."
 surtitre: "Couche 3 · Systèmes et services"
-resume: "Une interface web en PHP pour lire et envoyer des courriels, branchée sur une messagerie Linux : Dovecot pour la lecture (IMAPS), Postfix pour l’envoi (SMTP 587 avec STARTTLS), Apache en HTTPS et DNS BIND9."
-phrase: "Lire et envoyer des courriels via Dovecot et Postfix, en HTTPS."
-technique: ["PHP", "Dovecot", "Postfix", "Apache"]
+resume: "Un webmail complet en PHP pour une messagerie Linux : lecture en IMAPS chez Dovecot, envoi en SMTP 587 avec STARTTLS par Postfix, brouillons, pièces jointes, conversations et carnet d’adresses. Une recette automatisée de 51 contrôles le teste à chaque modification contre un vrai Postfix et Dovecot jetables."
+phrase: "Lire et envoyer des courriels via Dovecot et Postfix, avec une recette de 51 contrôles."
+technique: ["PHP 8.2", "Postfix", "Dovecot", "Docker"]
 etiquettes:
   pilier: "Système"
-  techniques: ["PHP", "Dovecot", "Postfix"]
-preuve: { type: "recette", date: "2026-10-17", source: "README du dépôt" }
+  techniques: ["PHP", "Postfix et Dovecot", "Docker"]
+preuve:
+  type: "teste"
+  date: "2026-12-09"
+  captures: ["/img/projets/webmail-lecture.webp", "/img/projets/webmail-conversations.webp", "/img/projets/webmail-mobile.webp"]
 fiche:
-  - { etiquette: "Année", valeur: "2024-2025" }
+  - { etiquette: "Année", valeur: "2024-2025, repris et publié en 2026" }
   - { etiquette: "Contexte", valeur: "Master 1 MISA, Université d’Antananarivo" }
   - { etiquette: "Équipe", valeur: "Projet individuel" }
-  - { etiquette: "Code", valeur: "PHP (Twig), licence MIT, intégration continue" }
-  - { etiquette: "Dépôt", valeur: "Publié en octobre 2026 (8 commits, du 15 au 17 octobre)" }
+  - { etiquette: "Code", valeur: "PHP 8.2 et 8.3 (Twig), licence MIT, intégration continue GitHub Actions" }
+  - { etiquette: "Version", valeur: "1.4.1, du 9 décembre 2026" }
 chiffres:
-  - { valeur: "28 sur 28", libelle: "contrôles de recette selon le README", source: "README du dépôt, 17 octobre 2026" }
-  - { valeur: "5", libelle: "services intégrés", source: "README et architecture : Apache et PHP, Dovecot, Postfix, BIND9, PAM" }
-probleme: "Donner un accès web à une messagerie installée sur des serveurs Linux, sans sacrifier la sécurité : échanges chiffrés (TLS), protection contre les requêtes forgées (CSRF), authentification par le système."
-role: "Projet individuel : architecture, code applicatif, intégration avec Dovecot, Postfix, Apache et BIND9, documentation."
+  - { valeur: "51", libelle: "contrôles de recette automatisés", source: "tests/integration/run.py, intégration continue du 9 décembre 2026" }
+  - { valeur: "114", libelle: "tests unitaires", source: "Journal des modifications, version 1.4.1" }
+  - { valeur: "2", libelle: "versions de PHP testées (8.2 et 8.3)", source: ".github/workflows/ci.yml" }
+probleme: "Donner un accès web à une messagerie installée sur des serveurs Linux sans affaiblir sa sécurité : certificats vérifiés pour IMAP et SMTP, protection contre les requêtes forgées et l’injection de code, mots de passe jamais stockés en clair. Et le prouver par des tests rejouables, pas seulement par une démonstration."
+role: "Projet individuel : architecture, code PHP et JavaScript, intégration avec Postfix et Dovecot, recette automatisée, démonstration Docker et documentation."
 architecture:
   forme: "branches"
   boites:
     - { titre: "Navigateur", detail: "HTTPS" }
-    - { titre: "Apache et PHP (Twig)", detail: "Webmail" }
+    - { titre: "WebMail (PHP, Twig)", detail: "Apache ou serveur PHP" }
   branches:
-    - { titre: "Dovecot", detail: "IMAPS · lecture" }
-    - { titre: "Postfix", detail: "SMTP 587 · envoi" }
-  autour: "Autour : DNS BIND9 et authentification PAM."
-  legende: "Le navigateur parle uniquement en HTTPS au webmail ; le webmail lit les messages chez Dovecot et les envoie par Postfix."
+    - { titre: "Dovecot", detail: "IMAPS 993 · lecture" }
+    - { titre: "Postfix", detail: "SMTP 587 et STARTTLS · envoi" }
+  autour: "Autour : SQLite pour les préférences, jamais de mot de passe ; au laboratoire, DNS BIND9 et comptes Linux (PAM)."
+  legende: "Le navigateur ne parle qu’au webmail ; le webmail lit les messages chez Dovecot et les envoie par Postfix. Les messages restent sur le serveur IMAP."
 demarche:
-  - { titre: "Services de messagerie en place", texte: "Dovecot, Postfix et BIND9 configurés sur Linux." }
-  - { titre: "Lecture des messages", texte: "Dossiers et messages lus en IMAPS." }
-  - { titre: "Envoi", texte: "SMTP sur le port 587 avec STARTTLS." }
-  - { titre: "Sécurité", texte: "HTTPS, jetons CSRF, gestion des sessions." }
-  - { titre: "Recette et documentation", texte: "Contrôles listés et documentés dans le README." }
+  - { titre: "Messagerie du laboratoire", texte: "BIND9 pour les noms et le MX, Postfix, Dovecot, comptes Linux en Maildir." }
+  - { titre: "Lecture IMAP", texte: "Messages MIME imbriqués, dossiers spéciaux découverts par IMAP, actions ciblées par UID." }
+  - { titre: "Envoi et brouillons", texte: "Copie dans Envoyés, brouillons sur le serveur, réponses avec en-têtes de fil, transferts avec pièces jointes." }
+  - { titre: "Sécurité", texte: "TLS vérifié, jetons CSRF, CSP stricte sans script intégré, session chiffrée (AES-256-GCM), HTML reçu assaini, connexions limitées." }
+  - { titre: "Recette automatisée", texte: "Postfix et Dovecot jetables dans Docker, 51 contrôles, relancés par l’intégration continue." }
+  - { titre: "Accessibilité", texte: "Utilisable au clavier, contraste AA en clair et en sombre, de 360 px au grand écran." }
 resultats:
-  legende: "Recette du webmail"
-  colonnes: ["Recette", "Résultat", "Source et date"]
+  legende: "Intégration continue du 9 décembre 2026 (version 1.4.1)"
+  colonnes: ["Contrôle", "Résultat", "Outil"]
   lignes:
-    - ["UID et dossiers, MIME, brouillons", "Réussi", "README, 17 octobre 2026"]
-    - ["CSRF, TLS, suppression ciblée", "Réussi", "README, 17 octobre 2026"]
-    - ["Total", "28 contrôles sur 28", "Recette non rejouée depuis"]
-  note: "Badge « Recette documentée » : les tests sont décrits dans la documentation, mais n’ont pas été rejoués récemment."
-limites: "Déploiement décrit mais pas automatisé. Recette non rejouée depuis le 17 octobre 2026."
+    - ["Recette d’intégration : TLS, connexion, envoi, brouillons, CSRF, HTML hostile, CSP…", "51 contrôles réussis", "Postfix et Dovecot jetables (Docker)"]
+    - ["Tests unitaires", "114 tests réussis, PHP 8.2 et 8.3", "PHPUnit 10"]
+    - ["Style du code", "Conforme", "PHP_CodeSniffer (PSR-12)"]
+    - ["Failles connues des dépendances", "Aucune signalée", "composer audit"]
+  note: "La recette ne valide ni un autre serveur mail, ni Apache HTTPS en production, ni la délivrabilité sur Internet."
+captures:
+  - { image: "/img/projets/webmail-lecture.webp", largeur: 1200, hauteur: 750, alt: "Webmail en trois colonnes : dossiers, liste des messages et lecture d’un message avec pièce jointe.", legende: "Lecture d’un message, compte de démonstration (9 décembre 2026)." }
+  - { image: "/img/projets/webmail-conversations.webp", largeur: 1200, hauteur: 750, alt: "Liste de messages regroupés en conversations, avec un fil déplié à la lecture.", legende: "Conversations groupées et fil dépliable (version 1.3)." }
+  - { image: "/img/projets/webmail-mobile.webp", largeur: 1200, hauteur: 610, alt: "Quatre écrans de téléphone : liste, menu des dossiers, lecture et paramètres.", legende: "Sur téléphone : liste, dossiers, lecture et paramètres." }
+limites: "Testé contre une messagerie jetable et le serveur du laboratoire, pas en production. Pas de double authentification. L’extension IMAP de PHP, retirée du cœur de PHP 8.4, devra être remplacée. Conversations regroupées par le webmail, pas encore par le serveur IMAP."
 exploitation: "Une messagerie se supervise : journaux de Postfix et de Dovecot, files d’attente, échecs d’authentification. Ce sont des signaux qu’un modèle peut apprendre à surveiller."
 appris:
-  - "Faire dialoguer une application avec des services système"
-  - "Sécuriser une application web (TLS, CSRF)"
-  - "Documenter une recette"
+  - "Faire dialoguer une application avec des services système (IMAP, SMTP, TLS)"
+  - "Sécuriser une application web sans la rendre pénible à utiliser"
+  - "Une recette automatisée vaut mieux qu’une démonstration"
 liens:
-  - { texte: "Dépôt GitHub", href: "https://github.com/maheryfreddy-telecom", public: false }
-  - { texte: "README et recette", href: "https://github.com/maheryfreddy-telecom", public: false }
+  - { texte: "Dépôt GitHub", href: "https://github.com/FreddyMahery/web-mail-freddy", public: true }
+  - { texte: "Recette et tests", href: "https://github.com/FreddyMahery/web-mail-freddy#tests", public: true }
+  - { texte: "Construire le serveur mail du laboratoire", href: "https://github.com/FreddyMahery/web-mail-freddy/blob/main/docs/serveur-mail.md", public: true }
 ---
