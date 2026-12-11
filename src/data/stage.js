@@ -3,7 +3,7 @@
 import { debutStage } from './site.js';
 
 export const fiche = [
-  { etiquette: 'Type', valeur: 'Stage de mémoire de Master 2 MISA' },
+  { etiquette: 'Type', valeur: 'Stage de fin d’études de Master 2 MISA' },
   { etiquette: 'Domaines', valeur: 'Réseaux, télécommunications, systèmes' },
   { etiquette: 'Encadrement', valeur: 'Entreprise et formation MISA' },
   { etiquette: 'Lieu', valeur: 'Antananarivo, Madagascar' },

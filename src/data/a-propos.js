@@ -7,16 +7,17 @@ import { debutStage } from './site.js';
 
 export const fiche = [
   { etiquette: 'Basé à', valeur: 'Antananarivo, Madagascar' },
-  { etiquette: 'Formation', valeur: 'Master 2 MISA, Université d’Antananarivo' },
+  { etiquette: 'Formation', valeur: 'Master 2 MISA (Mathématiques, informatique et statistique appliquées), Université d’Antananarivo' },
   { etiquette: 'Domaines', valeur: 'Télécoms, réseaux, systèmes, données et IA' },
   // D50 (A40, 5 décembre) : texte validé, sans « niveau déclaré » (pratique courante, aucun certificat n’est cité).
   { etiquette: 'Langues', valeur: 'Malagasy, français (B2), anglais (B1)' },
-  { etiquette: 'Recherche', valeur: `Un stage de mémoire de 6 mois au minimum, dès ${debutStage}` },
+  { etiquette: 'Permis de conduire', valeur: 'Catégories A et B' },
+  { etiquette: 'Recherche', valeur: `Un stage de fin d’études de 6 mois au minimum, dès ${debutStage}` },
 ];
 
 export const histoire = [
   'J’ai commencé par les télécommunications, à distance, au CNTEMAD. Apprendre avec des supports à distance m’a appris à travailler en autonomie.',
-  'Pour mieux comprendre les bases théoriques, je me suis inscrit en mathématiques à l’Université d’Antananarivo. J’ai ensuite rejoint la formation MISA, où j’ai étudié l’informatique et la statistique appliquée, puis le machine learning, l’apprentissage profond et les systèmes multi-agents.',
+  'Pour mieux comprendre les bases théoriques, je me suis inscrit en mathématiques à l’Université d’Antananarivo. J’ai ensuite rejoint la formation MISA (Mathématiques, informatique et statistique appliquées), où j’ai étudié l’informatique et la statistique appliquée, puis le machine learning, l’apprentissage profond et les systèmes multi-agents.',
   'Aujourd’hui, je relie ces deux mondes. Mon domaine reste celui des télécoms : je veux y développer des solutions qui résolvent leurs problèmes grâce à mes connaissances en informatique.',
 ];
 
@@ -74,13 +75,13 @@ export const parcours = [
     piste: 'universite',
     repere: '2024-2026',
     titre: 'Master MISA (M1, puis M2)',
-    lieu: 'Université d’Antananarivo',
+    lieu: 'Mathématiques, informatique et statistique appliquées · Université d’Antananarivo',
     detail: 'Algorithmique, systèmes multi-agents, machine learning, apprentissage profond. Cours terminés.',
   },
   {
     piste: 'les-deux',
     repere: 'Prochaine étape',
-    titre: 'Stage de mémoire',
+    titre: 'Stage de fin d’études',
     lieu: 'Réseaux, télécoms ou systèmes',
     detail: 'IA appliquée à la supervision et à l’exploitation des réseaux, ou un sujet proposé par l’entreprise.',
     finale: true,
@@ -134,7 +135,7 @@ export const competences = [
   },
 ];
 
-export const outils = 'Outils : Git, GitHub, LaTeX · Électronique : Arduino, capteurs, liaison série (purificateur d’air)';
+export const outils = 'Outils : Git, GitHub, LaTeX · Électronique : Arduino, capteurs, liaison série (purificateur d’air) · Permis de conduire A et B';
 
 // Comment je mène un projet (D38) : une étape n’apparaît que si l’une de ses preuves est publiée.
 export const methode = [

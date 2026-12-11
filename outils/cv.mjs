@@ -38,7 +38,7 @@ const lignesFormation = [...groupe('En cours'), ...groupe('Diplômes'), ...group
 const experience = groupe('Expérience');
 
 const projets = [
-  ['Réseau de 25 routeurs en OSPF multi-zones', 'Huawei eNSP : 25 routeurs, six zones et cinq ABR ; zone isolée diagnostiquée et réparée, coupure du cœur contournée sans intervention ; 66 déclarations OSPF au lieu de 834 routes statiques.'],
+  ['Réseau de 25 routeurs en OSPF multi-zones', 'Huawei eNSP : 25 routeurs, 6 zones, 5 ABR ; zone isolée réparée, coupure du cœur contournée seule.'],
   ['Webmail sur une messagerie Postfix et Dovecot', 'PHP (Twig), IMAPS et SMTP 587 avec STARTTLS, TLS vérifié, CSP stricte ; recette automatisée de 51 contrôles et 114 tests unitaires en intégration continue.'],
   ['Prévoir le départ des clients d’un opérateur télécom', 'Python, scikit-learn, XGBoost : fuite de données trouvée et corrigée (AUC 0,985 → 0,915 en validation croisée) ; 0,925 sur le test, 77 départs repérés sur 95 au seuil retenu.'],
   ['Purificateur d’air à cyanobactéries · 2e prix, Science Hack Day Antananarivo 2023', 'En équipe de 4 : capteurs, carte Arduino, serveur Node.js et tableau de bord web ; maquette, électronique et logiciel réalisés par moi.'],
@@ -47,9 +47,10 @@ const projets = [
 const competences = [
   ['Réseaux', 'Adressage IP, routage statique, OSPF multi-zones, Huawei eNSP'],
   ['Systèmes', 'Linux, Apache, Dovecot, Postfix, BIND9, PAM, TLS, Docker'],
-  ['Données et IA', 'Python, scikit-learn, XGBoost, PyTorch ; classes déséquilibrées, validation sans fuite de données'],
+  ['Données et IA', 'Python, scikit-learn, XGBoost, PyTorch ; classes déséquilibrées, validation sans fuite'],
   ['Développement', 'PHP, JavaScript, Node.js, C++ (Arduino)'],
   ['Outils', 'Git, GitHub, LaTeX'],
+  ['Permis', 'Permis de conduire, catégories A et B'],
 ];
 
 const coordonnees = [
@@ -92,10 +93,10 @@ const html = `<!DOCTYPE html>
 </style></head>
 <body>
 <header>
-  <div><h1>${nom}</h1><p class="titre">${fr('Étudiant en Master 2 MISA · Télécommunications, réseaux, systèmes et IA')}</p></div>
+  <div><h1>${nom}</h1><p class="titre">${fr('Étudiant en Master 2 MISA (Mathématiques, informatique et statistique appliquées) · Télécoms, réseaux et IA')}</p></div>
   <ul class="coordonnees">${coordonnees.map((c) => `<li>${c}</li>`).join('')}</ul>
 </header>
-<p class="objectif"><strong>${fr('Recherche un stage de mémoire')}</strong>${fr(` de 6 mois au minimum, dès ${debutStage}, à Antananarivo : IA appliquée à la supervision et à l’exploitation des réseaux.`)}</p>
+<p class="objectif"><strong>${fr('Recherche un stage de fin d’études')}</strong>${fr(` de 6 mois au minimum, dès ${debutStage}, à Antananarivo : IA appliquée à la supervision et à l’exploitation des réseaux.`)}</p>
 
 <h2>Formation</h2>
 ${lignesFormation
@@ -145,7 +146,7 @@ const pdf = await PDFDocument.load(brut);
 pdf.setTitle(`CV · ${nom}`);
 pdf.setAuthor(nom);
 pdf.setSubject('Curriculum vitae');
-pdf.setKeywords(['télécommunications', 'réseaux', 'IA', 'stage de mémoire']);
+pdf.setKeywords(['télécommunications', 'réseaux', 'IA', 'stage de fin d’études', 'MISA']);
 pdf.setCreator(nom);
 pdf.setProducer(nom);
 pdf.setLanguage('fr-FR');

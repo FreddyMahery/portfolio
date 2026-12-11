@@ -2,7 +2,7 @@
 import { debutStage } from './site.js';
 
 export const ficheStage = [
-  { etiquette: 'Type', valeur: 'Stage de mémoire, Master 2 MISA' },
+  { etiquette: 'Type', valeur: 'Stage de fin d’études, Master 2 MISA' },
   { etiquette: 'Domaines', valeur: 'Réseaux, télécommunications, systèmes' },
   { etiquette: 'Thème envisagé', valeur: 'IA appliquée à la supervision et à l’exploitation des réseaux' },
   { etiquette: 'Sujet', valeur: 'Construit avec l’entreprise, à partir de ses problèmes' },
@@ -44,7 +44,7 @@ export const friseCourte = [
   {
     repere: 'Prochaine étape',
     titre: 'L’IA au service des télécoms',
-    lieu: 'Stage de mémoire',
+    lieu: 'Stage de fin d’études',
     detail: 'Réseaux, télécommunications ou systèmes.',
     finale: true,
   },
