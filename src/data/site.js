@@ -68,13 +68,6 @@ export const profils = [
     href: 'https://github.com/FreddyMahery',
     publie: true,
   },
-  {
-    // Adresse du profil à donner par Freddy ; publie: true seulement quand le profil est prêt.
-    nom: 'Facebook',
-    texte: '',
-    href: '',
-    publie: false,
-  },
 ];
 
 // Page « Mentions légales et confidentialité » (cahier v3, 7.13) :
