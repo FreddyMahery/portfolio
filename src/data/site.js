@@ -16,11 +16,12 @@ export const rechercheStage = true;
 export const debutStage = 'décembre 2026 ou janvier 2027';
 
 // Adresse de contact : lue dans le fichier .env (ou dans Netlify), jamais écrite dans le code.
-export const courriel = import.meta.env.COURRIEL_CONTACT ?? '';
+// import.meta.env n’existe que dans Astro : outils/cv.mjs lit aussi ce fichier, sous Node.
+export const courriel = import.meta.env?.COURRIEL_CONTACT ?? process.env.COURRIEL_CONTACT ?? '';
 
 // Contexte de construction fourni par Netlify : production, deploy-preview ou branch-deploy.
 // Sur le poste de travail, il n’est pas défini.
-export const contexte = import.meta.env.CONTEXT ?? process.env.CONTEXT ?? 'local';
+export const contexte = import.meta.env?.CONTEXT ?? process.env.CONTEXT ?? 'local';
 export const enProduction = contexte === 'production';
 
 // S09 (AUTO-10) : sans adresse de contact, la construction de production échoue.
@@ -51,9 +52,9 @@ export const profils = [
   },
   {
     nom: 'GitHub',
-    texte: 'maheryfreddy-telecom',
-    href: 'https://github.com/maheryfreddy-telecom',
-    publie: false,
+    texte: 'FreddyMahery',
+    href: 'https://github.com/FreddyMahery',
+    publie: true,
   },
 ];
 

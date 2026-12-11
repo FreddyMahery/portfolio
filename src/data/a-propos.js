@@ -122,7 +122,7 @@ export const competences = [
     texte: 'PHP, JavaScript, Node.js, C++ (Arduino)',
     preuves: [
       { texte: 'Webmail', projet: 'webmail' },
-      { texte: 'Photobioréacteur', projet: 'photobioreacteur' },
+      { texte: 'Purificateur d’air', projet: 'photobioreacteur' },
       autresTravaux,
     ],
   },
@@ -134,7 +134,7 @@ export const competences = [
   },
 ];
 
-export const outils = 'Outils : Git, GitHub, LaTeX · Électronique : Arduino, capteurs, liaison série (photobioréacteur)';
+export const outils = 'Outils : Git, GitHub, LaTeX · Électronique : Arduino, capteurs, liaison série (purificateur d’air)';
 
 // Comment je mène un projet (D38) : une étape n’apparaît que si l’une de ses preuves est publiée.
 export const methode = [
@@ -163,8 +163,8 @@ export const methode = [
     titre: 'Vérifier',
     texte: 'Comparer à une référence simple et écrire les tests.',
     preuves: [
-      { texte: 'Recette de 28 contrôles (webmail)', projet: 'webmail' },
-      { texte: 'validation sans fuite (churn)', projet: 'churn-telecom' },
+      { texte: 'Recette automatisée de 51 contrôles (webmail)', projet: 'webmail' },
+      { texte: 'fuite de données trouvée et corrigée (churn)', projet: 'churn-telecom' },
       { texte: 'tests du site', projet: 'ce-portfolio' },
     ],
   },
@@ -263,7 +263,7 @@ export const attestations = [
 export const horsCours = {
   prix: {
     titre: '2e prix au Science Hack Day Antananarivo 2023',
-    texte: '9e édition, du 8 au 10 septembre 2023. Photobioréacteur instrumenté, en équipe de 4 : j’ai réalisé la maquette, l’électronique, le code Arduino, le serveur et le tableau de bord.',
+    texte: '9e édition, du 8 au 10 septembre 2023. Purificateur d’air à cyanobactéries, en équipe de 4 : j’ai réalisé la maquette, l’électronique, le code Arduino, le serveur et le tableau de bord.',
   },
   cartes: [
     {
