@@ -7,7 +7,7 @@ import { debutStage } from './site.js';
 
 export const fiche = [
   { etiquette: 'Basé à', valeur: 'Antananarivo, Madagascar' },
-  { etiquette: 'Formation', valeur: 'Master 2 MISA (Mathématiques, informatique et statistique appliquées), Université d’Antananarivo' },
+  { etiquette: 'Formation', valeur: 'Master 2 MISA (Mathématiques, informatique et statistique appliquées), Université d’Antananarivo, promotion 2026' },
   { etiquette: 'Domaines', valeur: 'Télécoms, réseaux, systèmes, données et IA' },
   // D50 (A40, 5 décembre) : texte validé, sans « niveau déclaré » (pratique courante, aucun certificat n’est cité).
   { etiquette: 'Langues', valeur: 'Malagasy, français (B2), anglais (B1)' },
@@ -72,6 +72,14 @@ export const parcours = [
     pastille: { texte: 'Obtenue', variante: 'obtenu' },
   },
   {
+    // Déclaré par Freddy le 11 décembre 2026 ; pas de document : à confirmer en entretien.
+    piste: 'universite',
+    repere: '2023-2025',
+    titre: 'Administrateur réseau de la promotion MISA 2026',
+    lieu: 'Formation MISA, Université d’Antananarivo (L3, puis M1)',
+    detail: 'Dans la promotion MISA 2026, ma responsabilité était celle d’administrateur réseau : à ce titre, j’étais responsable du réseau dans l’enceinte de MISA. La connexion à Internet était lente : les points d’accès, inadaptés au nombre d’étudiants, saturaient, et ils étaient posés au sol. Avec tous les étudiants, nous avons donc réhabilité l’accès à Internet. J’ai dirigé ce chantier : planification, puis répartition des tâches. L’équipe a choisi et acheté de nouveaux points d’accès, puis posé le câblage RJ45. Nous avons fixé trois points d’accès au mur, dans trois des quatre salles, pour limiter les obstacles et les interférences ; nous les avons ensuite configurés. Les points d’accès sont reliés à un commutateur, et un serveur DHCP distribue les adresses. Un premier routeur partage la connexion entre enseignants et étudiants, puis un second la distribue dans les salles. J’ai recommandé un portail captif ; une autre équipe l’a mis en place. J’ai aussi surveillé le réseau et dépanné les coupures chez les enseignants.',
+  },
+  {
     piste: 'universite',
     repere: '2024-2026',
     titre: 'Master MISA (M1, puis M2)',
@@ -96,8 +104,11 @@ export const competences = [
   {
     icone: 'reseau',
     titre: 'Réseaux',
-    texte: 'Adressage IP, routage statique, OSPF multi-zones, Huawei eNSP',
-    preuves: [{ texte: 'Réseau OSPF de 25 routeurs', projet: 'reseau-ospf' }],
+    texte: 'Adressage IP, routage statique, OSPF multi-zones, Huawei eNSP ; Wi-Fi (points d’accès), DHCP, câblage RJ45',
+    preuves: [
+      { texte: 'Réseau OSPF de 25 routeurs', projet: 'reseau-ospf' },
+      { texte: 'accès à Internet de la formation MISA', href: '/a-propos.html#parcours' },
+    ],
   },
   {
     icone: 'serveur',
@@ -237,10 +248,16 @@ export const formations = [
     groupe: 'Expérience',
     lignes: [
       {
+        intitule: 'Administrateur réseau de la promotion MISA 2026',
+        lieu: 'Université d’Antananarivo',
+        annees: '2023-2025',
+        detail: 'Réhabilitation de l’accès à Internet, saturé : 3 nouveaux points d’accès fixés au mur, câblage RJ45, DHCP, 2 routeurs ; puis surveillance et dépannage, en L3 et M1.',
+      },
+      {
         intitule: 'Stage d’administration réseau',
         lieu: 'Télévision Malagasy (ORTM), service informatique',
-        annees: 'septembre à décembre 2021',
-        detail: 'Maintenance et surveillance du réseau du bâtiment ; étude et modélisation de la téléphonie sur IP.',
+        annees: 'sept.-déc. 2021',
+        detail: 'Maintenance et surveillance du réseau ; étude et modélisation de la téléphonie sur IP.',
       },
     ],
   },

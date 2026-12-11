@@ -41,11 +41,11 @@ const projets = [
   ['Réseau de 25 routeurs en OSPF multi-zones', 'Huawei eNSP : 25 routeurs, 6 zones, 5 ABR ; zone isolée réparée, coupure du cœur contournée seule.'],
   ['Webmail sur une messagerie Postfix et Dovecot', 'PHP (Twig), IMAPS et SMTP 587 avec STARTTLS, TLS vérifié, CSP stricte ; recette automatisée de 51 contrôles et 114 tests unitaires en intégration continue.'],
   ['Prévoir le départ des clients d’un opérateur télécom', 'Python, scikit-learn, XGBoost : fuite de données trouvée et corrigée (AUC 0,985 → 0,915 en validation croisée) ; 0,925 sur le test, 77 départs repérés sur 95 au seuil retenu.'],
-  ['Purificateur d’air à cyanobactéries · 2e prix, Science Hack Day Antananarivo 2023', 'En équipe de 4 : capteurs, carte Arduino, serveur Node.js et tableau de bord web ; maquette, électronique et logiciel réalisés par moi.'],
+  ['Purificateur d’air à cyanobactéries · 2e prix, Science Hack Day Antananarivo 2023', 'En équipe de 4 : maquette, capteurs, Arduino, serveur Node.js et tableau de bord web, réalisés par moi.'],
 ];
 
 const competences = [
-  ['Réseaux', 'Adressage IP, routage statique, OSPF multi-zones, Huawei eNSP'],
+  ['Réseaux', 'Adressage IP, routage statique, OSPF multi-zones (eNSP), Wi-Fi, DHCP, RJ45'],
   ['Systèmes', 'Linux, Apache, Dovecot, Postfix, BIND9, PAM, TLS, Docker'],
   ['Données et IA', 'Python, scikit-learn, XGBoost, PyTorch ; classes déséquilibrées, validation sans fuite'],
   ['Développement', 'PHP, JavaScript, Node.js, C++ (Arduino)'],
@@ -70,7 +70,7 @@ const html = `<!DOCTYPE html>
   @font-face { font-family: "Inter"; font-weight: 400; src: url("${police('inter-latin-400.woff2')}") format("woff2"); }
   @font-face { font-family: "Inter"; font-weight: 700; src: url("${police('inter-latin-700.woff2')}") format("woff2"); }
   @font-face { font-family: "JetBrains Mono"; src: url("${police('jetbrains-mono-latin-400.woff2')}") format("woff2"); }
-  @page { size: A4; margin: 14mm 15mm 12mm; }
+  @page { size: A4; margin: 13mm 15mm 11mm; }
   * { box-sizing: border-box; }
   body { margin: 0; font: 400 9.6pt/1.42 "Inter", sans-serif; color: #1b1b2f; }
   a { color: #4338ca; text-decoration: none; }
@@ -80,8 +80,8 @@ const html = `<!DOCTYPE html>
   .coordonnees { flex: none; margin: 0; padding: 0; list-style: none; text-align: right; font-size: 8.8pt; color: #4b4b66; }
   .coordonnees li { white-space: nowrap; }
   .objectif { margin: 3.5mm 0 0; padding: 2.5mm 3.5mm; border-left: 2.5pt solid #4338ca; background: #f3f3fb; }
-  h2 { margin: 4.2mm 0 1.6mm; font: 400 8.2pt/1.3 "JetBrains Mono", monospace; letter-spacing: 0.08em; text-transform: uppercase; color: #4338ca; }
-  .ligne { display: grid; grid-template-columns: 27mm 1fr; column-gap: 4mm; margin-bottom: 1.4mm; break-inside: avoid; }
+  h2 { margin: 3.8mm 0 1.5mm; font: 400 8.2pt/1.3 "JetBrains Mono", monospace; letter-spacing: 0.08em; text-transform: uppercase; color: #4338ca; }
+  .ligne { display: grid; grid-template-columns: 27mm 1fr; column-gap: 4mm; margin-bottom: 1.1mm; break-inside: avoid; }
   .date { font: 400 8.2pt/1.5 "JetBrains Mono", monospace; color: #4b4b66; }
   .intitule { font-weight: 700; }
   .lieu, .detail { color: #4b4b66; }
