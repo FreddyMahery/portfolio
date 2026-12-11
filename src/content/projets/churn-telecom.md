@@ -40,7 +40,7 @@ architecture:
   forme: "flux"
   boites:
     - { titre: "Données", detail: "Test mis de côté avant tout" }
-    - { titre: "Préparation", detail: "État en one-hot, colonnes redondantes retirées" }
+    - { titre: "Préparation", detail: "État américain en one-hot, colonnes redondantes retirées" }
     - { titre: "Pipeline par pli", detail: "Normalisation apprise dans chaque pli" }
     - { titre: "Modèles", detail: "Références, forêts, HistGradientBoosting, XGBoost" }
     - { titre: "Seuil", detail: "Choisi hors-pli : F1 maximal, 0,35" }
@@ -49,7 +49,7 @@ demarche:
   - { titre: "Trouver la fuite", texte: "SMOTE et la normalisation étaient appliqués avant la validation croisée : 0,985 d’AUC, un chiffre faux. Corrigé, 0,915." }
   - { titre: "Comparer à des références simples", texte: "Classe majoritaire et régression logistique : 0,500 et 0,805 d’AUC." }
   - { titre: "Tester SMOTE, puis l’écarter", texte: "Il n’apporte rien de mesurable à XGBoost ; le déséquilibre se gère par le seuil." }
-  - { titre: "Coder correctement les variables", texte: "L’État n’est plus une échelle de 0 à 50 ; les colonnes de coût, égales à minutes × tarif, sont retirées." }
+  - { titre: "Coder correctement les variables", texte: "L’État américain du client n’est plus codé comme une échelle de 0 à 50 ; les colonnes de coût, égales à minutes × tarif, sont retirées." }
   - { titre: "Choisir le seuil hors-pli", texte: "Fixé sur l’apprentissage (F1 maximal), puis appliqué au test." }
   - { titre: "Expliquer sans conclure trop vite", texte: "Importance par permutation : des associations, pas des causes." }
 resultats:
