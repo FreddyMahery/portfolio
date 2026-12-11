@@ -120,7 +120,7 @@ ${projets.map(([titre, texte]) => `<div class="projet"><span class="intitule">${
 <dl class="competences">${competences.map(([titre, texte]) => `<dt>${fr(titre)}</dt><dd>${fr(texte)}</dd>`).join('')}</dl>
 
 <h2>Langues</h2>
-<p class="langues">${fr('Malgache (langue maternelle), français (B2), anglais (B1)')}</p>
+<p class="langues">${fr('Malagasy (langue maternelle), français (B2), anglais (B1)')}</p>
 
 <footer><span>${fr(`Mis à jour le ${miseAJour}`)}</span><span>${fr('Copies des diplômes et attestations sur demande')}</span></footer>
 </body></html>`;

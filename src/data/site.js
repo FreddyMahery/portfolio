@@ -13,7 +13,7 @@ export const rechercheStage = true;
 
 // Début du stage : une seule valeur pour l’accueil, Stage, À propos et Contact (D53).
 // À mettre à jour en janvier 2027 si la date change.
-export const debutStage = 'décembre 2026 ou janvier 2027';
+export const debutStage = 'janvier 2027';
 
 // Adresse de contact : lue dans le fichier .env (ou dans Netlify), jamais écrite dans le code.
 // import.meta.env n’existe que dans Astro : outils/cv.mjs lit aussi ce fichier, sous Node.

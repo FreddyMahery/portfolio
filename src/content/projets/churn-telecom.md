@@ -11,7 +11,7 @@ titreCarte: "Prévoir le départ des clients d’un opérateur télécom"
 titreNav: "Prévoir le départ des clients d’un opérateur"
 titreOnglet: "Churn d’un opérateur télécom"
 description: "Prévoir le départ des clients d’un opérateur : fuite de données trouvée et corrigée, références simples, seuil choisi hors-pli ; 77 départs repérés sur 95 au test."
-surtitre: "Couche 4 · IA et données"
+surtitre: "Couche IA et données"
 resume: "J’ai repris mon modèle de cours, qui annonçait 0,985 d’AUC : le chiffre venait d’une fuite de données. Évalué proprement, il vaut 0,915 en validation croisée et 0,925 sur le jeu de test. Au seuil retenu, il repère 77 clients partants sur 95, pour 11 fausses alertes."
 phrase: "Un modèle de churn évalué sans fuite : 77 départs repérés sur 95."
 technique: ["Python", "scikit-learn", "XGBoost"]

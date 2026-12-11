@@ -11,7 +11,7 @@ titreCarte: "Réseau de 25 routeurs en OSPF multi-zones"
 titreNav: "Réseau national de 25 routeurs en OSPF"
 titreOnglet: "Réseau OSPF de 25 routeurs"
 description: "Réseau simulé de 25 routeurs Huawei en OSPF multi-zones sous eNSP : six zones, cinq ABR, panne d’une zone diagnostiquée, coupure du cœur contournée sans intervention."
-surtitre: "Couche 2 · Réseaux"
+surtitre: "Couche Réseaux"
 resume: "Sous Huawei eNSP, j’ai conçu et configuré un réseau national simulé de 25 routeurs répartis en 6 zones OSPF autour d’un cœur en anneau à Antananarivo. J’ai diagnostiqué une zone isolée, vérifié voisins, LSDB et tables de routage, puis coupé un lien du cœur : OSPF a recalculé le chemin seul."
 phrase: "Six zones, cinq ABR, et une coupure du cœur contournée sans intervention."
 technique: ["25 routeurs", "6 zones", "42 liens", "Huawei eNSP"]

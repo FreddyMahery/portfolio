@@ -10,7 +10,7 @@ export const fiche = [
   { etiquette: 'Formation', valeur: 'Master 2 MISA (Mathématiques, informatique et statistique appliquées), Université d’Antananarivo, promotion 2026' },
   { etiquette: 'Domaines', valeur: 'Télécoms, réseaux, systèmes, données et IA' },
   // D50 (A40, 5 décembre) : texte validé, sans « niveau déclaré » (pratique courante, aucun certificat n’est cité).
-  { etiquette: 'Langues', valeur: 'Malgache (langue maternelle), français (B2), anglais (B1)' },
+  { etiquette: 'Langues', valeur: 'Malagasy (langue maternelle), français (B2), anglais (B1)' },
   { etiquette: 'Permis de conduire', valeur: 'Catégories A et B' },
   { etiquette: 'Recherche', valeur: `Un stage de fin d’études de 6 mois au minimum, dès ${debutStage}` },
 ];

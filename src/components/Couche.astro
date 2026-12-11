@@ -1,6 +1,7 @@
 ---
 // Carte d’une couche de projet (cahier v3, 7.4) : bande de domaine, titre (lien vers le projet),
-// phrase, ligne technique, badge. Horizontale si son bloc fait au moins 40 rem, empilée en dessous.
+// phrase, ligne technique, badge. Sans numéro affiché (11 décembre 2026) : pas de confusion avec le modèle OSI ;
+// « numero » ne sert plus qu’à l’ordre et au socle (1). Horizontale si son bloc fait au moins 40 rem, empilée en dessous.
 import Badge from './Badge.astro';
 import LienFleche from './LienFleche.astro';
 import { fr } from '../lib/typo.js';
@@ -22,7 +23,7 @@ const { numero, domaine, titre, phrase, technique = [], preuve, href, lien, brou
 <div class="couche-boite">
   <article class:list={['couche', { 'couche--base': numero === 1, 'couche--lien': href }]}>
     <p class="couche__bande">
-      <span class="couche__numero">Couche {numero}{numero === 1 && ' · base'}</span>
+      <span class="couche__numero">{numero === 1 ? 'Socle' : 'Couche'}</span>
       <span class="couche__domaine">{fr(domaine)}</span>
     </p>
     <div class="couche__corps">
