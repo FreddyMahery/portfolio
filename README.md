@@ -1,6 +1,45 @@
 # Portfolio de Freddy MAHERY NOMENA
 
-Site statique (Astro) : télécommunications, réseaux, systèmes et IA.
+**L’informatique et l’IA au service des télécommunications.**
+
+Site personnel statique (Astro) d’un étudiant en Master 2 MISA (Mathématiques, informatique et statistique
+appliquées, Université d’Antananarivo), diplômé en télécommunications (CNTEMAD), qui cherche un stage de fin
+d’études à Madagascar : IA appliquée à la supervision et à l’exploitation des réseaux.
+
+- **Maquette Figma** (pages, système de design, composants) :
+  [figma.com/design/QXVIWQpka4O7y7NyQfJjuq](https://www.figma.com/design/QXVIWQpka4O7y7NyQfJjuq)
+- **Dépôts des projets présentés** :
+
+| Projet | Ce qu’il montre | Dépôt |
+|---|---|---|
+| Réseau national de 25 routeurs en OSPF multi-zones | Huawei eNSP, 6 zones, 5 ABR, panne d’une zone diagnostiquée, coupure du cœur contournée | [huawei-ensp-ospf-labs](https://github.com/FreddyMahery/huawei-ensp-ospf-labs) |
+| Webmail sur une messagerie Postfix et Dovecot | PHP, TLS vérifié, CSP stricte, recette automatisée de 51 contrôles | [web-mail-freddy](https://github.com/FreddyMahery/web-mail-freddy) |
+| Prévoir le départ des clients d’un opérateur | Fuite de données trouvée et corrigée, ROC AUC 0,925 sur le test | [churn-telecom](https://github.com/FreddyMahery/churn-telecom) |
+| Purificateur d’air à cyanobactéries | 2e prix au Science Hack Day Antananarivo 2023 : Arduino, Node.js | [purificateur-air-cyanobacteries](https://github.com/FreddyMahery/purificateur-air-cyanobacteries) |
+
+## Ce que contient le site
+
+| Page | Contenu |
+|---|---|
+| Accueil | Présentation, domaines, projets par couche (réseau, systèmes, IA) et distinction |
+| Projets | Une page par projet : problème, rôle, architecture, démarche, résultats datés, captures, limites |
+| Stage | Le stage recherché, le thème proposé et son déroulé |
+| À propos | Parcours, compétences reliées à leurs preuves, méthode de travail |
+| Contact | Formulaire (Netlify Forms, pièce jointe facultative), adresse e-mail, profils |
+
+Points techniques : aucun JavaScript nécessaire pour lire le site ; thème clair ou sombre ; responsive de
+320 px au grand écran ; accessibilité vérifiée par axe-core ; un badge de preuve n’existe que si sa preuve
+(date, captures, lien) est enregistrée dans le contenu ; budgets de poids par page contrôlés à chaque construction.
+
+## Technologies
+
+| Domaine | Outils |
+|---|---|
+| Site | Astro 7 (site statique), HTML, CSS (variables, requêtes de conteneur), GSAP pour les animations |
+| Contenu | Une collection Astro par projet, schéma contrôlé avec Zod (`src/content.config.ts`) |
+| Qualité | Contrôles maison (`outils/verifier.mjs`), html-validate, Playwright et axe-core (129 tests) |
+| CV | Généré en PDF depuis les mêmes données que le site (`outils/cv.mjs`, Playwright et pdf-lib) |
+| Hébergement prévu | Netlify (en-têtes de sécurité dans `public/_headers`, formulaire Netlify) |
 
 ## Voir le site en local
 
@@ -34,7 +73,7 @@ et c’est voulu.
 La première fois, `npm test` demande un navigateur : `npx playwright install chromium`.
 Si Playwright refuse de démarrer (« Executable doesn't exist ») : la version 1.65.2 attend la version 159 de Chromium ; un poste ou un
 environnement qui n’a qu’une version plus ancienne, sans accès pour télécharger l’autre, peut la désigner avec `CHROMIUM_CHEMIN`
-(chemin de `chrome` ou de `chrome-headless-shell`). Les 137 tests passent avec la version 158. Les deux tests du formulaire
+(chemin de `chrome` ou de `chrome-headless-shell`). Les tests passent avec la version 158. Les deux tests du formulaire
 sont sautés tant que `COURRIEL_CONTACT` est vide : mettre une adresse de test dans `.env`.
 Les tests servent `dist/` avec `outils/serveur.mjs` (pages `.html`, page 404, fichiers compressés comme sur Netlify).
 Le rapport détaillé s’ouvre avec `npx playwright show-report rapport-tests`.
@@ -42,7 +81,7 @@ Le rapport détaillé s’ouvre avec `npx playwright show-report rapport-tests`.
 ## Faire apparaître
 
 - le bouton « CV (PDF) » : déposer `public/cv/CV_Freddy_MAHERY_NOMENA.pdf` ;
-- LinkedIn et GitHub : `publie: true` dans `src/data/site.js` ;
+- LinkedIn : `publie: true` dans `src/data/site.js` (GitHub : déjà publié) ;
 - l’adresse e-mail : variable `COURRIEL_CONTACT` ;
 - un projet : `publie: true` dans son fichier `src/content/projets/…`, une fois les conditions
   de publication du cahier remplies (5.2) ; un badge : son champ `preuve` ;
@@ -57,7 +96,7 @@ Voir [REGLES.md](REGLES.md).
 
 - [x] Étape 1 : structure, variables CSS, en-tête, pied de page, en-têtes des pages
 - [x] Étape 2 : Accueil et À propos
-- [x] Étape 3 : liste des projets et pages projet (en brouillon jusqu’à leur validation)
+- [x] Étape 3 : liste des projets et pages projet (4 projets publiés le 11 décembre 2026, d’après leurs dépôts GitHub)
 - [x] Étape 4 : Stage, Contact, Merci, Mentions légales, 404, Ce portfolio (brouillon)
 - [x] Étape 5 : animations
 - [x] Bouton de thème clair ou sombre (décision D51, 6 décembre 2026)
