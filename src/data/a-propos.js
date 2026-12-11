@@ -77,7 +77,7 @@ export const parcours = [
     repere: '2023-2025',
     titre: 'Administrateur réseau de la promotion MISA 2026',
     lieu: 'Formation MISA, Université d’Antananarivo (L3, puis M1)',
-    detail: 'Dans la promotion MISA 2026, ma responsabilité était celle d’administrateur réseau : à ce titre, j’étais responsable du réseau dans l’enceinte de MISA. La connexion à Internet était lente : les points d’accès, inadaptés au nombre d’étudiants, saturaient, et ils étaient posés au sol. Avec tous les étudiants, nous avons donc réhabilité l’accès à Internet. J’ai dirigé ce chantier : planification, puis répartition des tâches. L’équipe a choisi et acheté de nouveaux points d’accès, puis posé le câblage RJ45. Nous avons fixé trois points d’accès au mur, dans trois des quatre salles, pour limiter les obstacles et les interférences ; nous les avons ensuite configurés. Les points d’accès sont reliés à un commutateur, et un serveur DHCP distribue les adresses. Un premier routeur partage la connexion entre enseignants et étudiants, puis un second la distribue dans les salles. J’ai recommandé un portail captif ; une autre équipe l’a mis en place. J’ai aussi surveillé le réseau et dépanné les coupures chez les enseignants.',
+    detail: 'Responsable du réseau dans l’enceinte de MISA. La connexion était lente, car les points d’accès saturaient. J’ai dirigé leur remplacement avec les étudiants : trois points d’accès fixés au mur, câblage RJ45, DHCP et deux routeurs. J’ai ensuite assuré la surveillance et le dépannage, y compris chez les enseignants.',
   },
   {
     piste: 'universite',
