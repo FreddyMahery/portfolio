@@ -2,10 +2,10 @@
 // Pied de page (cahier v3, 6.4) : compact sur téléphone, trois colonnes à partir de 48 rem.
 // LinkedIn, GitHub, le CV et l’adresse e-mail n’apparaissent que s’ils sont prêts (6.6).
 import Marque from './Marque.astro';
-import { accroche, courriel, cv, menu, nom, profils } from '../data/site.js';
+import { accroche, courriel, cv, menu, nom, profils, whatsapp } from '../data/site.js';
 
 const publies = profils.filter((profil) => profil.publie);
-const trouver = Boolean(courriel) || publies.length > 0 || cv.disponible;
+const trouver = Boolean(courriel) || Boolean(whatsapp) || publies.length > 0 || cv.disponible;
 ---
 
 <footer class="pied">
@@ -32,6 +32,7 @@ const trouver = Boolean(courriel) || publies.length > 0 || cv.disponible;
               <a class="pied__lien lien-long" href={`mailto:${courriel}`}>{courriel}</a>
             </li>
           )}
+          {whatsapp && <li><a class="pied__lien" href={whatsapp.lien} target="_blank" rel="noopener noreferrer">WhatsApp<span class="visuellement-cache"> (nouvel onglet)</span></a></li>}
           {publies.map((profil) => <li><a class="pied__lien" href={profil.href}>{profil.nom}</a></li>)}
           {cv.disponible && <li><a class="pied__lien" href={cv.chemin}>CV (PDF)</a></li>}
         </ul>

@@ -24,6 +24,18 @@ export const courriel = import.meta.env?.COURRIEL_CONTACT ?? process.env.COURRIE
 export const contexte = import.meta.env?.CONTEXT ?? process.env.CONTEXT ?? 'local';
 export const enProduction = contexte === 'production';
 
+// Numéro WhatsApp (demande de Freddy, 11 décembre 2026) : lu dans .env ou dans Netlify, jamais écrit dans le code,
+// au format international, par exemple « +261 34 00 000 00 ». Vide : rien ne s’affiche. Le numéro n’est pas écrit
+// en clair sur les pages (règle AUTO du vérificateur) : seul le lien « Écrire sur WhatsApp » le contient.
+const numeroWhatsapp = (import.meta.env?.WHATSAPP_CONTACT ?? process.env.WHATSAPP_CONTACT ?? '').trim();
+const messageWhatsapp = 'Bonjour Freddy, je vous contacte au sujet d’un stage.';
+export const whatsapp = numeroWhatsapp
+  ? {
+      numero: numeroWhatsapp,
+      lien: `https://wa.me/${numeroWhatsapp.replace(/\D/g, '')}?text=${encodeURIComponent(messageWhatsapp)}`,
+    }
+  : null;
+
 // S09 (AUTO-10) : sans adresse de contact, la construction de production échoue.
 if (enProduction && !courriel) {
   throw new Error('COURRIEL_CONTACT est vide : la construction de production est arrêtée (S09).');
@@ -48,13 +60,20 @@ export const profils = [
     nom: 'LinkedIn',
     texte: 'freddy-mahery-nomena',
     href: 'https://www.linkedin.com/in/freddy-mahery-nomena-a6218a2b3/',
-    publie: false,
+    publie: true,
   },
   {
     nom: 'GitHub',
     texte: 'FreddyMahery',
     href: 'https://github.com/FreddyMahery',
     publie: true,
+  },
+  {
+    // Adresse du profil à donner par Freddy ; publie: true seulement quand le profil est prêt.
+    nom: 'Facebook',
+    texte: '',
+    href: '',
+    publie: false,
   },
 ];
 
@@ -63,4 +82,4 @@ export const profils = [
 // - doubleAuthentification : passer à true seulement quand l’accès à Netlify et à la messagerie
 //   est réellement protégé par une double authentification (SEC-05) ;
 // - gsap : true dès que les animations GSAP sont en place (crédit de licence).
-export const confidentialite = { miseAJour: '2026-12-07', doubleAuthentification: false, gsap: true };
+export const confidentialite = { miseAJour: '2026-12-11', doubleAuthentification: false, gsap: true };

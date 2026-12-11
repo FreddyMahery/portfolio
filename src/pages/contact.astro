@@ -7,7 +7,7 @@
 import Base from '../layouts/Base.astro';
 import TitrePage from '../components/TitrePage.astro';
 import Icone from '../components/Icone.astro';
-import { courriel, cv, debutStage, nom, profils, ville } from '../data/site.js';
+import { courriel, cv, debutStage, nom, profils, ville, whatsapp } from '../data/site.js';
 import { fr } from '../lib/typo.js';
 import '../styles/pages/contact.css';
 
@@ -133,7 +133,7 @@ const formatsPiece = [
             <p class="encart__ville">Basé à {ville}</p>
           </div>
         </div>
-        {(courriel || publies.length > 0 || cv.disponible) && (
+        {(courriel || whatsapp || publies.length > 0 || cv.disponible) && (
           <>
             <h2 class="encart__titre">Autres moyens</h2>
             <ul class="encart__liste">
@@ -148,6 +148,14 @@ const formatsPiece = [
                     <button class="bouton bouton--secondaire copier" type="button" data-adresse={courriel}>Copier l’adresse</button>
                   </span>
                   <span class="copier__etat" id="etat-copie" role="status"></span>
+                </li>
+              )}
+              {whatsapp && (
+                <li>
+                  <span class="encart__etiquette">WhatsApp</span>
+                  <a href={whatsapp.lien} target="_blank" rel="noopener noreferrer">
+                    Écrire sur WhatsApp<span class="visuellement-cache"> (nouvel onglet)</span>
+                  </a>
                 </li>
               )}
               {publies.map((profil) => (

@@ -59,6 +59,7 @@ const coordonnees = [
   telephone && echapper(telephone),
   `<a href="https://${echapper(site)}">${echapper(site)}</a>`,
   '<a href="https://github.com/FreddyMahery">github.com/FreddyMahery</a>',
+  '<a href="https://www.linkedin.com/in/freddy-mahery-nomena-a6218a2b3/">linkedin.com/in/freddy-mahery-nomena</a>',
 ].filter(Boolean);
 
 const police = (fichier) => pathToFileURL(resolve('public/fonts', fichier)).href;
