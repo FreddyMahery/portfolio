@@ -34,7 +34,8 @@ chiffres:
   - { valeur: "0,877", libelle: "PR AUC sur le test, contre 0,14 pour le hasard", source: "reports/results/resume.json" }
   - { valeur: "77 sur 95", libelle: "départs repérés au seuil 0,35", source: "reports/results/04_test_par_seuil.csv" }
   - { valeur: "11", libelle: "fausses alertes sur 572 clients fidèles", source: "reports/results/04_test_par_seuil.csv" }
-  - { valeur: "0,919 et 0,925", libelle: "ROC AUC hors-pli, puis sur le test : le score se confirme sur des clients jamais vus", source: "reports/results/resume.json" }
+  - { valeur: "9", libelle: "pipelines comparés en validation croisée à 5 plis, de la référence simple à XGBoost", source: "reports/results/02_comparaison_modeles_cv.csv" }
+  - { valeur: "667", libelle: "clients de test, mis de côté avant tout et consultés une seule fois", source: "reports/results/resume.json (77 + 11 + 18 + 561)" }
 probleme: "Un opérateur perd des abonnés chaque mois. Repérer à l’avance ceux qui risquent de partir permet de leur proposer une offre avant la résiliation. Difficulté : les départs sont rares (14,5 % des clients). Un modèle qui prédit « personne ne part » aurait 85,5 % d’exactitude, et ne servirait à rien."
 role: "Tout le projet : exploration des données, modèles, évaluation et rapport ; puis, en décembre 2026, la reprise complète : code réorganisé, validation stricte, résultats et figures publiés."
 architecture:
