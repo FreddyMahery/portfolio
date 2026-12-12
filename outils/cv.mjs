@@ -61,7 +61,7 @@ const coordonnees = [
   telephone && echapper(telephone),
   `<a href="https://${echapper(site)}">${echapper(site)}</a>`,
   '<a href="https://github.com/FreddyMahery">github.com/FreddyMahery</a>',
-  '<a href="https://www.linkedin.com/in/freddy-mahery-nomena-a6218a2b3/">linkedin.com/in/freddy-mahery-nomena</a>',
+  '<a href="https://www.linkedin.com/in/freddy-mahery-nomena-a6218a2b3/">linkedin.com/in/freddy-mahery-nomena-a6218a2b3</a>',
 ].filter(Boolean);
 
 const photo = pathToFileURL(resolve('public/img/profil/freddy-avatar-256.jpg')).href;

@@ -17,7 +17,8 @@ export const fiche = [
 
 export const histoire = [
   'J’ai commencé par les télécommunications, à distance, au CNTEMAD. Apprendre avec des supports à distance m’a appris à travailler en autonomie.',
-  'Pour mieux comprendre les bases théoriques, je me suis inscrit en mathématiques à l’Université d’Antananarivo. J’ai ensuite rejoint la formation MISA (Mathématiques, informatique et statistique appliquées), où j’ai étudié l’informatique et la statistique appliquée, puis le machine learning, l’apprentissage profond et les systèmes multi-agents. J’y ai aussi développé des applications complètes : le back-end en PHP, avec des bases relationnelles et non relationnelles (MariaDB, MongoDB), le web en HTML, CSS et JavaScript, et tous mes travaux d’intelligence artificielle en Python. J’ai également installé et configuré des services Linux : messagerie, DNS, annuaire Samba AD.',
+  'Pour mieux comprendre les bases théoriques, je me suis inscrit en mathématiques à l’Université d’Antananarivo. J’ai ensuite rejoint la formation MISA (Mathématiques, informatique et statistique appliquées), où j’ai étudié l’informatique et la statistique appliquée, puis le machine learning, l’apprentissage profond et les systèmes multi-agents.',
+  'À MISA, j’ai aussi développé des applications complètes : le back-end en PHP, avec des bases relationnelles et non relationnelles (MariaDB, MongoDB), l’interface web en HTML, CSS et JavaScript, et tous mes travaux d’intelligence artificielle en Python. J’ai également installé et configuré des services Linux : messagerie, DNS, annuaire Samba AD.',
   'Aujourd’hui, je relie ces deux mondes. Mon domaine reste celui des télécoms : je veux y développer des solutions qui résolvent leurs problèmes grâce à mes connaissances en informatique.',
 ];
 
@@ -27,7 +28,8 @@ export const motivation =
 // Frise à deux pistes, triée par année de début (l’ordre d’affichage sous 64 rem).
 export const parcours = [
   {
-    piste: 'telecoms',
+    // Point de départ commun aux deux pistes (ni CNTEMAD ni université) : pleine largeur, sans étiquette de piste.
+    piste: 'les-deux',
     repere: '2018',
     titre: 'Baccalauréat série C',
     lieu: 'Lycée Andrianampoinimerina, Sabotsy Namehana',
@@ -119,7 +121,7 @@ export const competences = [
   {
     icone: 'ia',
     titre: 'Données et IA',
-    texte: 'Python, scikit-learn, XGBoost ; classes déséquilibrées ; validation sans fuite de données ; PyTorch (cours d’apprentissage profond)',
+    texte: 'Python, scikit-learn, XGBoost ; classes déséquilibrées ; validation sans fuite de données ; PyTorch (cours d’apprentissage profond) ; IA symbolique : contraintes (backtracking, AC-3), bin packing, systèmes multi-agents (MaDKit)',
     preuves: [{ texte: 'Churn télécom', projet: 'churn-telecom' }, autresTravaux],
   },
   {
@@ -130,8 +132,8 @@ export const competences = [
   },
   {
     icone: 'code',
-    titre: 'Développement back-end',
-    texte: 'PHP et Python, mes langages principaux : PHP pour un back-end complet (routes, sessions, authentification, protection CSRF), Python pour l’IA et le traitement des données ; côté web : HTML, CSS, JavaScript (Node.js, Express) ; aussi C++ (Arduino)',
+    titre: 'Développement back-end et web',
+    texte: 'PHP et Python, mes langages principaux : PHP pour un back-end complet (routes, sessions, authentification, protection CSRF) ; Python pour l’IA et le traitement des données ; web : HTML, CSS, JavaScript, Node.js et Express ; C++ (Arduino)',
     preuves: [
       { texte: 'Webmail', projet: 'webmail' },
       { texte: 'Churn télécom', projet: 'churn-telecom' },
@@ -142,18 +144,12 @@ export const competences = [
   {
     icone: 'base',
     titre: 'Bases de données',
-    texte: 'Relationnelles : MariaDB, SQL, SQLite (schémas, index, requêtes) ; non relationnelles : MongoDB, Redis, Cassandra. Utile pour stocker et interroger journaux, mesures et alarmes réseau',
+    texte: 'Relationnelles : MariaDB, SQLite, SQL (schémas, index, requêtes) ; non relationnelles : MongoDB, Redis, Cassandra ; de quoi stocker et interroger journaux, mesures et alarmes d’un réseau',
     preuves: [{ texte: 'Webmail (SQLite)', projet: 'webmail' }, autresTravaux],
-  },
-  {
-    icone: 'graphe',
-    titre: 'Algorithmique et IA symbolique',
-    texte: 'Satisfaction de contraintes (backtracking, AC-3), bin packing, systèmes multi-agents (MaDKit)',
-    preuves: [autresTravaux],
   },
 ];
 
-export const outils = 'Outils : Git, GitHub, LaTeX · Électronique : Arduino, capteurs, liaison série (purificateur d’air) · Permis de conduire A et B';
+export const outils = 'Outils : Git, GitHub, LaTeX · Électronique : Arduino, capteurs, liaison série (purificateur d’air)';
 
 // Comment je mène un projet (D38) : une étape n’apparaît que si l’une de ses preuves est publiée.
 export const methode = [

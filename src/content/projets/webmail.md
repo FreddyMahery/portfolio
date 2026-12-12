@@ -12,7 +12,7 @@ titreNav: "Webmail sur une messagerie Linux"
 titreOnglet: "Webmail sur messagerie Linux"
 description: "Webmail en PHP pour un serveur Postfix et Dovecot : TLS vérifié, CSP stricte, recette automatisée de 51 contrôles sur une messagerie jetable."
 surtitre: "Couche Systèmes et services"
-resume: "Un webmail complet en PHP pour une messagerie Linux : lecture en IMAPS chez Dovecot, envoi en SMTP 587 avec STARTTLS par Postfix, brouillons, pièces jointes, conversations et carnet d’adresses. Une recette automatisée de 51 contrôles le teste à chaque modification contre un vrai Postfix et Dovecot jetables."
+resume: "Un webmail complet en PHP pour une messagerie Linux : lecture en IMAPS chez Dovecot, envoi en SMTP 587 avec STARTTLS par Postfix, brouillons, pièces jointes, conversations et carnet d’adresses. Une recette automatisée de 51 contrôles le teste à chaque modification contre de vrais serveurs Postfix et Dovecot jetables."
 phrase: "Lire et envoyer des courriels via Dovecot et Postfix, avec une recette de 51 contrôles."
 technique: ["PHP 8.2", "Postfix", "Dovecot", "Docker"]
 etiquettes:

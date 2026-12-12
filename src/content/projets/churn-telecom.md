@@ -8,9 +8,9 @@ domaine: "IA et données"
 nomCourt: "Churn télécom"
 titre: "Prévoir le départ des clients d’un opérateur télécom"
 titreCarte: "Prévoir le départ des clients d’un opérateur télécom"
-titreNav: "Prévoir le départ des clients d’un opérateur"
+titreNav: "Prévoir le départ des clients d’un opérateur télécom"
 titreOnglet: "Churn d’un opérateur télécom"
-description: "Prévoir le départ des clients d’un opérateur : fuite de données trouvée et corrigée, références simples, seuil choisi hors-pli ; 77 départs repérés sur 95 au test."
+description: "Prévoir le départ des clients d’un opérateur télécom : fuite de données corrigée, références simples, seuil choisi hors-pli ; 77 départs sur 95 repérés au test."
 surtitre: "Couche IA et données"
 resume: "J’ai repris mon modèle de cours, qui annonçait 0,985 d’AUC : le chiffre venait d’une fuite de données. Évalué proprement, il vaut 0,915 en validation croisée et 0,925 sur le jeu de test. Au seuil retenu, il repère 77 clients partants sur 95, pour 11 fausses alertes."
 phrase: "Un modèle de churn évalué sans fuite : 77 départs repérés sur 95."
@@ -34,7 +34,7 @@ chiffres:
   - { valeur: "77 sur 95", libelle: "départs repérés au seuil 0,35", source: "reports/results/04_test_par_seuil.csv" }
   - { valeur: "11", libelle: "fausses alertes sur 572 clients fidèles", source: "reports/results/04_test_par_seuil.csv" }
   - { valeur: "0,985 → 0,915", libelle: "AUC en validation croisée, avant et après correction de la fuite", source: "reports/results/01_ecart_protocole.csv" }
-probleme: "Un opérateur perd des abonnés chaque mois. Repérer à l’avance ceux qui risquent de partir permet de leur proposer une offre avant la résiliation. Difficulté : les départs sont rares (14 % des clients). Un modèle qui prédit « personne ne part » aurait 85 % d’exactitude, et ne servirait à rien."
+probleme: "Un opérateur perd des abonnés chaque mois. Repérer à l’avance ceux qui risquent de partir permet de leur proposer une offre avant la résiliation. Difficulté : les départs sont rares (14,5 % des clients). Un modèle qui prédit « personne ne part » aurait 85,5 % d’exactitude, et ne servirait à rien."
 role: "Tout le projet : exploration des données, modèles, évaluation, rapport ; puis la reprise de 2026, où j’ai trouvé et corrigé la fuite de données."
 architecture:
   forme: "flux"

@@ -33,7 +33,7 @@ export const friseCourte = [
     repere: 'Spécialisation',
     titre: 'Informatique et statistique appliquée',
     lieu: 'MISA, Université d’Antananarivo',
-    detail: 'Programmation, systèmes, analyse de données.',
+    detail: 'Programmation (PHP, Python), systèmes, bases de données, analyse de données.',
   },
   {
     repere: 'Outils',
