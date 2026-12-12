@@ -59,7 +59,7 @@ captures:
   - { image: "/img/projets/photobioreacteur-tableau-de-bord.webp", largeur: 1200, hauteur: 529, alt: "Tableau de bord web : jauges de température, d’indice de qualité de l’air et de pH, avec un bandeau de mode démonstration.", legende: "Tableau de bord relancé en mode démonstration, valeurs simulées (décembre 2026)." }
 photos:
   - { image: "/img/projets/prix-shd2023.webp", largeur: 1024, hauteur: 683, alt: "Les membres du groupe 06, en tee-shirt du Science Hack Day, tiennent le chèque du 2e prix et leurs attestations.", legende: "Remise du 2e prix au Science Hack Day Antananarivo 2023.", credit: "Photo : Science Hack Day Antananarivo." }
-limites: "Aucune mesure d’efficacité : l’effet de la culture sur l’air n’a pas été prouvé. Le MQ135, non calibré, donne un indice de gaz, pas une mesure du CO₂. pH simulé : la sonde n’a pas pu être intégrée. Ventilation en cycle fixe, sans réglage d’après les mesures. Boucle de lecture bloquante dans le code Arduino."
+limites: "Prototype de concours : l’effet de la culture sur l’air n’a pas été mesuré. Le MQ135, non calibré, donne un indice de gaz, pas une mesure du CO₂. pH simulé, et affiché comme tel : la sonde n’a pas été intégrée dans le temps du concours. Suites possibles : calibrer les capteurs, régler la ventilation d’après les mesures, lire les capteurs sans bloquer la boucle Arduino."
 exploitation: "Capteurs, liaison série, serveur, tableau de bord : c’est la chaîne de toute supervision, en miniature."
 appris:
   - "Relier un système embarqué et une application web, en équipe et en trois jours"

@@ -121,7 +121,7 @@ export const competences = [
   {
     icone: 'ia',
     titre: 'Données et IA',
-    texte: 'Python, scikit-learn, XGBoost ; classes déséquilibrées ; validation sans fuite de données ; PyTorch (cours d’apprentissage profond) ; IA symbolique : contraintes (backtracking, AC-3), bin packing, systèmes multi-agents (MaDKit)',
+    texte: 'Python, scikit-learn, XGBoost ; classes déséquilibrées ; validation croisée stricte ; PyTorch (cours d’apprentissage profond) ; IA symbolique : contraintes (backtracking, AC-3), bin packing, systèmes multi-agents (MaDKit)',
     preuves: [{ texte: 'Churn télécom', projet: 'churn-telecom' }, autresTravaux],
   },
   {
@@ -179,7 +179,7 @@ export const methode = [
     texte: 'Comparer à une référence simple et écrire les tests.',
     preuves: [
       { texte: 'Recette automatisée de 51 contrôles (webmail)', projet: 'webmail' },
-      { texte: 'fuite de données trouvée et corrigée (churn)', projet: 'churn-telecom' },
+      { texte: 'validation croisée stricte et test mis de côté (churn)', projet: 'churn-telecom' },
       { texte: 'tests du site', projet: 'ce-portfolio' },
     ],
   },

@@ -1,5 +1,6 @@
 ---
-# Publié le 11 décembre 2026 : pipeline corrigé, exécuté le 9 décembre 2026 (dépôt churn-telecom).
+# Publié le 11 décembre 2026 : pipeline final, exécuté le 9 décembre 2026 (dépôt churn-telecom).
+# 12 déc. 2026 (demande de Freddy) : décrire l’objectif, la démarche et le résultat, jamais l’histoire d’une erreur à corriger.
 # Seuil retenu : F1 maximal hors-pli (0,35). SMOTE testé, puis écarté. Les règles de coût sont des illustrations.
 ordre: 3
 publie: true
@@ -10,10 +11,10 @@ titre: "Prévoir le départ des clients d’un opérateur télécom"
 titreCarte: "Prévoir le départ des clients d’un opérateur télécom"
 titreNav: "Prévoir le départ des clients d’un opérateur télécom"
 titreOnglet: "Churn d’un opérateur télécom"
-description: "Prévoir le départ des clients d’un opérateur télécom : fuite de données corrigée, références simples, seuil choisi hors-pli ; 77 départs sur 95 repérés au test."
+description: "Prévoir le départ des clients d’un opérateur télécom pour agir avant la résiliation : modèles comparés, validation stricte ; 77 départs sur 95 repérés au test."
 surtitre: "Couche IA et données"
-resume: "J’ai repris mon modèle de cours, qui annonçait 0,985 d’AUC : le chiffre venait d’une fuite de données. Évalué proprement, il vaut 0,915 en validation croisée et 0,925 sur le jeu de test. Au seuil retenu, il repère 77 clients partants sur 95, pour 11 fausses alertes."
-phrase: "Un modèle de churn évalué sans fuite : 77 départs repérés sur 95."
+resume: "Objectif : repérer à l’avance les clients d’un opérateur qui risquent de résilier, pour leur proposer une offre avant leur départ. J’ai comparé plusieurs modèles à des références simples, avec une validation croisée stricte, puis choisi le seuil de décision. Sur 667 clients jamais vus, le modèle retenu (XGBoost) repère 77 départs sur 95, pour 11 fausses alertes."
+phrase: "Repérer à l’avance les clients qui vont résilier : 77 départs sur 95 détectés au test."
 technique: ["Python", "scikit-learn", "XGBoost"]
 etiquettes:
   pilier: "IA et données"
@@ -33,9 +34,9 @@ chiffres:
   - { valeur: "0,877", libelle: "PR AUC sur le test, contre 0,14 pour le hasard", source: "reports/results/resume.json" }
   - { valeur: "77 sur 95", libelle: "départs repérés au seuil 0,35", source: "reports/results/04_test_par_seuil.csv" }
   - { valeur: "11", libelle: "fausses alertes sur 572 clients fidèles", source: "reports/results/04_test_par_seuil.csv" }
-  - { valeur: "0,985 → 0,915", libelle: "AUC en validation croisée, avant et après correction de la fuite", source: "reports/results/01_ecart_protocole.csv" }
+  - { valeur: "0,919 et 0,925", libelle: "ROC AUC hors-pli, puis sur le test : le score se confirme sur des clients jamais vus", source: "reports/results/resume.json" }
 probleme: "Un opérateur perd des abonnés chaque mois. Repérer à l’avance ceux qui risquent de partir permet de leur proposer une offre avant la résiliation. Difficulté : les départs sont rares (14,5 % des clients). Un modèle qui prédit « personne ne part » aurait 85,5 % d’exactitude, et ne servirait à rien."
-role: "Tout le projet : exploration des données, modèles, évaluation, rapport ; puis la reprise de 2026, où j’ai trouvé et corrigé la fuite de données."
+role: "Tout le projet : exploration des données, modèles, évaluation et rapport ; puis, en décembre 2026, la reprise complète : code réorganisé, validation stricte, résultats et figures publiés."
 architecture:
   forme: "flux"
   boites:
@@ -46,10 +47,10 @@ architecture:
     - { titre: "Seuil", detail: "Choisi hors-pli : F1 maximal, 0,35" }
   legende: "Chaque transformation est apprise sur les plis d’apprentissage seulement ; le jeu de test n’est consulté qu’une fois, à la fin."
 demarche:
-  - { titre: "Trouver la fuite", texte: "SMOTE et la normalisation étaient appliqués avant la validation croisée : 0,985 d’AUC, un chiffre faux. Corrigé, 0,915." }
+  - { titre: "Protéger le jeu de test", texte: "667 clients mis de côté avant tout ; normalisation et rééquilibrage appris dans chaque pli de la validation croisée, jamais sur les données d’évaluation." }
   - { titre: "Comparer à des références simples", texte: "Classe majoritaire et régression logistique : 0,500 et 0,805 d’AUC." }
   - { titre: "Tester SMOTE, puis l’écarter", texte: "Il n’apporte rien de mesurable à XGBoost ; le déséquilibre se gère par le seuil." }
-  - { titre: "Coder correctement les variables", texte: "L’État américain du client n’est plus codé comme une échelle de 0 à 50 ; les colonnes de coût, égales à minutes × tarif, sont retirées." }
+  - { titre: "Coder les variables selon leur nature", texte: "L’État américain du client en indicatrices (one-hot), pas en échelle de 0 à 50 ; les colonnes de coût, égales à minutes × tarif, retirées car redondantes." }
   - { titre: "Choisir le seuil hors-pli", texte: "Fixé sur l’apprentissage (F1 maximal), puis appliqué au test." }
   - { titre: "Expliquer sans conclure trop vite", texte: "Importance par permutation : des associations, pas des causes." }
 resultats:
@@ -66,14 +67,14 @@ captures:
   - { image: "/img/projets/churn-seuils.webp", largeur: 1050, hauteur: 630, alt: "Précision, rappel et F1 selon le seuil de décision, calculés hors-pli.", legende: "Précision, rappel et F1 selon le seuil, hors-pli : le F1 culmine à 0,35." }
   - { image: "/img/projets/churn-confusion.webp", largeur: 1200, hauteur: 520, alt: "Matrices de confusion sur le test, au seuil 0,50 et au seuil retenu 0,35.", legende: "Matrices de confusion au seuil 0,50 et au seuil retenu." }
   - { image: "/img/projets/churn-importance.webp", largeur: 1050, hauteur: 675, alt: "Importance des variables par permutation : minutes de journée, appels au service client et forfait international en tête.", legende: "Variables les plus associées au départ : minutes de journée, appels au service client, forfait international." }
-limites: "Un seul jeu de données public, ancien et américain, sans dimension temporelle : différent des données d’un opérateur malgache. 95 partants au test : les intervalles de confiance restent larges. Les seuils de coût sont illustratifs. Les variables importantes montrent des associations, à valider par une expérience avant toute décision."
-exploitation: "La même méthode s’applique à la prédiction de pannes ou d’alarmes dans un réseau : classes rares, seuil choisi selon le coût, validation honnête."
+limites: "Un seul jeu de données public, ancien et américain, sans dimension temporelle : différent des données d’un opérateur à Madagascar. 95 partants au test : les intervalles de confiance restent larges. Les seuils de coût sont illustratifs. Les variables importantes montrent des associations, à valider par une expérience avant toute décision."
+exploitation: "La même méthode s’applique à la prédiction de pannes ou d’alarmes dans un réseau : classes rares, seuil choisi selon le coût, validation stricte."
 appris:
-  - "Un score trop beau se vérifie : 0,985 cachait une fuite de données"
+  - "Un score ne vaut que par le protocole qui le mesure"
   - "Les classes rares exigent d’autres mesures que l’exactitude"
   - "Une corrélation n’est pas une cause"
 liens:
   - { texte: "Dépôt GitHub : code, résultats et figures", href: "https://github.com/FreddyMahery/churn-telecom", public: true }
-  - { texte: "Notebook du pipeline corrigé", href: "https://github.com/FreddyMahery/churn-telecom/blob/main/notebooks/02_pipeline_corrige.ipynb", public: true }
+  - { texte: "Notebook commenté du pipeline final", href: "https://github.com/FreddyMahery/churn-telecom/blob/main/notebooks/02_pipeline_corrige.ipynb", public: true }
   - { texte: "Source des données (Kaggle)", href: "https://www.kaggle.com/datasets/mnassrib/telecom-churn-datasets", public: true }
 ---

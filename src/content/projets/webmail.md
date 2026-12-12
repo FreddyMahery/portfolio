@@ -64,7 +64,7 @@ captures:
   - { image: "/img/projets/webmail-lecture.webp", largeur: 1200, hauteur: 750, alt: "Webmail en trois colonnes : dossiers, liste des messages et lecture d’un message avec pièce jointe.", legende: "Lecture d’un message, compte de démonstration (9 décembre 2026)." }
   - { image: "/img/projets/webmail-conversations.webp", largeur: 1200, hauteur: 750, alt: "Liste de messages regroupés en conversations, avec un fil déplié à la lecture.", legende: "Conversations groupées et fil dépliable (version 1.3)." }
   - { image: "/img/projets/webmail-mobile.webp", largeur: 1200, hauteur: 610, alt: "Quatre écrans de téléphone : liste, menu des dossiers, lecture et paramètres.", legende: "Sur téléphone : liste, dossiers, lecture et paramètres." }
-limites: "Testé contre une messagerie jetable et le serveur du laboratoire, pas en production. Pas de double authentification. L’extension IMAP de PHP, retirée du cœur de PHP 8.4, devra être remplacée. Conversations regroupées par le webmail, pas encore par le serveur IMAP."
+limites: "Testé contre une messagerie jetable et le serveur du laboratoire, pas en production. Suites prévues : double authentification, remplacement de l’extension IMAP de PHP (retirée du cœur de PHP 8.4), regroupement des conversations par le serveur IMAP."
 exploitation: "Une messagerie se supervise : journaux de Postfix et de Dovecot, files d’attente, échecs d’authentification. Ce sont des signaux qu’un modèle peut apprendre à surveiller."
 appris:
   - "Faire dialoguer une application avec des services système (IMAP, SMTP, TLS)"

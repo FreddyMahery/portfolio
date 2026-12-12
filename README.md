@@ -12,9 +12,9 @@ d’études à Madagascar : IA appliquée à la supervision et à l’exploitati
 
 | Projet | Ce qu’il montre | Dépôt |
 |---|---|---|
-| Réseau national de 25 routeurs en OSPF multi-zones | Huawei eNSP, 6 zones, 5 ABR, panne d’une zone diagnostiquée, coupure du cœur contournée | [huawei-ensp-ospf-labs](https://github.com/FreddyMahery/huawei-ensp-ospf-labs) |
+| Réseau national de 25 routeurs en OSPF multi-zones | Huawei eNSP, 6 zones, 5 ABR, connectivité vérifiée, coupure du cœur contournée sans intervention | [huawei-ensp-ospf-labs](https://github.com/FreddyMahery/huawei-ensp-ospf-labs) |
 | Webmail sur une messagerie Postfix et Dovecot | PHP, TLS vérifié, CSP stricte, recette automatisée de 51 contrôles | [web-mail-freddy](https://github.com/FreddyMahery/web-mail-freddy) |
-| Prévoir le départ des clients d’un opérateur | Fuite de données trouvée et corrigée, ROC AUC 0,925 sur le test | [churn-telecom](https://github.com/FreddyMahery/churn-telecom) |
+| Prévoir le départ des clients d’un opérateur télécom | Modèles comparés en validation croisée stricte ; 77 départs sur 95 repérés au test, ROC AUC 0,925 | [churn-telecom](https://github.com/FreddyMahery/churn-telecom) |
 | Purificateur d’air à cyanobactéries | 2e prix au Science Hack Day Antananarivo 2023 : Arduino, Node.js | [purificateur-air-cyanobacteries](https://github.com/FreddyMahery/purificateur-air-cyanobacteries) |
 
 ## Ce que contient le site

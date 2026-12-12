@@ -10,9 +10,9 @@ titre: "Réseau national de 25 routeurs en OSPF multi-zones"
 titreCarte: "Réseau de 25 routeurs en OSPF multi-zones"
 titreNav: "Réseau national de 25 routeurs en OSPF"
 titreOnglet: "Réseau OSPF de 25 routeurs"
-description: "Réseau simulé (eNSP) de 25 routeurs Huawei en OSPF multi-zones : six zones, cinq ABR, panne diagnostiquée, coupure du cœur contournée sans intervention."
+description: "Réseau simulé (eNSP) de 25 routeurs Huawei en OSPF multi-zones : six zones, cinq ABR, connectivité vérifiée, coupure du cœur contournée sans intervention."
 surtitre: "Couche Réseaux"
-resume: "Sous Huawei eNSP, j’ai conçu et configuré un réseau national simulé de 25 routeurs répartis en 6 zones OSPF autour d’un cœur en anneau à Antananarivo. J’ai diagnostiqué une zone isolée, vérifié voisins, LSDB et tables de routage, puis coupé un lien du cœur : OSPF a recalculé le chemin seul."
+resume: "Sous Huawei eNSP, j’ai conçu et configuré un réseau national simulé de 25 routeurs répartis en 6 zones OSPF autour d’un cœur en anneau à Antananarivo. J’ai vérifié voisins, LSDB et tables de routage, puis coupé un lien du cœur : OSPF a recalculé le chemin seul."
 phrase: "Six zones, cinq ABR, et une coupure du cœur contournée sans intervention."
 technique: ["25 routeurs", "6 zones", "42 liens", "Huawei eNSP"]
 etiquettes:
@@ -36,7 +36,7 @@ chiffres:
   - { valeur: "42", libelle: "liens", source: "Madagascar.topo" }
   - { valeur: "66", libelle: "déclarations OSPF au lieu de 834 routes statiques", source: "README du projet 2, section 2" }
 probleme: "Relier six régions de Madagascar par un réseau routé qui reste maintenable et résilient. En routage statique, il aurait fallu écrire 834 routes, et aucune ne se serait adaptée seule à une panne distante. Objectif : un routage OSPF hiérarchique où chaque routeur ne déclare que ses réseaux directement connectés, où une panne reste contenue dans sa zone et où un lien coupé dans le cœur est contourné automatiquement."
-role: "Projet individuel : topologie, plan d’adressage, configuration des 25 routeurs en VRP, diagnostic de la zone isolée, tests de connectivité et de panne, documentation du dépôt."
+role: "Projet individuel : topologie, plan d’adressage, configuration des 25 routeurs en VRP, mise en service des ABR, tests de connectivité et de panne, documentation du dépôt."
 architecture:
   forme: "ospf"
   zones:
@@ -52,13 +52,13 @@ demarche:
   - { titre: "Le statique ne passe pas à l’échelle", texte: "36 réseaux et 25 routeurs : 834 routes à écrire à la main. Version abandonnée." }
   - { titre: "Plan d’adressage par zone", texte: "Un bloc par région, des Router ID qui suivent la même logique." }
   - { titre: "OSPF multi-zones", texte: "Zone 0 pour le cœur, une zone par région, un ABR par région : 66 déclarations network au total." }
-  - { titre: "Diagnostic d’une zone isolée", texte: "R17 n’avait pas OSPF dans sa configuration enregistrée : la zone 4 était coupée du pays. Corrigé, puis vérifié." }
+  - { titre: "Raccorder la dernière zone", texte: "R17, l’ABR de Fianarantsoa configuré en dernier, relie la zone 4 à la zone 0 : trois voisins Full et un ping de bout en bout à travers 9 routeurs." }
   - { titre: "Tests de panne", texte: "Lien R21-R25 coupé, nouveau chemin constaté au tracert, puis lien rétabli." }
 resultats:
   legende: "Vérifications sous eNSP (captures du dépôt, 8 décembre 2026)"
   colonnes: ["Vérification", "Commande", "Résultat"]
   lignes:
-    - ["ABR de la zone 4 réparé", "display ospf peer brief (R17)", "3 voisins Full : R24 en zone 0, R18 et R19 en zone 4"]
+    - ["ABR de la zone 4 (R17)", "display ospf peer brief (R17)", "3 voisins Full : R24 en zone 0, R18 et R19 en zone 4"]
     - ["ABR vus du cœur", "display ospf abr-asbr (R21)", "Les 5 ABR présents"]
     - ["Table de routage de R1", "display ip routing-table protocol ospf", "33 destinations, 64 routes ; ECMP par R2 et R3"]
     - ["LSDB de R1", "display ospf lsdb", "Zone 1 seule : 4 LSA de type 1, 4 de type 2, 31 de type 3 venues de l’ABR R4"]
@@ -70,12 +70,12 @@ captures:
   - { image: "/img/projets/ospf-voisins-r17.webp", largeur: 1003, hauteur: 450, alt: "Console de R17 : trois voisins OSPF à l’état Full, un en zone 0 et deux en zone 4.", legende: "R17 après correction : trois voisins Full, dans deux zones." }
   - { image: "/img/projets/ospf-convergence-r21.webp", largeur: 1003, hauteur: 687, alt: "Console de R21 : deux voisins restants et route vers 1.3.1.0 par 1.1.5.2 avec un coût de 7.", legende: "Après la coupure R21-R25 : la route passe par R23, coût 7 au lieu de 4." }
   - { image: "/img/projets/ospf-tracert-apres.webp", largeur: 1003, hauteur: 718, alt: "Tracert de R1 vers PC2 : dix sauts, en passant par R23, R24 et R22.", legende: "Chemin de secours : le trafic fait le tour de l’anneau par l’autre côté." }
-limites: "Réseau simulé, sans trafic réel. Chaque région n’a qu’un ABR : sa panne isolerait la région (non testé). Coût OSPF de 1 sur tous les liens (référence 100 Mbit/s) : les liens Gigabit ne sont pas préférés. Ni authentification OSPF, ni résumé de routes sur les ABR, ni interfaces passives vers les LAN. Adresses du laboratoire en 1.0.0.0/8, une plage publique : une plage privée serait de rigueur en production."
+limites: "Réseau simulé, sans trafic réel, avec un seul ABR par région. Pour un réseau de production : un second ABR par région, des coûts OSPF adaptés aux liens Gigabit (référence au-delà de 100 Mbit/s), l’authentification OSPF, le résumé de routes sur les ABR, des interfaces passives vers les LAN et une plage d’adresses privée (le laboratoire utilise 1.0.0.0/8)."
 exploitation: "Voisins OSPF, LSDB, tables de routage et événements de panne sont exactement ce qu’un outil de supervision doit suivre. Ce lab rejouable sert de banc d’essai pour collecter ces données et détecter des pannes automatiquement."
 appris:
   - "Organiser un grand réseau en zones, et lire ce qu’un ABR annonce"
   - "Un plan d’adressage lisible facilite le dépannage"
-  - "Vérifier la configuration enregistrée, pas seulement le schéma"
+  - "Vérifier chaque routeur sur sa console, pas seulement sur le schéma"
 liens:
   - { texte: "Dépôt GitHub : configurations, lab eNSP et captures", href: "https://github.com/FreddyMahery/huawei-ensp-ospf-labs", public: true }
   - { texte: "Projet 2 : vérifications et analyse détaillées", href: "https://github.com/FreddyMahery/huawei-ensp-ospf-labs/blob/main/projets/02-madagascar-ospf-multiarea/README.md", public: true }

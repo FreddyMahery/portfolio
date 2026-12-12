@@ -52,5 +52,5 @@ resultats:
   note: "Lighthouse varie d’un point selon la machine : les scores sont mesurés sur un poste partagé."
 liens:
   - { texte: "Code source du site (GitHub)", href: "https://github.com/FreddyMahery/portfolio", public: true }
-limites: "Site conçu avec l’aide d’une IA : ma part est le pilotage, les choix et la vérification. Pas de mesure d’audience : je ne sais pas combien de personnes le visitent."
+limites: "Site conçu avec l’aide d’une IA : ma part est le pilotage, les choix et la vérification. Pas de mesure d’audience, par choix : le site ne dépose aucun traceur."
 ---

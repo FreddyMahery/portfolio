@@ -38,16 +38,16 @@ const lignesFormation = [...groupe('En cours'), ...groupe('Diplômes'), ...group
 const experience = groupe('Expérience');
 
 const projets = [
-  ['Réseau de 25 routeurs en OSPF multi-zones', 'Huawei eNSP : 25 routeurs, 6 zones, 5 ABR ; zone isolée réparée, coupure du cœur contournée seule.'],
+  ['Réseau de 25 routeurs en OSPF multi-zones', 'Huawei eNSP : 25 routeurs, 6 zones, 5 ABR ; voisinages et routes vérifiés, coupure du cœur contournée automatiquement.'],
   ['Webmail sur une messagerie Postfix et Dovecot', 'PHP (Twig), IMAPS et SMTP 587 avec STARTTLS, TLS vérifié, CSP stricte ; recette automatisée de 51 contrôles et 114 tests unitaires en intégration continue.'],
-  ['Prévoir le départ des clients d’un opérateur télécom', 'Python, scikit-learn, XGBoost : fuite de données trouvée et corrigée (AUC 0,985 → 0,915 en validation croisée) ; 0,925 sur le test, 77 départs repérés sur 95 au seuil retenu.'],
+  ['Prévoir le départ des clients d’un opérateur télécom', 'Python, scikit-learn, XGBoost : repérer à l’avance les clients qui vont résilier ; modèles comparés à des références simples, validation croisée stricte ; 77 départs repérés sur 95 au test (AUC 0,925).'],
   ['Purificateur d’air à cyanobactéries · 2e prix, Science Hack Day Antananarivo 2023', 'En équipe de 4 : maquette, capteurs, Arduino, serveur Node.js et tableau de bord web, réalisés par moi.'],
 ];
 
 const competences = [
   ['Réseaux', 'Adressage IP, routage statique, OSPF multi-zones (eNSP), Wi-Fi, DHCP, RJ45'],
   ['Systèmes', 'Linux, Apache, Dovecot, Postfix, BIND9, PAM, TLS, Samba AD, Docker'],
-  ['Données et IA', 'Python, scikit-learn, XGBoost, PyTorch ; classes déséquilibrées, validation sans fuite'],
+  ['Données et IA', 'Python, scikit-learn, XGBoost, PyTorch ; classes déséquilibrées, validation croisée stricte'],
   ['Développement', 'PHP (back-end complet), Python (IA, données) ; HTML, CSS, JavaScript, Node.js, C++'],
   ['Bases de données', 'MariaDB, SQL, SQLite ; MongoDB, Redis, Cassandra'],
   ['Outils', 'Git, GitHub, LaTeX'],
