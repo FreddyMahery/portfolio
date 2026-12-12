@@ -48,7 +48,7 @@ const competences = [
   ['Réseaux', 'Adressage IP, routage statique, OSPF multi-zones (eNSP), Wi-Fi, DHCP, RJ45'],
   ['Systèmes', 'Linux, Apache, Dovecot, Postfix, BIND9, PAM, TLS, Docker'],
   ['Données et IA', 'Python, scikit-learn, XGBoost, PyTorch ; classes déséquilibrées, validation sans fuite'],
-  ['Développement', 'PHP, JavaScript, Node.js, C++ (Arduino)'],
+  ['Développement', 'PHP et Python (langages principaux, back-end) ; JavaScript, Node.js, C++'],
   ['Outils', 'Git, GitHub, LaTeX'],
   ['Permis', 'Permis de conduire, catégories A et B'],
 ];

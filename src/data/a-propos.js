@@ -8,7 +8,7 @@ import { debutStage } from './site.js';
 export const fiche = [
   { etiquette: 'Basé à', valeur: 'Antananarivo, Madagascar' },
   { etiquette: 'Formation', valeur: 'Master 2 MISA (Mathématiques, informatique et statistique appliquées), Université d’Antananarivo, promotion 2026' },
-  { etiquette: 'Domaines', valeur: 'Télécoms, réseaux, systèmes, données et IA' },
+  { etiquette: 'Domaines', valeur: 'Télécoms, réseaux, systèmes, développement back-end, données et IA' },
   // D50 (A40, 5 décembre) : texte validé, sans « niveau déclaré » (pratique courante, aucun certificat n’est cité).
   { etiquette: 'Langues', valeur: 'Malagasy (langue maternelle), français (B2), anglais (B1)' },
   { etiquette: 'Permis de conduire', valeur: 'Catégories A et B' },
@@ -17,7 +17,7 @@ export const fiche = [
 
 export const histoire = [
   'J’ai commencé par les télécommunications, à distance, au CNTEMAD. Apprendre avec des supports à distance m’a appris à travailler en autonomie.',
-  'Pour mieux comprendre les bases théoriques, je me suis inscrit en mathématiques à l’Université d’Antananarivo. J’ai ensuite rejoint la formation MISA (Mathématiques, informatique et statistique appliquées), où j’ai étudié l’informatique et la statistique appliquée, puis le machine learning, l’apprentissage profond et les systèmes multi-agents.',
+  'Pour mieux comprendre les bases théoriques, je me suis inscrit en mathématiques à l’Université d’Antananarivo. J’ai ensuite rejoint la formation MISA (Mathématiques, informatique et statistique appliquées), où j’ai étudié l’informatique et la statistique appliquée, puis le machine learning, l’apprentissage profond et les systèmes multi-agents. J’y ai aussi développé côté serveur : en PHP pour le back-end des applications web, en Python pour tous mes travaux d’intelligence artificielle.',
   'Aujourd’hui, je relie ces deux mondes. Mon domaine reste celui des télécoms : je veux y développer des solutions qui résolvent leurs problèmes grâce à mes connaissances en informatique.',
 ];
 
@@ -84,7 +84,7 @@ export const parcours = [
     repere: '2024-2026',
     titre: 'Master MISA (M1, puis M2)',
     lieu: 'Mathématiques, informatique et statistique appliquées · Université d’Antananarivo',
-    detail: 'Algorithmique, systèmes multi-agents, machine learning, apprentissage profond. Cours terminés.',
+    detail: 'Algorithmique, systèmes multi-agents, machine learning, apprentissage profond ; développement back-end en PHP, IA en Python. Cours terminés.',
   },
   {
     piste: 'les-deux',
@@ -130,10 +130,11 @@ export const competences = [
   },
   {
     icone: 'code',
-    titre: 'Développement',
-    texte: 'PHP, JavaScript, Node.js, C++ (Arduino)',
+    titre: 'Développement back-end',
+    texte: 'PHP et Python, mes langages principaux : back-end d’applications web en PHP, traitement de données et IA en Python ; aussi JavaScript, Node.js, C++ (Arduino)',
     preuves: [
       { texte: 'Webmail', projet: 'webmail' },
+      { texte: 'Churn télécom', projet: 'churn-telecom' },
       { texte: 'Purificateur d’air', projet: 'photobioreacteur' },
       autresTravaux,
     ],

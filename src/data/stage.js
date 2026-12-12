@@ -49,6 +49,7 @@ export const apports = [
     texte: 'Routage statique et OSPF, adressage IP, simulation sous Huawei eNSP ; administration réseau et étude de la téléphonie sur IP pendant mon stage à la Télévision Malagasy (ORTM, 2021) ; administrateur réseau de la promotion MISA 2026 (2023-2025) : réhabilitation de l’accès à Internet dans trois salles, surveillance et dépannage',
   },
   { nom: 'Systèmes', texte: 'Services Linux : Apache, messagerie Dovecot et Postfix, DNS BIND9' },
+  { nom: 'Développement', texte: 'Back-end en PHP et en Python, mes langages principaux ; Python pour l’IA et le traitement des données' },
   { nom: 'Données et IA', texte: 'Préparation des données, modèles de classification, évaluation honnête' },
   { nom: 'Méthode', texte: 'Références simples, validation, limites écrites' },
   { nom: 'Documentation', texte: 'Rapports, README, schémas d’architecture' },
