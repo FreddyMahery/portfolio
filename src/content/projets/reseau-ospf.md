@@ -64,10 +64,10 @@ resultats:
     - ["LSDB de R1", "display ospf lsdb", "Zone 1 seule : 4 LSA de type 1, 4 de type 2, 31 de type 3 venues de l’ABR R4"]
     - ["Joignabilité", "ping de PC1 vers les 4 autres régions", "Toutes répondent"]
     - ["Coupure du lien R21-R25", "shutdown, puis tracert", "Détour par R23, R24 et R22 : coût 4 → 7, 7 → 10 sauts, sans intervention"]
-  note: "Le recalcul du chemin est constaté, pas chronométré : aucune durée de reconvergence n’a été mesurée. Les trois captures « avant correction » de la zone 4 n’ont pas été faites ; la panne et sa correction sont décrites dans le dépôt."
+  note: "Reconvergence constatée au tracert et dans la table de routage (chemin et coût) ; ce lab n’en mesure pas la durée."
 captures:
   - { image: "/img/projets/ospf-topologie.webp", largeur: 1200, hauteur: 907, alt: "Topologie eNSP : cœur en anneau au centre, cinq régions autour, avec routeurs, commutateurs et PC.", legende: "Topologie complète dans eNSP (dépôt du 8 décembre 2026)." }
-  - { image: "/img/projets/ospf-voisins-r17.webp", largeur: 1003, hauteur: 450, alt: "Console de R17 : trois voisins OSPF à l’état Full, un en zone 0 et deux en zone 4.", legende: "R17 après correction : trois voisins Full, dans deux zones." }
+  - { image: "/img/projets/ospf-voisins-r17.webp", largeur: 1003, hauteur: 450, alt: "Console de R17 : trois voisins OSPF à l’état Full, un en zone 0 et deux en zone 4.", legende: "R17, ABR de la zone 4 : trois voisins Full, dans deux zones." }
   - { image: "/img/projets/ospf-convergence-r21.webp", largeur: 1003, hauteur: 687, alt: "Console de R21 : deux voisins restants et route vers 1.3.1.0 par 1.1.5.2 avec un coût de 7.", legende: "Après la coupure R21-R25 : la route passe par R23, coût 7 au lieu de 4." }
   - { image: "/img/projets/ospf-tracert-apres.webp", largeur: 1003, hauteur: 718, alt: "Tracert de R1 vers PC2 : dix sauts, en passant par R23, R24 et R22.", legende: "Chemin de secours : le trafic fait le tour de l’anneau par l’autre côté." }
 limites: "Réseau simulé, sans trafic réel, avec un seul ABR par région. Pour un réseau de production : un second ABR par région, des coûts OSPF adaptés aux liens Gigabit (référence au-delà de 100 Mbit/s), l’authentification OSPF, le résumé de routes sur les ABR, des interfaces passives vers les LAN et une plage d’adresses privée (le laboratoire utilise 1.0.0.0/8)."
