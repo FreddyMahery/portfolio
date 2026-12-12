@@ -62,6 +62,8 @@ const coordonnees = [
   '<a href="https://www.linkedin.com/in/freddy-mahery-nomena-a6218a2b3/">linkedin.com/in/freddy-mahery-nomena</a>',
 ].filter(Boolean);
 
+const photo = pathToFileURL(resolve('public/img/profil/freddy-avatar-256.jpg')).href;
+
 const police = (fichier) => pathToFileURL(resolve('public/fonts', fichier)).href;
 
 const html = `<!DOCTYPE html>
@@ -74,12 +76,14 @@ const html = `<!DOCTYPE html>
   * { box-sizing: border-box; }
   body { margin: 0; font: 400 9.6pt/1.42 "Inter", sans-serif; color: #1b1b2f; }
   a { color: #4338ca; text-decoration: none; }
-  header { display: flex; justify-content: space-between; align-items: flex-end; gap: 8mm; padding-bottom: 3.5mm; border-bottom: 1.2pt solid #4338ca; }
-  h1 { margin: 0; font-size: 21pt; line-height: 1.1; letter-spacing: -0.01em; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; gap: 6mm; padding-bottom: 2.5mm; border-bottom: 1.2pt solid #4338ca; }
+  .identite { display: flex; align-items: center; gap: 4.5mm; }
+  .photo { flex: none; width: 17mm; height: 17mm; border-radius: 50%; border: 1pt solid #4338ca; object-fit: cover; }
+  h1 { margin: 0; white-space: nowrap; font-size: 21pt; line-height: 1.1; letter-spacing: -0.01em; }
   .titre { margin: 1.5mm 0 0; font-size: 10.5pt; color: #4b4b66; }
   .coordonnees { flex: none; margin: 0; padding: 0; list-style: none; text-align: right; font-size: 8.8pt; color: #4b4b66; }
   .coordonnees li { white-space: nowrap; }
-  .objectif { margin: 3.5mm 0 0; padding: 2.5mm 3.5mm; border-left: 2.5pt solid #4338ca; background: #f3f3fb; }
+  .objectif { margin: 3mm 0 0; padding: 2mm 3.5mm; border-left: 2.5pt solid #4338ca; background: #f3f3fb; }
   h2 { margin: 3.8mm 0 1.5mm; font: 400 8.2pt/1.3 "JetBrains Mono", monospace; letter-spacing: 0.08em; text-transform: uppercase; color: #4338ca; }
   .ligne { display: grid; grid-template-columns: 27mm 1fr; column-gap: 4mm; margin-bottom: 1.1mm; break-inside: avoid; }
   .date { font: 400 8.2pt/1.5 "JetBrains Mono", monospace; color: #4b4b66; }
@@ -90,11 +94,11 @@ const html = `<!DOCTYPE html>
   .competences dt { font-weight: 700; }
   .competences dd { margin: 0; }
   .langues { margin: 0; }
-  footer { margin-top: 4mm; padding-top: 2mm; border-top: 0.6pt solid #c9c9e0; font-size: 7.8pt; color: #4b4b66; display: flex; justify-content: space-between; }
+  footer { margin-top: 3mm; padding-top: 1.5mm; border-top: 0.6pt solid #c9c9e0; font-size: 7.8pt; color: #4b4b66; display: flex; justify-content: space-between; }
 </style></head>
 <body>
 <header>
-  <div><h1>${nom}</h1><p class="titre">${fr('Étudiant en Master 2 MISA (Mathématiques, informatique et statistique appliquées) · Télécoms, réseaux et IA')}</p></div>
+  <div class="identite"><img class="photo" src="${photo}" alt="Portrait de ${nom}"><div><h1>${nom}</h1><p class="titre">${fr('Étudiant en Master 2 MISA (Mathématiques, informatique et statistique appliquées) · Télécoms, réseaux et IA')}</p></div></div>
   <ul class="coordonnees">${coordonnees.map((c) => `<li>${c}</li>`).join('')}</ul>
 </header>
 <p class="objectif"><strong>${fr('Recherche un stage de fin d’études')}</strong>${fr(` de 6 mois au minimum, dès ${debutStage}, à Antananarivo : IA appliquée à la supervision et à l’exploitation des réseaux.`)}</p>
@@ -140,7 +144,7 @@ await page.evaluate(() => document.fonts.ready);
 const brut = await page.pdf({ format: 'A4', printBackground: true, preferCSSPageSize: true });
 const pages = await page.evaluate(() => Math.ceil(document.documentElement.scrollHeight / ((297 - 26) * 96 / 25.4)));
 await navigateur.close();
-rmSync(source);
+if (!process.argv.includes('--garder-html')) rmSync(source);
 
 // Métadonnées propres (CV-03) : titre et auteur ; aucune trace de l’outil.
 const pdf = await PDFDocument.load(brut);
