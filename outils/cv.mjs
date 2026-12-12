@@ -20,7 +20,7 @@ const courriel = process.env.COURRIEL_CONTACT ?? '';
 const telephone = complet ? process.env.TELEPHONE_CV ?? '' : '';
 if (complet && !telephone) throw new Error('Version complète : définir TELEPHONE_CV (le numéro n’est jamais écrit dans le code).');
 const site = process.env.ADRESSE_SITE ?? 'freddy-mahery-nomena.netlify.app'; // D47, à confirmer
-const miseAJour = '11 décembre 2026';
+const miseAJour = '12 décembre 2026';
 const nom = 'Freddy MAHERY NOMENA';
 
 const echapper = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -46,10 +46,12 @@ const projets = [
 
 const competences = [
   ['Réseaux', 'Adressage IP, routage statique, OSPF multi-zones (eNSP), Wi-Fi, DHCP, RJ45'],
-  ['Systèmes', 'Linux, Apache, Dovecot, Postfix, BIND9, PAM, TLS, Docker'],
+  ['Systèmes', 'Linux, Apache, Dovecot, Postfix, BIND9, PAM, TLS, Samba AD, Docker'],
   ['Données et IA', 'Python, scikit-learn, XGBoost, PyTorch ; classes déséquilibrées, validation sans fuite'],
-  ['Développement', 'PHP et Python (langages principaux, back-end) ; JavaScript, Node.js, C++'],
+  ['Développement', 'PHP (back-end complet), Python (IA, données) ; HTML, CSS, JavaScript, Node.js, C++'],
+  ['Bases de données', 'MariaDB, SQL, SQLite ; MongoDB, Redis, Cassandra'],
   ['Outils', 'Git, GitHub, LaTeX'],
+  ['Langues', 'Malagasy (langue maternelle), français (B2), anglais (B1)'],
   ['Permis', 'Permis de conduire, catégories A et B'],
 ];
 
@@ -90,8 +92,8 @@ const html = `<!DOCTYPE html>
   .intitule { font-weight: 700; }
   .lieu, .detail { color: #4b4b66; }
   .projet { margin-bottom: 1.6mm; break-inside: avoid; }
-  .competences { display: grid; grid-template-columns: 27mm 1fr; column-gap: 4mm; row-gap: 0.8mm; margin: 0; }
-  .competences dt { font-weight: 700; }
+  .competences { display: grid; grid-template-columns: max-content 1fr; column-gap: 4mm; row-gap: 0.8mm; margin: 0; }
+  .competences dt { font-weight: 700; white-space: nowrap; }
   .competences dd { margin: 0; }
   .langues { margin: 0; }
   footer { margin-top: 3mm; padding-top: 1.5mm; border-top: 0.6pt solid #c9c9e0; font-size: 7.8pt; color: #4b4b66; display: flex; justify-content: space-between; }
@@ -120,11 +122,8 @@ ${experience
 <h2>Projets</h2>
 ${projets.map(([titre, texte]) => `<div class="projet"><span class="intitule">${fr(titre)}</span><br><span class="detail">${fr(texte)}</span></div>`).join('')}
 
-<h2>Compétences</h2>
+<h2>Compétences et langues</h2>
 <dl class="competences">${competences.map(([titre, texte]) => `<dt>${fr(titre)}</dt><dd>${fr(texte)}</dd>`).join('')}</dl>
-
-<h2>Langues</h2>
-<p class="langues">${fr('Malagasy (langue maternelle), français (B2), anglais (B1)')}</p>
 
 <footer><span>${fr(`Mis à jour le ${miseAJour}`)}</span><span>${fr('Copies des diplômes et attestations sur demande')}</span></footer>
 </body></html>`;

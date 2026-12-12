@@ -1,7 +1,7 @@
 // Textes de la page À propos (cahier v3, 7.2, textes validés ; allègement D49).
 // Une information qui attend une réponse de Freddy n’est pas écrite ici (règle 4.1) :
-// bac A2 (A25), années à l’IT Club (A33), statut du M1 (A18), année TECHLAB-ODOO (A32),
-// Java, MariaDB et MongoDB (C05).
+// bac A2 (A25), années à l’IT Club (A33), statut du M1 (A18), année TECHLAB-ODOO (A32), Java.
+// C05 tranché le 12 déc. 2026 : PHP (back-end) et Python (IA) langages principaux ; MariaDB, MongoDB, Redis, Cassandra dans les dépôts privés.
 import { debutStage } from './site.js';
 
 
@@ -17,7 +17,7 @@ export const fiche = [
 
 export const histoire = [
   'J’ai commencé par les télécommunications, à distance, au CNTEMAD. Apprendre avec des supports à distance m’a appris à travailler en autonomie.',
-  'Pour mieux comprendre les bases théoriques, je me suis inscrit en mathématiques à l’Université d’Antananarivo. J’ai ensuite rejoint la formation MISA (Mathématiques, informatique et statistique appliquées), où j’ai étudié l’informatique et la statistique appliquée, puis le machine learning, l’apprentissage profond et les systèmes multi-agents. J’y ai aussi développé côté serveur : en PHP pour le back-end des applications web, en Python pour tous mes travaux d’intelligence artificielle.',
+  'Pour mieux comprendre les bases théoriques, je me suis inscrit en mathématiques à l’Université d’Antananarivo. J’ai ensuite rejoint la formation MISA (Mathématiques, informatique et statistique appliquées), où j’ai étudié l’informatique et la statistique appliquée, puis le machine learning, l’apprentissage profond et les systèmes multi-agents. J’y ai aussi développé des applications complètes : le back-end en PHP, avec des bases relationnelles et non relationnelles (MariaDB, MongoDB), le web en HTML, CSS et JavaScript, et tous mes travaux d’intelligence artificielle en Python. J’ai également installé et configuré des services Linux : messagerie, DNS, annuaire Samba AD.',
   'Aujourd’hui, je relie ces deux mondes. Mon domaine reste celui des télécoms : je veux y développer des solutions qui résolvent leurs problèmes grâce à mes connaissances en informatique.',
 ];
 
@@ -84,7 +84,7 @@ export const parcours = [
     repere: '2024-2026',
     titre: 'Master MISA (M1, puis M2)',
     lieu: 'Mathématiques, informatique et statistique appliquées · Université d’Antananarivo',
-    detail: 'Algorithmique, systèmes multi-agents, machine learning, apprentissage profond ; développement back-end en PHP, IA en Python. Cours terminés.',
+    detail: 'Algorithmique, systèmes multi-agents, machine learning, apprentissage profond ; back-end en PHP, bases de données, IA en Python, administration Linux. Cours terminés.',
   },
   {
     piste: 'les-deux',
@@ -113,8 +113,8 @@ export const competences = [
   {
     icone: 'serveur',
     titre: 'Systèmes et services',
-    texte: 'Linux, Apache, Dovecot, Postfix, BIND9, PAM, TLS, Docker',
-    preuves: [{ texte: 'Webmail sur une messagerie Linux', projet: 'webmail' }],
+    texte: 'Linux (Debian) : installation et configuration de services ; Apache, Dovecot, Postfix, BIND9, PAM, TLS ; annuaire Samba AD (DNS, Kerberos, LDAPS) ; Docker Compose',
+    preuves: [{ texte: 'Webmail sur une messagerie Linux', projet: 'webmail' }, autresTravaux],
   },
   {
     icone: 'ia',
@@ -131,13 +131,19 @@ export const competences = [
   {
     icone: 'code',
     titre: 'Développement back-end',
-    texte: 'PHP et Python, mes langages principaux : back-end d’applications web en PHP, traitement de données et IA en Python ; aussi JavaScript, Node.js, C++ (Arduino)',
+    texte: 'PHP et Python, mes langages principaux : PHP pour un back-end complet (routes, sessions, authentification, protection CSRF), Python pour l’IA et le traitement des données ; côté web : HTML, CSS, JavaScript (Node.js, Express) ; aussi C++ (Arduino)',
     preuves: [
       { texte: 'Webmail', projet: 'webmail' },
       { texte: 'Churn télécom', projet: 'churn-telecom' },
       { texte: 'Purificateur d’air', projet: 'photobioreacteur' },
       autresTravaux,
     ],
+  },
+  {
+    icone: 'base',
+    titre: 'Bases de données',
+    texte: 'Relationnelles : MariaDB, SQL, SQLite (schémas, index, requêtes) ; non relationnelles : MongoDB, Redis, Cassandra. Utile pour stocker et interroger journaux, mesures et alarmes réseau',
+    preuves: [{ texte: 'Webmail (SQLite)', projet: 'webmail' }, autresTravaux],
   },
   {
     icone: 'graphe',
