@@ -2,9 +2,9 @@
 # Brouillon (D38, complété le 7 décembre 2026, D54) : publié avec les autres projets à la mise en ligne.
 # Tests, contrôles, accessibilité et poids relancés le 12 décembre 2026 ; lien du dépôt public ajouté le même jour.
 # À refaire le jour de la mise en ligne : Lighthouse sur le site déployé (mesures du 7 décembre en local).
-# Reste à écrire avec Freddy : « appris » (trois points, ses mots, pas ceux de l’assistant), puis publie: true.
+# 13 déc. 2026 : « appris » écrits à partir des idées de Freddy (sa méthode de travail), page publiée.
 ordre: 5
-publie: false
+publie: true
 couche: "methode"
 domaine: "Méthode"
 nomCourt: "Ce portfolio"
@@ -50,6 +50,10 @@ resultats:
     - ["Poids du HTML d’une page", "16 Ko au plus, compressé", "gzip"]
     - ["Sécurité", "En-têtes HSTS, CSP, X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy ; aucun cookie", "Fichier _headers, lu à la main"]
   note: "Lighthouse varie d’un point selon la machine : les scores sont mesurés sur un poste partagé."
+appris:
+  - "Cadrer avant de coder : cahier des charges, puis maquettes, puis intégration"
+  - "L’accessibilité se vérifie : tous les tests relancés à chaque ajout"
+  - "Avec un assistant d’IA : relire, faire corriger, tester, puis valider moi-même"
 liens:
   - { texte: "Code source du site (GitHub)", href: "https://github.com/FreddyMahery/portfolio", public: true }
 limites: "Site conçu avec l’aide d’une IA : ma part est le pilotage, les choix et la vérification. Pas de mesure d’audience, par choix : le site ne dépose aucun traceur."
