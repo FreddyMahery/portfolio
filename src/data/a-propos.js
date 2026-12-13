@@ -1,6 +1,7 @@
 // Textes de la page À propos (cahier v3, 7.2, textes validés ; allègement D49).
 // Une information qui attend une réponse de Freddy n’est pas écrite ici (règle 4.1) :
-// bac A2 (A25), années à l’IT Club (A33), statut du M1 (A18), année TECHLAB-ODOO (A32), Java.
+// bac A2 (A25), années à l’IT Club (A33), statut du M1 (A18), Java.
+// 13 déc. 2026 : TECHLAB-ODOO et « Comment j’apprends » retirés, page allégée, deux masters expliqués (revue recruteur).
 // C05 tranché le 12 déc. 2026 : PHP (back-end) et Python (IA) langages principaux ; MariaDB, MongoDB, Redis, Cassandra dans les dépôts privés.
 import { debutStage } from './site.js';
 
@@ -16,10 +17,9 @@ export const fiche = [
 ];
 
 export const histoire = [
-  'J’ai commencé par les télécommunications, à distance, au CNTEMAD. Apprendre avec des supports à distance m’a appris à travailler en autonomie.',
-  'Pour mieux comprendre les bases théoriques, je me suis inscrit en mathématiques à l’Université d’Antananarivo. J’ai ensuite rejoint la formation MISA (Mathématiques, informatique et statistique appliquées), où j’ai étudié l’informatique et la statistique appliquée, puis le machine learning, l’apprentissage profond et les systèmes multi-agents.',
-  'À MISA, j’ai aussi développé des applications complètes : le back-end en PHP, avec des bases relationnelles et non relationnelles (MariaDB, MongoDB), l’interface web en HTML, CSS et JavaScript, et tous mes travaux d’intelligence artificielle en Python. J’ai également installé et configuré des services Linux : messagerie, DNS, annuaire Samba AD.',
-  'Aujourd’hui, je relie ces deux mondes. Mon domaine reste celui des télécoms : je veux y développer des solutions qui résolvent leurs problèmes grâce à mes connaissances en informatique.',
+  'J’ai commencé par les télécommunications, à distance, au CNTEMAD : une licence en Génie des réseaux et transmissions, puis un master 2, dont le mémoire est en relecture avant la soutenance.',
+  'Pour renforcer mes bases, j’ai suivi deux ans de mathématiques à l’Université d’Antananarivo, puis la formation MISA (Mathématiques, informatique et statistique appliquées) : programmation, systèmes Linux, bases de données, machine learning et apprentissage profond. Les cours du master 2 MISA sont terminés ; il reste le stage.',
+  'Mon domaine reste celui des télécoms : je veux y résoudre des problèmes concrets avec l’informatique et l’IA.',
 ];
 
 export const motivation =
@@ -62,7 +62,7 @@ export const parcours = [
     repere: 'Depuis 2023',
     titre: 'Master 2 en télécommunication',
     lieu: 'CNTEMAD',
-    detail: 'Mémoire de fin d’études en cours de finalisation.',
+    detail: 'Mémoire final remis à l’encadreur, en relecture ; soutenance à venir.',
   },
   {
     piste: 'universite',
@@ -79,14 +79,14 @@ export const parcours = [
     repere: '2023-2025',
     titre: 'Administrateur réseau de la promotion MISA 2026',
     lieu: 'Formation MISA, Université d’Antananarivo (L3, puis M1)',
-    detail: 'Responsable du réseau dans l’enceinte de MISA. La connexion était lente, car les points d’accès saturaient. J’ai dirigé leur remplacement avec les étudiants : trois points d’accès fixés au mur, câblage RJ45, DHCP et deux routeurs. J’ai ensuite assuré la surveillance et le dépannage, y compris chez les enseignants.',
+    detail: 'Points d’accès saturés : j’ai dirigé leur remplacement (trois points d’accès, câblage RJ45, DHCP, deux routeurs), puis assuré la surveillance et le dépannage.',
   },
   {
     piste: 'universite',
     repere: '2024-2026',
     titre: 'Master MISA (M1, puis M2)',
     lieu: 'Mathématiques, informatique et statistique appliquées · Université d’Antananarivo',
-    detail: 'Algorithmique, systèmes multi-agents, machine learning, apprentissage profond ; back-end en PHP, bases de données, IA en Python, administration Linux. Cours terminés.',
+    detail: 'Machine learning, apprentissage profond, systèmes multi-agents ; PHP, bases de données, administration Linux. Cours terminés.',
   },
   {
     piste: 'les-deux',
@@ -115,25 +115,19 @@ export const competences = [
   {
     icone: 'serveur',
     titre: 'Systèmes et services',
-    texte: 'Linux (Debian) : installation et configuration de services ; Apache, Dovecot, Postfix, BIND9, PAM, TLS ; annuaire Samba AD (DNS, Kerberos, LDAPS) ; Docker Compose',
+    texte: 'Linux (Debian) : Apache, Postfix, Dovecot, BIND9, TLS, Samba AD ; Docker Compose',
     preuves: [{ texte: 'Webmail sur une messagerie Linux', projet: 'webmail' }, autresTravaux],
   },
   {
     icone: 'ia',
-    titre: 'Données et IA',
-    texte: 'Python, scikit-learn, XGBoost ; classes déséquilibrées ; validation croisée stricte ; PyTorch (cours d’apprentissage profond) ; IA symbolique : contraintes (backtracking, AC-3), bin packing, systèmes multi-agents (MaDKit)',
-    preuves: [{ texte: 'Churn télécom', projet: 'churn-telecom' }, autresTravaux],
-  },
-  {
-    icone: 'statistique',
-    titre: 'Statistique appliquée',
-    texte: 'Analyse exploratoire, tests statistiques, classes déséquilibrées ; régressions, SVM et k plus proches voisins programmés pas à pas',
+    titre: 'Données, statistique et IA',
+    texte: 'Python, scikit-learn, XGBoost, PyTorch ; statistique appliquée, classes déséquilibrées, validation croisée stricte',
     preuves: [{ texte: 'Churn télécom', projet: 'churn-telecom' }, autresTravaux],
   },
   {
     icone: 'code',
     titre: 'Développement back-end et web',
-    texte: 'PHP et Python, mes langages principaux : PHP pour un back-end complet (routes, sessions, authentification, protection CSRF) ; Python pour l’IA et le traitement des données ; web : HTML, CSS, JavaScript, Node.js et Express ; C++ (Arduino)',
+    texte: 'PHP (back-end complet) et Python (IA, données) ; HTML, CSS, JavaScript, Node.js ; C++ (Arduino)',
     preuves: [
       { texte: 'Webmail', projet: 'webmail' },
       { texte: 'Churn télécom', projet: 'churn-telecom' },
@@ -144,7 +138,7 @@ export const competences = [
   {
     icone: 'base',
     titre: 'Bases de données',
-    texte: 'Relationnelles : MariaDB, SQLite, SQL (schémas, index, requêtes) ; non relationnelles : MongoDB, Redis, Cassandra ; de quoi stocker et interroger journaux, mesures et alarmes d’un réseau',
+    texte: 'MariaDB, SQLite, SQL ; MongoDB, Redis, Cassandra',
     preuves: [{ texte: 'Webmail (SQLite)', projet: 'webmail' }, autresTravaux],
   },
 ];
@@ -183,14 +177,6 @@ export const methode = [
       { texte: 'tests du site', projet: 'ce-portfolio' },
     ],
   },
-  {
-    titre: 'Documenter',
-    texte: 'Laisser une trace lisible : README, rapport, limites, décisions datées.',
-    preuves: [
-      { texte: 'Pages projet', page: 'projets' },
-      { texte: 'dépôts', profil: 'GitHub' },
-    ],
-  },
 ];
 
 // Formations, expérience et attestations, groupées : source du CV (outils/cv.mjs). Sur le site, la frise du parcours
@@ -209,7 +195,7 @@ export const formations = [
         intitule: 'Master 2 en télécommunication',
         lieu: 'CNTEMAD, formation à distance',
         annees: 'depuis 2023',
-        pastille: { texte: 'Mémoire en cours', variante: 'en-cours' },
+        pastille: { texte: 'Soutenance à venir', variante: 'en-cours' },
       },
     ],
   },
@@ -269,7 +255,6 @@ export const formations = [
     lignes: [
       { intitule: 'Participation au Science Hack Day Antananarivo, 9e édition', lieu: 'CIDST', annees: '2023' },
       { intitule: 'Stage d’administration réseau', lieu: 'ORTM', annees: '2021' },
-      { intitule: 'Session TECHLAB-ODOO', lieu: 'etech consulting' },
     ],
   },
 ];
@@ -278,7 +263,6 @@ export const formations = [
 export const attestations = [
   { intitule: 'Participation au Science Hack Day Antananarivo, 9e édition', lieu: 'CIDST', annees: '2023' },
   { intitule: 'Stage d’administration réseau', lieu: 'ORTM', annees: '2021' },
-  { intitule: 'Session TECHLAB-ODOO', lieu: 'etech consulting' },
 ];
 
 export const horsCours = {
@@ -295,12 +279,7 @@ export const horsCours = {
     {
       icone: 'antenne',
       titre: 'Centres d’intérêt',
-      texte: 'Virtualisation des réseaux, edge computing, cloud : les directions qui m’intéressent pour la suite. En dehors du travail : musique, chant dans la chorale de la LaMP, footing.',
-    },
-    {
-      icone: 'diplome',
-      titre: 'Comment j’apprends',
-      texte: 'Je transforme mes cours en notes structurées : modèle OSI, sécurité informatique, systèmes multi-agents.',
+      texte: 'Virtualisation des réseaux, edge computing, cloud. En dehors du travail : chant en chorale (LaMP), footing.',
     },
   ],
 };

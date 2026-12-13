@@ -21,7 +21,7 @@ export const friseCourte = [
     repere: 'Point de départ',
     titre: 'Télécommunications',
     lieu: 'CNTEMAD, formation à distance ; stage à l’ORTM',
-    detail: 'Licence en télécommunication (2022) ; stage d’administration réseau à la Télévision Malagasy (2021).',
+    detail: 'Licence en télécommunication (2022) ; stage d’administration réseau à la Télévision Malagasy (2021) ; master 2 en télécommunication, soutenance à venir.',
   },
   {
     repere: 'Bases théoriques',
@@ -54,8 +54,8 @@ export const friseCourte = [
 export const coucheBase = {
   numero: 1,
   domaine: 'Télécommunications',
-  titre: 'Ma base : la formation en télécommunications',
-  phrase: 'Formation à distance au CNTEMAD.',
-  technique: ['Réseaux et transmission'],
+  titre: 'Ma base : les télécommunications',
+  phrase: 'Licence en Génie des réseaux et transmissions (CNTEMAD, 2022) et stage d’administration réseau à la Télévision Malagasy (ORTM, 2021) ; master télécom en fin de parcours.',
+  technique: ['Réseaux et transmission', 'Téléphonie sur IP'],
   lien: { href: '/a-propos.html#parcours', texte: 'Voir mon parcours' },
 };
