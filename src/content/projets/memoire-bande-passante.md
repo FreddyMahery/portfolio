@@ -22,6 +22,7 @@ fiche:
   - { etiquette: "Année", valeur: "2026" }
   - { etiquette: "Contexte", valeur: "Mémoire de master 2, Génie des réseaux et transmissions, CNTEMAD" }
   - { etiquette: "Équipe", valeur: "Travail individuel" }
+  - { etiquette: "Outils", valeur: "Python (pandas, scikit-learn, statsmodels), notebooks, LaTeX" }
   - { etiquette: "Données", valeur: "Matrices de trafic publiques du réseau dorsal Abilene (SNDlib), mars à septembre 2004" }
   - { etiquette: "Statut", valeur: "Mémoire remis, en relecture ; résultats présentés à la soutenance" }
 chiffres:
@@ -32,7 +33,7 @@ chiffres:
   - { valeur: "3", libelle: "politiques de réservation simulées et comparées", source: "Mémoire, chapitre 7" }
   - { valeur: "93", libelle: "références lues : articles, normes UIT et IETF, ouvrages", source: "Mémoire, bibliographie" }
 probleme: "Sur une dorsale MPLS, l’opérateur réserve une bande passante pour chaque tunnel avant de connaître la demande. Trop haute, la réservation reste inutilisée et bloque d’autres tunnels. Trop basse, une partie du trafic n’est pas servie. Le machine learning peut-il aider à réserver juste, et mieux qu’un simple ajustement sur le trafic récent ?"
-role: "Tout le travail : cadrage, étude des données, reconstruction du réseau, simulation des réservations, modèles de prévision, protocole d’évaluation, rédaction du mémoire et des slides de soutenance."
+role: "Tout le travail : cadrage, revue de la littérature, choix et étude des données, reconstruction du réseau, simulation des réservations, modèles de prévision, protocole d’évaluation, rédaction du mémoire et des slides de soutenance."
 architecture:
   forme: "flux"
   boites:
@@ -43,12 +44,16 @@ architecture:
     - { titre: "Évaluation", detail: "Août à septembre, règles gelées" }
   legende: "Chaque décision n’utilise que le passé disponible à son instant ; les réglages sont choisis sur mars à juillet, puis figés avant l’évaluation finale."
 demarche:
-  - { titre: "Lire la recherche", texte: "Articles sur la prévision du trafic et la réservation de ressources, normes de qualité de service (UIT, IETF), pratiques des opérateurs : de quoi poser la problématique et deux hypothèses." }
-  - { titre: "Reconstruire le réseau", texte: "Topologie d’Abilene, chemins OSPF de coût minimal : la charge de chaque lien est la somme des flux qui le traversent." }
-  - { titre: "Construire des références sans ML", texte: "Réservations statiques dimensionnées, puis auto-bandwidth : un ajustement horaire sur le trafic récent, comme sur les routeurs MPLS." }
-  - { titre: "Prévoir la demande", texte: "18 méthodes par flux : persistance, moyennes mobiles, ARIMA, lissage exponentiel, Ridge, Random Forest, gradient boosting." }
-  - { titre: "Transformer la prévision en réservation", texte: "Prévision d’un quantile élevé de la demande, avec une marge, pour protéger le service." }
-  - { titre: "Évaluer avec rigueur", texte: "Règles fixées avant l’exécution finale, intervalles de confiance par rééchantillonnage, calculs reproductibles." }
+  - { titre: "Lire la recherche et cadrer", texte: "Articles sur la prévision du trafic et la réservation de ressources, normes de qualité de service (UIT, IETF), pratiques des opérateurs, guide méthodologique du master : une problématique et deux hypothèses à tester." }
+  - { titre: "Choisir le jeu de données", texte: "Six sources publiques comparées (Abilene, GÉANT, nobel-germany, germany50, BRAIN, traces MAWI) : il fallait les flux entre routeurs au pas de 5 minutes, la topologie, les capacités et une provenance documentée." }
+  - { titre: "Préparer et contrôler les données", texte: "48 096 fichiers XML lus, une grille de 5 minutes du 1er mars au 10 septembre 2004, les absences laissées manquantes, sans interpolation." }
+  - { titre: "Reconstruire le réseau", texte: "12 routeurs, 15 liaisons, 30 arcs et leurs capacités ; chemins OSPF de coût minimal : la charge de chaque lien est la somme des flux qui le traversent." }
+  - { titre: "Construire un moteur de simulation", texte: "Réservation par flux, admission lien par lien, trafic servi et non servi, ressource réservée : des mesures communes à toutes les politiques, contrôlées par des tests." }
+  - { titre: "Établir des références sans ML", texte: "Réservations statiques dimensionnées sur l’historique, puis auto-bandwidth : un ajustement sur le trafic récent, avec une marge, comme sur les routeurs MPLS." }
+  - { titre: "Prévoir la demande", texte: "18 méthodes au pas de 5 minutes, de la persistance au Random Forest ; puis prévision du maximum de l’heure suivante, transformée en réservation." }
+  - { titre: "Fixer le protocole d’avance", texte: "Mars à juillet pour choisir les réglages, août à septembre pour l’évaluation ; variables connues avant chaque décision, règles gelées avant l’exécution finale." }
+  - { titre: "Évaluer et vérifier", texte: "Comparaison finale avec intervalles de confiance, tests de sensibilité (capacité réduite, mesures en retard), valeurs relues par un programme distinct ; 13 notebooks Python." }
+  - { titre: "Rédiger et préparer la soutenance", texte: "Un mémoire en trois parties et huit chapitres, 11 annexes avec le code complet, puis les slides de soutenance en LaTeX." }
 limites: "Une dorsale académique de 2004, avec des chemins fixes et des moyennes sur 5 minutes : l’étude mesure le volume servi, pas les pertes ni les délais des paquets. Les résultats seront présentés après la soutenance."
 exploitation: "La même démarche sert à dimensionner les liens de transmission d’un opérateur, ou les ressources d’une tranche de réseau 5G : comparer à la pratique existante, juger sur la ressource réservée et sur les flux les plus exposés."
 appris:
