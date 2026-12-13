@@ -60,7 +60,7 @@ export const profils = [
     nom: 'LinkedIn',
     icone: 'linkedin',
     texte: 'freddy-mahery-nomena',
-    href: 'https://www.linkedin.com/in/freddy-mahery-nomena-a6218a2b3/',
+    href: 'https://www.linkedin.com/in/freddy-mahery-nomena/',
     publie: true,
   },
   {
