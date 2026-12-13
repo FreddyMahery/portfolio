@@ -22,7 +22,7 @@ etiquettes:
 preuve:
   type: "notebook"
   date: "2026-12-09"
-  lien: "https://github.com/FreddyMahery/churn-telecom/blob/main/notebooks/02_pipeline_corrige.ipynb"
+  lien: "https://github.com/FreddyMahery/churn-telecom/blob/main/notebooks/analyse_churn.ipynb"
 fiche:
   - { etiquette: "Année", valeur: "2025, repris en décembre 2026" }
   - { etiquette: "Contexte", valeur: "Cours de M. Carraz, formation MISA" }
@@ -76,6 +76,6 @@ appris:
   - "Une corrélation n’est pas une cause"
 liens:
   - { texte: "Dépôt GitHub : code, résultats et figures", href: "https://github.com/FreddyMahery/churn-telecom", public: true }
-  - { texte: "Notebook commenté du pipeline final", href: "https://github.com/FreddyMahery/churn-telecom/blob/main/notebooks/02_pipeline_corrige.ipynb", public: true }
+  - { texte: "Notebook commenté du pipeline final", href: "https://github.com/FreddyMahery/churn-telecom/blob/main/notebooks/analyse_churn.ipynb", public: true }
   - { texte: "Source des données (Kaggle)", href: "https://www.kaggle.com/datasets/mnassrib/telecom-churn-datasets", public: true }
 ---
