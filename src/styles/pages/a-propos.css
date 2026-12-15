@@ -219,6 +219,21 @@
     padding-top: var(--espace-16);
   }
 
+  /* Le point suit le décalage du haut de l’étape pleine largeur : il reste aligné sur la date. */
+  .frise--pistes .frise__etape--les-deux::before {
+    top: calc(var(--espace-16) + var(--espace-4));
+  }
+
+  /* Première étape : l’écart passe en marge, pour que la ligne ne dépasse pas au-dessus du premier point. */
+  .frise--pistes .frise__etape--les-deux:first-child {
+    padding-top: 0;
+    margin-top: var(--espace-16);
+  }
+
+  .frise--pistes .frise__etape--les-deux:first-child::before {
+    top: var(--espace-4);
+  }
+
   /* L’étiquette de piste reste lue par les lecteurs d’écran ; les en-têtes de colonnes la remplacent à l’écran. */
   .frise--pistes .frise__piste {
     position: absolute;
