@@ -22,8 +22,27 @@
   object-fit: cover;
 }
 
-.accroche__forte {
-  max-width: var(--largeur-lecture);
+.accroche__nom {
+  flex: 1 1 60%;
+}
+
+.accroche__personne {
+  margin: 0;
+  font-size: var(--taille-h3);
+  font-weight: 700;
+  line-height: var(--interligne-petit);
+}
+
+.accroche__statut {
+  margin: 0;
+  color: var(--secondaire);
+}
+
+/* Trois preuves, juste sous la présentation */
+.accroche__reperes {
+  display: grid;
+  gap: var(--espace-8);
+  margin-block: var(--espace-24);
 }
 
 @media (min-width: 64rem) {

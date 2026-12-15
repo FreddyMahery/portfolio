@@ -10,6 +10,13 @@ export const ficheStage = [
   { etiquette: 'Début et durée', valeur: `Dès ${debutStage} · 6 mois au minimum` },
 ];
 
+// Couverture du site : quatre preuves, lisibles en dix secondes par un recruteur (15 décembre 2026).
+export const reperes = [
+  { titre: 'Réseau et supervision', texte: '25 routeurs OSPF simulés, suivis par Zabbix, 12 pannes provoquées et analysées', href: '/projets/supervision-ensp.html' },
+  { titre: 'Mémoire télécom', texte: 'prévoir la bande passante à réserver sur une dorsale MPLS', href: '/projets/memoire-bande-passante.html' },
+  { titre: 'Terrain', texte: 'stage réseau de trois mois à la Télévision Malagasy, puis deux ans à gérer le réseau de ma promotion', href: '/a-propos.html#parcours' },
+];
+
 export const noeuds = [
   { icone: 'antenne', titre: 'Télécommunications', texte: 'Mon point de départ et mon domaine' },
   { icone: 'code', titre: 'Informatique et statistique', texte: 'Programmer, administrer, analyser des données' },
@@ -21,7 +28,7 @@ export const friseCourte = [
     repere: 'Point de départ',
     titre: 'Télécommunications',
     lieu: 'CNTEMAD, formation à distance ; stage à l’ORTM',
-    detail: 'Licence en télécommunication (2022) ; stage d’administration réseau à la Télévision Malagasy (2021) ; master 2 en télécommunication, soutenance à venir.',
+    detail: 'Licence en télécommunication (2022) ; stage d’administration réseau et maquette de téléphonie sur IP à la Télévision Malagasy (2021) ; master 2 en télécommunication, soutenance à venir.',
   },
   {
     repere: 'Bases théoriques',
@@ -56,6 +63,6 @@ export const coucheBase = {
   domaine: 'Télécommunications',
   titre: 'Ma base : les télécommunications',
   phrase: 'Licence en Génie des réseaux et transmissions (CNTEMAD, 2022) et stage d’administration réseau à la Télévision Malagasy (ORTM, 2021) ; master télécom en fin de parcours.',
-  technique: ['Réseaux et transmission', 'Téléphonie sur IP'],
+  technique: ['Réseaux et transmission', 'Téléphonie sur IP (Asterisk, SIP)'],
   lien: { href: '/a-propos.html#parcours', texte: 'Voir mon parcours' },
 };

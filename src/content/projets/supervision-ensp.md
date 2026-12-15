@@ -72,7 +72,14 @@ captures:
   - { image: "/img/projets/supervision-trafic.webp", largeur: 1200, hauteur: 325, alt: "Courbe du trafic des liens du cœur dans Zabbix, avec trois pics nets.", legende: "Trafic du cœur pendant la campagne : les trois pics provoqués, sans aucune alarme de Zabbix." }
   - { image: "/img/projets/supervision-alarmes.webp", largeur: 1200, hauteur: 760, alt: "Liste Zabbix de 21 alarmes résolues : liens coupés, routeur R13 injoignable et temps de réponse élevés.", legende: "Les 21 alarmes de la campagne, avant leur regroupement en 12 incidents." }
   - { image: "/img/projets/supervision-chronologie.webp", largeur: 1200, hauteur: 943, alt: "Chronologie : trafic, interfaces coupées, routeurs injoignables et lignes syslog, avec les 12 pannes en rouge et les détections de chaque méthode.", legende: "Les 12 pannes (zones rouges), les mesures et les détections, minute par minute." }
-limites: "Douze pannes sur un réseau simulé : des tendances, pas des performances garanties. Le résultat dépend du réglage du modèle : de 7 à 12 pannes trouvées selon la part de minutes jugées anormales. Sans marge avant le début des pannes, il en trouve 10 sur 12, avec 2 fausses alertes. Le regroupement ne relie que les routeurs voisins. Prochaine étape : une campagne de 24 heures avec des pannes rares, SNMPv3 et SSH."
+limites:
+  - { titre: "Réseau simulé", texte: "les compteurs, les horloges et les temps de reconvergence d’eNSP ne sont pas ceux d’un vrai équipement." }
+  - { titre: "Peu de pannes", texte: "12 pannes en 2 h 20, sans jeu de validation séparé. Ce sont des tendances, pas des performances garanties." }
+  - { titre: "Test indulgent", texte: "les pannes occupent 41 % des minutes. Un détecteur au hasard fait aussi bien au décompte des pannes dans 6 % des tirages : l’écart reste à confirmer." }
+  - { titre: "Résultat sensible aux réglages", texte: "de 7 à 12 pannes trouvées selon la part de minutes jugées anormales ; 10 sur 12, avec 2 fausses alertes, sans marge avant le début des pannes." }
+  - { titre: "Regroupement local", texte: "seuls les routeurs voisins sont reliés ; un effet à plusieurs sauts reste un incident séparé." }
+  - { titre: "Sécurité de laboratoire", texte: "SNMPv2c et telnet suffisent ici, pas dans un réseau d’entreprise." }
+  - { titre: "Prochaine étape", texte: "une campagne de 24 heures avec des pannes rares, SNMPv3 et SSH." }
 exploitation: "C’est le travail d’un centre de supervision, à petite échelle : collecter, voir ce que les alarmes ne montrent pas, et remettre à l’opérateur un incident au lieu de plusieurs alarmes. La même démarche peut s’appliquer aux données d’une entreprise, en partant de ses alarmes et de ses pannes passées."
 appris:
   - "Une supervision ne voit que ce qu’on lui demande de surveiller"

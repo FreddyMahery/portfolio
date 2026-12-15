@@ -26,6 +26,12 @@
   color: var(--principale);
 }
 
+/* Limites détaillées */
+.liste-limites {
+  display: grid;
+  gap: var(--espace-12);
+}
+
 /* Liste « Ce que j’ai appris » */
 .liste-coches {
   display: grid;

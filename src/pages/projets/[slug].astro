@@ -183,7 +183,15 @@ const architecture = d.architecture;
       <div class="conteneur paire">
         {d.limites && (
           <Encadre titre="Limites" variante="limite" niveau="h2">
-            <p>{fr(d.limites)}</p>
+            {typeof d.limites === 'string' ? (
+              <p>{fr(d.limites)}</p>
+            ) : (
+              <ul class="liste-limites liste-nue">
+                {d.limites.map((limite) => (
+                  <li><strong>{fr(limite.titre)}</strong>{fr(` : ${limite.texte}`)}</li>
+                ))}
+              </ul>
+            )}
           </Encadre>
         )}
         {d.exploitation && (

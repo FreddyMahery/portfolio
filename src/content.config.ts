@@ -63,7 +63,8 @@ const projets = defineCollection({
     photos: z
       .array(z.object({ image: z.string(), largeur: z.number(), hauteur: z.number(), alt: z.string(), legende: z.string(), credit: z.string() }))
       .default([]),
-    limites: z.string().optional(),
+    // Un paragraphe, ou une liste de limites (titre et texte).
+    limites: z.union([z.string(), z.array(z.object({ titre: z.string(), texte: z.string() }))]).optional(),
     exploitation: z.string().optional(),
     appris: z.array(z.string()).default([]),
     liens: z.array(z.object({ texte: z.string(), href: z.string(), public: z.boolean() })).default([]),

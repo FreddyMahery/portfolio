@@ -47,7 +47,9 @@ export const parcours = [
     repere: '2021',
     titre: 'Stage d’administration réseau',
     lieu: 'Télévision Malagasy (ORTM), service informatique',
-    detail: 'Trois mois, du 7 septembre au 7 décembre : maintenance et surveillance du réseau, étude de la téléphonie sur IP.',
+    // Rapport de stage « Mise en place d’une plate-forme VoIP au sein de l’ORTM » (2021). Ni adresse IP, ni nom de réseau,
+    // ni faiblesse de l’entreprise ici ; la plate-forme est une maquette testée, pas une mise en service.
+    detail: 'Trois mois, du 7 septembre au 7 décembre. Maintenance d’un parc d’une soixantaine de machines et de son réseau (une dizaine de commutateurs, 8 points d’accès, routeurs MikroTik), câblage RJ45, reconfiguration des postes lors du changement d’accès à Internet. Projet de stage : une maquette de téléphonie sur IP avec Asterisk (SIP, messagerie vocale), appels testés entre ordinateur et smartphones.',
   },
   {
     piste: 'telecoms',
@@ -79,7 +81,7 @@ export const parcours = [
     repere: '2023-2025',
     titre: 'Administrateur réseau de la promotion MISA 2026',
     lieu: 'Formation MISA, Université d’Antananarivo (L3, puis M1)',
-    detail: 'Points d’accès saturés : j’ai dirigé leur remplacement (trois points d’accès, câblage RJ45, DHCP, deux routeurs), puis assuré la surveillance et le dépannage.',
+    detail: 'Réseau partagé par ma promotion (environ 24 étudiants) et d’autres classes. Points d’accès saturés : j’ai dirigé leur remplacement (trois points d’accès, câblage RJ45, DHCP, deux routeurs), puis assuré la surveillance et le dépannage.',
   },
   {
     piste: 'universite',
@@ -106,11 +108,11 @@ export const competences = [
   {
     icone: 'reseau',
     titre: 'Réseaux',
-    texte: 'Adressage IP, routage statique, OSPF multi-zones, Huawei eNSP ; supervision Zabbix, SNMP, syslog ; Wi-Fi (points d’accès), DHCP, câblage RJ45',
+    texte: 'Adressage IP, routage statique, OSPF multi-zones, Huawei eNSP ; supervision Zabbix, SNMP, syslog ; téléphonie sur IP (Asterisk, SIP) ; Wi-Fi (points d’accès), DHCP, câblage RJ45',
     preuves: [
       { texte: 'Réseau OSPF de 25 routeurs', projet: 'reseau-ospf' },
       { texte: 'Supervision Zabbix et pannes', projet: 'supervision-ensp' },
-      { texte: 'Accès à Internet de la formation MISA', href: '/a-propos.html#parcours' },
+      { texte: 'Stage à l’ORTM et réseau de la formation MISA', href: '/a-propos.html#parcours' },
     ],
   },
   {
@@ -191,16 +193,17 @@ export const formations = [
     groupe: 'En cours',
     lignes: [
       {
-        intitule: 'Master MISA, 2e année',
+        intitule: 'Master MISA (M1 et M2)',
         lieu: 'Université d’Antananarivo',
-        annees: '2025-2026',
+        annees: '2024-2026',
         pastille: { texte: 'Cours terminés · stage à réaliser', variante: 'en-cours' },
+        detail: 'Mathématiques, informatique et statistique appliquées ; machine learning, Linux.',
       },
       {
         intitule: 'Master 2 en télécommunication',
         lieu: 'CNTEMAD, formation à distance',
         annees: 'depuis 2023',
-        pastille: { texte: 'Soutenance à venir', variante: 'en-cours' },
+        pastille: { texte: 'Mémoire en relecture, soutenance à venir', variante: 'en-cours' },
       },
     ],
   },
@@ -230,10 +233,9 @@ export const formations = [
   {
     groupe: 'Études',
     lignes: [
-      { intitule: 'Master MISA, 1re année', lieu: 'Université d’Antananarivo', annees: '2024-2025' },
       {
         intitule: 'L1 et L2 de mathématiques et informatique',
-        lieu: 'Faculté des Sciences, Université d’Antananarivo',
+        lieu: 'Université d’Antananarivo',
         annees: '2021-2023',
       },
     ],
@@ -245,13 +247,13 @@ export const formations = [
         intitule: 'Administrateur réseau de la promotion MISA 2026',
         lieu: 'Université d’Antananarivo',
         annees: '2023-2025',
-        detail: 'Réhabilitation de l’accès à Internet, saturé : 3 nouveaux points d’accès fixés au mur, câblage RJ45, DHCP, 2 routeurs ; puis surveillance et dépannage, en L3 et M1.',
+        detail: 'Réseau de ma promotion (environ 24 étudiants) et d’autres classes : 3 points d’accès remplacés, câblage RJ45, DHCP, 2 routeurs ; puis surveillance et dépannage.',
       },
       {
         intitule: 'Stage d’administration réseau',
         lieu: 'Télévision Malagasy (ORTM), service informatique',
         annees: 'sept.-déc. 2021',
-        detail: 'Maintenance et surveillance du réseau ; étude et modélisation de la téléphonie sur IP.',
+        detail: 'Maintenance d’un parc d’une soixantaine de machines et de son réseau ; maquette de téléphonie sur IP avec Asterisk (SIP), appels testés entre PC et smartphones.',
       },
     ],
   },

@@ -38,22 +38,21 @@ const lignesFormation = [...groupe('En cours'), ...groupe('Diplômes'), ...group
 const experience = groupe('Expérience');
 
 const projets = [
+  ['Supervision Zabbix d’un réseau simulé et détection de pannes', 'SNMP, syslog, Python (IsolationForest) : 12 pannes provoquées, IA comparée à un seuil, alarmes regroupées.'],
+  ['Prévision de la bande passante d’une dorsale (mémoire télécom)', 'Trafic réel du réseau Abilene : 18 méthodes de prévision, 3 politiques de réservation simulées en Python.'],
   ['Réseau de 25 routeurs en OSPF multi-zones', 'Huawei eNSP : 6 zones, 5 ABR ; voisinages et routes vérifiés, coupure du cœur contournée.'],
-  ['Supervision Zabbix de ce réseau et détection de pannes', 'SNMP, syslog, Python (IsolationForest) : 12 pannes provoquées, détection par IA comparée à une règle de seuil ; 21 alarmes regroupées en 12 incidents.'],
-  ['Webmail sur une messagerie Postfix et Dovecot', 'PHP, IMAPS et SMTP avec TLS vérifié ; recette de 51 contrôles et 114 tests unitaires automatisés.'],
+  ['Webmail sur une messagerie Postfix et Dovecot', 'PHP, IMAPS et SMTP avec TLS vérifié ; 51 contrôles de recette et 114 tests unitaires.'],
   ['Prévoir le départ des clients d’un opérateur télécom', 'Python, scikit-learn, XGBoost : validation croisée stricte ; 77 départs repérés sur 95 au test (AUC 0,925).'],
   ['Purificateur d’air à cyanobactéries · 2e prix, Science Hack Day Antananarivo 2023', 'En équipe de 4 : maquette, capteurs, Arduino, serveur Node.js et tableau de bord web, réalisés par moi.'],
 ];
 
 const competences = [
-  ['Réseaux', 'Adressage IP, routage statique, OSPF (eNSP), Zabbix, SNMP, syslog, Wi-Fi, DHCP, RJ45'],
+  ['Réseaux', 'OSPF, adressage IP, Zabbix, SNMP, syslog, VoIP (Asterisk, SIP), Wi-Fi, DHCP, RJ45'],
   ['Systèmes', 'Linux, Apache, Dovecot, Postfix, BIND9, PAM, TLS, Samba AD, Docker'],
   ['Données et IA', 'Python, scikit-learn, XGBoost, PyTorch ; classes déséquilibrées, validation croisée stricte'],
   ['Développement', 'PHP (back-end complet), Python (IA, données) ; HTML, CSS, JavaScript, Node.js, C++'],
-  ['Bases de données', 'MariaDB, SQL, SQLite ; MongoDB, Redis, Cassandra'],
-  ['Outils', 'Git, GitHub, LaTeX'],
-  ['Langues', 'Malagasy (langue maternelle), français (B2), anglais (B1)'],
-  ['Permis', 'Permis de conduire, catégories A et B'],
+  ['Bases de données', 'MariaDB, SQL, SQLite ; MongoDB, Redis, Cassandra · Outils : Git, GitHub, LaTeX'],
+  ['Langues', 'Malagasy (langue maternelle), français (B2), anglais (B1) · Permis A et B'],
 ];
 
 const coordonnees = [
@@ -88,7 +87,7 @@ const html = `<!DOCTYPE html>
   .coordonnees li { white-space: nowrap; }
   .objectif { margin: 3mm 0 0; padding: 2mm 3.5mm; border-left: 2.5pt solid #4338ca; background: #f3f3fb; }
   h2 { margin: 3.8mm 0 1.5mm; font: 400 8.2pt/1.3 "JetBrains Mono", monospace; letter-spacing: 0.08em; text-transform: uppercase; color: #4338ca; }
-  .ligne { display: grid; grid-template-columns: 27mm 1fr; column-gap: 4mm; margin-bottom: 1.1mm; break-inside: avoid; }
+  .ligne { display: grid; grid-template-columns: 25mm 1fr; column-gap: 2mm; margin-bottom: 1.1mm; break-inside: avoid; }
   .date { font: 400 8.2pt/1.5 "JetBrains Mono", monospace; color: #4b4b66; }
   .intitule { font-weight: 700; }
   .lieu, .detail { color: #4b4b66; }
@@ -101,17 +100,10 @@ const html = `<!DOCTYPE html>
 </style></head>
 <body>
 <header>
-  <div class="identite"><img class="photo" src="${photo}" alt="Portrait de ${nom}"><div><h1>${nom}</h1><p class="titre">${fr('Étudiant en Master 2 MISA (Mathématiques, informatique et statistique appliquées) · Télécoms, réseaux et IA')}</p></div></div>
+  <div class="identite"><img class="photo" src="${photo}" alt="Portrait de ${nom}"><div><h1>${nom}</h1><p class="titre">${fr('Étudiant en Master 2 MISA et en Master 2 télécommunication · Réseaux, supervision et IA')}</p></div></div>
   <ul class="coordonnees">${coordonnees.map((c) => `<li>${c}</li>`).join('')}</ul>
 </header>
 <p class="objectif"><strong>${fr('Recherche un stage de fin d’études')}</strong>${fr(` de 6 mois au minimum, dès ${debutStage}, à Antananarivo : IA appliquée à la supervision et à l’exploitation des réseaux.`)}</p>
-
-<h2>Formation</h2>
-${lignesFormation
-  .map(
-    (l) => `<div class="ligne"><span class="date">${fr(l.annees ?? '')}</span><div><span class="intitule">${fr(l.intitule)}</span><span class="lieu"> · ${fr(l.lieu)}</span>${l.pastille ? `<span class="lieu"> · ${fr(l.pastille.texte)}</span>` : ''}</div></div>`,
-  )
-  .join('')}
 
 <h2>Expérience</h2>
 ${experience
@@ -122,6 +114,13 @@ ${experience
 
 <h2>Projets</h2>
 ${projets.map(([titre, texte]) => `<div class="projet"><span class="intitule">${fr(titre)}</span><br><span class="detail">${fr(texte)}</span></div>`).join('')}
+
+<h2>Formation</h2>
+${lignesFormation
+  .map(
+    (l) => `<div class="ligne"><span class="date">${fr(l.annees ?? '')}</span><div><span class="intitule">${fr(l.intitule)}</span><span class="lieu"> · ${fr(l.lieu)}</span>${l.pastille ? `<span class="lieu"> · ${fr(l.pastille.texte)}</span>` : ''}${l.detail ? `<br><span class="detail">${fr(l.detail)}</span>` : ''}</div></div>`,
+  )
+  .join('')}
 
 <h2>Compétences et langues</h2>
 <dl class="competences">${competences.map(([titre, texte]) => `<dt>${fr(titre)}</dt><dd>${fr(texte)}</dd>`).join('')}</dl>

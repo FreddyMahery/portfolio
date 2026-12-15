@@ -12,8 +12,8 @@ import LienFleche from '../components/LienFleche.astro';
 import Pastille from '../components/Pastille.astro';
 import TitrePage from '../components/TitrePage.astro';
 import TitreSection from '../components/TitreSection.astro';
-import { cv, nom, rechercheStage } from '../data/site.js';
-import { coucheBase, ficheStage, friseCourte, noeuds } from '../data/accueil.js';
+import { cv, debutStage, nom, rechercheStage } from '../data/site.js';
+import { coucheBase, ficheStage, friseCourte, noeuds, reperes } from '../data/accueil.js';
 import { adresseProjet, couches, distinction } from '../lib/projets.js';
 import { fr } from '../lib/typo.js';
 import '../styles/pages/accueil.css';
@@ -24,16 +24,16 @@ const prix = await distinction();
 
 <Base
   titre="Freddy MAHERY NOMENA · IA et télécommunications"
-  description="Portfolio de Freddy MAHERY NOMENA : télécommunications, réseaux, systèmes et IA. Projets, parcours et recherche d’un stage de fin d’études à Madagascar."
+  description="Freddy MAHERY NOMENA, étudiant en Master 2 : réseaux, supervision et IA pour les télécoms. Projets, parcours et stage de fin d’études à Antananarivo."
 >
   <div class="section section--titre">
     <div class="conteneur accroche">
       <TitrePage
         nu
         affiche
-        surtitre="Télécommunications · Informatique · IA"
+        surtitre="Télécoms · Réseaux · IA"
         titre="L’informatique et l’IA au service des télécommunications"
-        chapeau="Deux masters menés en parallèle : télécommunications au CNTEMAD (mémoire en relecture, soutenance à venir) et MISA, mathématiques, informatique et statistique appliquées, à l’Université d’Antananarivo (cours terminés). J’ai conçu un réseau OSPF de 25 routeurs, puis sa supervision sous Zabbix avec détection de pannes par IA, un webmail PHP pour une messagerie Linux et des modèles de classification en Python ; je veux maintenant appliquer cette démarche à un réseau réel."
+        chapeau="Je conçois des réseaux, je les supervise et j’utilise l’IA pour repérer leurs pannes. Formé aux télécommunications, puis à l’informatique et à la statistique, je veux maintenant travailler sur un réseau réel, avec une équipe qui l’exploite."
       >
         <div class="accroche__identite" slot="avant">
           <img
@@ -46,18 +46,24 @@ const prix = await distinction();
             height="256"
             decoding="async"
           >
-          {rechercheStage && <Pastille variante="recherche" texte="Recherche un stage de fin d’études" />}
+          <div class="accroche__nom">
+            <p class="accroche__personne">{nom}</p>
+            <p class="accroche__statut">{fr('Étudiant en Master 2 : télécoms, et informatique appliquée (MISA)')}</p>
+          </div>
+          {rechercheStage && <Pastille variante="recherche" texte={`Stage de fin d’études, dès ${debutStage}`} />}
         </div>
-        {rechercheStage && (
-          <p class="accroche__forte"><strong>Je cherche un stage de fin d’études dans ces domaines, à Madagascar.</strong></p>
-        )}
         <div class="groupe-boutons">
           <div class="groupe-boutons__liste">
             <a class="bouton" href="/projets.html">Voir mes projets</a>
             {cv.disponible && <a class="bouton bouton--secondaire" href={cv.chemin}>Télécharger le CV</a>}
           </div>
         </div>
-        <p class="ligne-technique">{fr('Boîte à outils : Python · PHP · scikit-learn · Linux · MariaDB · MongoDB · OSPF · Huawei eNSP · Zabbix')}</p>
+        <ul class="accroche__reperes liste-nue">
+          {reperes.map((repere) => (
+            <li><a href={repere.href}>{fr(repere.titre)}</a>{fr(` : ${repere.texte}`)}</li>
+          ))}
+        </ul>
+        <p class="ligne-technique">{fr('Boîte à outils : OSPF · Huawei eNSP · Zabbix · SNMP · Linux · Python · scikit-learn · PHP · MariaDB')}</p>
       </TitrePage>
       <div class="accroche__illustration">
         <IllustrationAccueil />
