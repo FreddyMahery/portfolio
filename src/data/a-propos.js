@@ -252,7 +252,7 @@ export const formations = [
       {
         intitule: 'Stage d’administration réseau',
         lieu: 'Télévision Malagasy (ORTM), service informatique',
-        annees: 'sept.-déc. 2021',
+        annees: 'septembre à décembre 2021',
         detail: 'Maintenance d’une soixantaine de machines et du réseau ; maquette VoIP avec Asterisk.',
       },
     ],

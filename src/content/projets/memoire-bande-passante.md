@@ -49,7 +49,7 @@ demarche:
   - { titre: "Préparer et contrôler les données", texte: "48 096 fichiers XML lus, une grille de 5 minutes du 1er mars au 10 septembre 2004, les absences laissées manquantes, sans interpolation." }
   - { titre: "Reconstruire le réseau", texte: "12 routeurs, 15 liaisons, 30 arcs et leurs capacités ; chemins OSPF de coût minimal : la charge de chaque lien est la somme des flux qui le traversent." }
   - { titre: "Construire un moteur de simulation", texte: "Réservation par flux, admission lien par lien, trafic servi et non servi, ressource réservée : des mesures communes à toutes les politiques, contrôlées par des tests." }
-  - { titre: "Établir des références sans ML", texte: "Réservations statiques dimensionnées sur l’historique, puis auto-bandwidth : un ajustement sur le trafic récent, avec une marge, comme sur les routeurs MPLS." }
+  - { titre: "Établir des références sans machine learning", texte: "Réservations statiques dimensionnées sur l’historique, puis auto-bandwidth : un ajustement sur le trafic récent, avec une marge, comme sur les routeurs MPLS." }
   - { titre: "Prévoir la demande", texte: "18 méthodes au pas de 5 minutes, de la persistance au Random Forest ; puis prévision du maximum de l’heure suivante, transformée en réservation." }
   - { titre: "Fixer le protocole d’avance", texte: "Mars à juillet pour choisir les réglages, août à septembre pour l’évaluation ; variables connues avant chaque décision, règles gelées avant l’exécution finale." }
   - { titre: "Évaluer et vérifier", texte: "Comparaison finale avec intervalles de confiance, tests de sensibilité (capacité réduite, mesures en retard), valeurs relues par un programme distinct ; 13 notebooks Python." }
@@ -57,7 +57,7 @@ demarche:
 limites: "Une dorsale académique de 2004, avec des chemins fixes et des moyennes sur 5 minutes : l’étude mesure le volume servi, pas les pertes ni les délais des paquets. Les résultats seront présentés après la soutenance."
 exploitation: "La même démarche sert à dimensionner les liens de transmission d’un opérateur, ou les ressources d’une tranche de réseau 5G : comparer à la pratique existante, juger sur la ressource réservée et sur les flux les plus exposés."
 appris:
-  - "Comparer le ML à la pratique réelle de l’opérateur, pas à une solution facile"
+  - "Comparer le machine learning à la pratique réelle de l’opérateur, pas à une solution facile"
   - "Une recherche commence par la littérature, pas par le code"
   - "Fixer les règles d’évaluation avant de regarder les résultats"
 ---

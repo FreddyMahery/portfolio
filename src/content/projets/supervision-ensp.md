@@ -42,7 +42,7 @@ architecture:
   forme: "flux"
   boites:
     - { titre: "Réseau", detail: "25 routeurs Huawei, OSPF, 6 zones (eNSP)" }
-    - { titre: "Liaison", detail: "Tunnel UDP entre eNSP et la VM Debian" }
+    - { titre: "Liaison", detail: "Tunnel UDP entre eNSP et la machine virtuelle Debian" }
     - { titre: "Collecte", detail: "Zabbix en SNMP, rsyslog pour les journaux" }
     - { titre: "Analyse", detail: "Python : 9 mesures par minute" }
     - { titre: "Résultat", detail: "Minutes anormales et incidents regroupés" }

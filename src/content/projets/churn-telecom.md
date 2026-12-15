@@ -30,7 +30,7 @@ fiche:
   - { etiquette: "Données", valeur: "Jeu public Telecom Churn (BigML, issu d’Orange Telecom) : 2 666 clients en apprentissage, 667 en test" }
   - { etiquette: "Exécution", valeur: "9 décembre 2026, versions figées" }
 chiffres:
-  - { valeur: "0,925", libelle: "ROC AUC sur le test (IC 95 % : 0,876 à 0,963)", source: "reports/results/resume.json, 9 décembre 2026" }
+  - { valeur: "0,925", libelle: "ROC AUC sur le test (intervalle de confiance à 95 % : 0,876 à 0,963)", source: "reports/results/resume.json, 9 décembre 2026" }
   - { valeur: "0,877", libelle: "PR AUC sur le test, contre 0,14 pour le hasard", source: "reports/results/resume.json" }
   - { valeur: "77 sur 95", libelle: "départs repérés au seuil 0,35", source: "reports/results/04_test_par_seuil.csv" }
   - { valeur: "11", libelle: "fausses alertes sur 572 clients fidèles", source: "reports/results/04_test_par_seuil.csv" }
