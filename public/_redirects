@@ -1,0 +1,3 @@
+# Adresse unique : l'ancienne adresse Netlify renvoie vers le domaine personnel (301), page par page.
+# Les aperçus de déploiement (deploy-preview-…--freddy-mahery-nomena.netlify.app) ne sont pas concernés.
+https://freddy-mahery-nomena.netlify.app/*  https://freddy-mahery-nomena.dev/:splat  301!

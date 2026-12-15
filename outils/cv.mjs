@@ -19,7 +19,7 @@ if (complet && publier) throw new Error('La version complète (avec téléphone)
 const courriel = process.env.COURRIEL_CONTACT ?? '';
 const telephone = complet ? process.env.TELEPHONE_CV ?? '' : '';
 if (complet && !telephone) throw new Error('Version complète : définir TELEPHONE_CV (le numéro n’est jamais écrit dans le code).');
-const site = process.env.ADRESSE_SITE ?? 'freddy-mahery-nomena.netlify.app'; // D47, à confirmer
+const site = process.env.ADRESSE_SITE ?? 'freddy-mahery-nomena.dev'; // D47 : domaine personnel depuis le 15 décembre 2026
 const miseAJour = '15 décembre 2026';
 const nom = 'Freddy MAHERY NOMENA';
 
