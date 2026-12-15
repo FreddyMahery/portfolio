@@ -18,8 +18,8 @@ resume: "Comment j’ai conduit ce site, du besoin à la mise en ligne : cahier 
 phrase: "Cahier des charges, design, code, tests et sécurité."
 technique: ["Figma", "Astro", "Netlify", "Git"]
 chiffres:
-  - { valeur: "137", libelle: "tests automatiques réussis", source: "Playwright 1.65, 12 décembre 2026, site construit en local" }
-  - { valeur: "0", libelle: "violation d’accessibilité détectée", source: "axe-core, 13 pages, thèmes clair et sombre, 390 et 1 280 px, 12 décembre 2026" }
+  - { valeur: "153", libelle: "tests automatiques réussis", source: "Playwright 1.65, 15 décembre 2026, site construit en local" }
+  - { valeur: "0", libelle: "violation d’accessibilité détectée", source: "axe-core, 15 pages, thèmes clair et sombre, 390 et 1 280 px, 15 décembre 2026" }
   - { valeur: "98 à 99", libelle: "Lighthouse, performance mobile", source: "Lighthouse 12.8.2, build de production, 7 décembre 2026" }
   - { valeur: "100", libelle: "Lighthouse, accessibilité et référencement", source: "Lighthouse 12.8.2, build de production, 7 décembre 2026" }
 etiquettes:
@@ -39,12 +39,12 @@ demarche:
   - { titre: "Vérifier", texte: "Affichage de 320 à 1 920 px, accessibilité, sécurité, performance." }
   - { titre: "Publier et entretenir", texte: "Mise en ligne sur Netlify après le feu vert ; tests et mesures relancés à chaque changement." }
 resultats:
-  legende: "Tests, règles, accessibilité et poids du 12 décembre 2026 ; Lighthouse du 7 décembre 2026. Mesures sur le site construit en local, à relancer sur le site déployé le jour de la mise en ligne."
+  legende: "Tests, règles, accessibilité et poids du 15 décembre 2026 ; Lighthouse du 7 décembre 2026. Mesures sur le site construit en local, à relancer sur le site déployé le jour de la mise en ligne."
   colonnes: ["Mesure", "Résultat", "Outil"]
   lignes:
-    - ["Tests de navigation, d’affichage et de comportement", "137 réussis", "Playwright 1.65"]
-    - ["Règles du code (une information, une source ; styles, sécurité)", "20 contrôles respectés sur 13 pages", "npm run verifier"]
-    - ["Accessibilité", "0 violation sur 13 pages, 2 thèmes, 2 largeurs", "axe-core 4.14"]
+    - ["Tests de navigation, d’affichage et de comportement", "153 réussis", "Playwright 1.65"]
+    - ["Règles du code (une information, une source ; styles, sécurité)", "20 contrôles respectés sur 15 pages", "npm run verifier"]
+    - ["Accessibilité", "0 violation sur 15 pages, 2 thèmes, 2 largeurs", "axe-core 4.14"]
     - ["Performance sur mobile", "98 à 99 sur 100", "Lighthouse 12.8.2"]
     - ["Accessibilité, bonnes pratiques, référencement", "100 sur 100 chacun", "Lighthouse 12.8.2"]
     - ["Poids du HTML d’une page", "16 Ko au plus, compressé", "gzip"]
