@@ -62,7 +62,7 @@ export const coucheBase = {
   numero: 1,
   domaine: 'Télécommunications',
   titre: 'Ma base : les télécommunications',
-  phrase: 'Licence en Génie des réseaux et transmissions (CNTEMAD, 2022) et stage d’administration réseau à la Télévision Malagasy (ORTM, 2021) ; master télécom en fin de parcours.',
+  phrase: 'Licence en télécommunication, parcours Génie des réseaux et transmissions (CNTEMAD, 2022) et stage d’administration réseau à la Télévision Malagasy (ORTM, 2021) ; master télécom en fin de parcours.',
   technique: ['Réseaux et transmission', 'Téléphonie sur IP (Asterisk, SIP)'],
   lien: { href: '/a-propos.html#parcours', texte: 'Voir mon parcours' },
 };

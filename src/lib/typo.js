@@ -26,7 +26,7 @@ export function fr(texte) {
 export const frMeta = (texte) =>
   typeof texte === 'string' ? fr(texte).replaceAll(gluon, '').replaceAll(`${avantPoint}· `, ' · ') : texte;
 
-const nombres = ['Aucun', 'Un', 'Deux', 'Trois', 'Quatre', 'Cinq', 'Six'];
+const nombres = ['Aucun', 'Un', 'Deux', 'Trois', 'Quatre', 'Cinq', 'Six', 'Sept', 'Huit', 'Neuf', 'Dix'];
 
 /** Nombre en toutes lettres, avec une majuscule : « Quatre ». */
 export const enLettres = (n) => nombres[n] ?? String(n);

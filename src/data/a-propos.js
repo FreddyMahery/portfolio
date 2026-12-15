@@ -17,7 +17,7 @@ export const fiche = [
 ];
 
 export const histoire = [
-  'J’ai commencé par les télécommunications, à distance, au CNTEMAD : une licence en Génie des réseaux et transmissions, puis un master 2, dont le mémoire est en relecture avant la soutenance.',
+  'J’ai commencé par les télécommunications, à distance, au CNTEMAD : une licence en télécommunication, parcours Génie des réseaux et transmissions, puis un master 2, dont le mémoire est en relecture avant la soutenance.',
   'Pour renforcer mes bases, j’ai suivi deux ans de mathématiques à l’Université d’Antananarivo, puis la formation MISA (Mathématiques, informatique et statistique appliquées) : programmation, systèmes Linux, bases de données, machine learning et apprentissage profond. Les cours du master 2 MISA sont terminés ; il reste le stage.',
   'Mon domaine reste celui des télécoms : je veux y résoudre des problèmes concrets avec l’informatique et l’IA.',
 ];

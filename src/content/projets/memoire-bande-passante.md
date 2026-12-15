@@ -10,7 +10,7 @@ titre: "Prévoir la demande de bande passante d’une dorsale pour mieux la rés
 titreCarte: "Prévoir la demande de bande passante d’une dorsale"
 titreNav: "Prévoir la bande passante d’une dorsale"
 titreOnglet: "Mémoire : bande passante d’une dorsale"
-description: "Mémoire de recherche en télécommunications : prévoir le trafic entre les routeurs d’une dorsale et comparer trois façons de réserver la bande passante, sur les matrices de trafic réelles d’Abilene."
+description: "Mémoire de master télécom : prévoir le trafic d’une dorsale MPLS et comparer trois façons de réserver la bande passante, sur les données réelles d’Abilene."
 surtitre: "Couche Télécoms · Mémoire de recherche"
 resume: "Mémoire de recherche de master en télécommunications. La question : quelle bande passante réserver entre deux routeurs avant de connaître la demande, comme le fait un opérateur sur une dorsale MPLS ? Après une revue de la littérature, j’ai travaillé sur les matrices de trafic réelles du réseau Abilene : prévision de la demande par des méthodes statistiques et de machine learning, puis comparaison de trois politiques de réservation, selon un protocole fixé avant l’évaluation finale."
 phrase: "Quelle bande passante réserver avant de connaître la demande ? Une recherche sur un vrai réseau dorsal."

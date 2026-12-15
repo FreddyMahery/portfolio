@@ -100,7 +100,7 @@ const html = `<!DOCTYPE html>
 </style></head>
 <body>
 <header>
-  <div class="identite"><img class="photo" src="${photo}" alt="Portrait de ${nom}"><div><h1>${nom}</h1><p class="titre">${fr('Étudiant en Master 2 MISA et en Master 2 télécommunication · Réseaux, supervision et IA')}</p></div></div>
+  <div class="identite"><img class="photo" src="${photo}" alt="Portrait de ${nom}"><div><h1>${nom}</h1><p class="titre">${fr('Étudiant en Master 2 MISA · Double compétence télécoms et informatique')}</p></div></div>
   <ul class="coordonnees">${coordonnees.map((c) => `<li>${c}</li>`).join('')}</ul>
 </header>
 <p class="objectif"><strong>${fr('Recherche un stage de fin d’études')}</strong>${fr(` de 6 mois au minimum, dès ${debutStage}, à Antananarivo : IA appliquée à la supervision et à l’exploitation des réseaux.`)}</p>

@@ -21,11 +21,13 @@ const prix = await distinction();
 const portfolio = await projetVisible('ce-portfolio');
 const nombre = await nombreDeProjets();
 
-// « Quatre projets » : nombre calculé sur les projets publiés, sans « Ce portfolio » (C11).
-const nombreEnTexte = nombre === 1 ? 'Un projet' : `${enLettres(nombre)} projets`;
+// « Sept projets » : nombre calculé sur les projets publiés, « Ce portfolio » compris, comme sur le CV et les profils
+// (15 déc. 2026 ; remplace C11, qui l’excluait).
+const total = nombre + (portfolio ? 1 : 0);
+const nombreEnTexte = total === 1 ? 'Un projet' : `${enLettres(total)} projets`;
 const chapeau =
   nombre > 0
-    ? `${nombreEnTexte}, des télécoms à l’exploitation des réseaux. Pour chacun : ce que j’ai fait, comment, ce qui est prouvé et ce qui ne l’est pas.`
+    ? `${nombreEnTexte}, des télécoms à l’exploitation des réseaux, jusqu’à ce portfolio. Pour chacun : ce que j’ai fait, comment, ce qui est prouvé et ce qui ne l’est pas.`
     : undefined;
 // Description sans nombre écrit (13.1, C11).
 const description = 'Projets en réseaux, supervision, systèmes, données et IA, avec mon rôle, la démarche, les résultats et les limites de chacun.';
