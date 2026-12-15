@@ -1,5 +1,5 @@
 ---
-// Page Projets (cahier v3, 7.4) : couches publiées (4 → 1), distinction, légende des badges présents,
+// Page Projets (cahier v3, 7.4) : couches publiées (5 → 1), distinction, légende des badges présents,
 // « Ce portfolio » (si la page existe), autres travaux, bandeau.
 import Base from '../../layouts/Base.astro';
 import BandeauAppel from '../../components/BandeauAppel.astro';
@@ -25,10 +25,10 @@ const nombre = await nombreDeProjets();
 const nombreEnTexte = nombre === 1 ? 'Un projet' : `${enLettres(nombre)} projets`;
 const chapeau =
   nombre > 0
-    ? `${nombreEnTexte}, de la couche réseau à l’IA. Pour chacun : ce que j’ai fait, comment, ce qui est prouvé et ce qui ne l’est pas.`
+    ? `${nombreEnTexte}, des télécoms à l’exploitation des réseaux. Pour chacun : ce que j’ai fait, comment, ce qui est prouvé et ce qui ne l’est pas.`
     : undefined;
 // Description sans nombre écrit (13.1, C11).
-const description = 'Projets en réseaux, systèmes, données et IA, avec mon rôle, la démarche, les résultats et les limites de chacun.';
+const description = 'Projets en réseaux, supervision, systèmes, données et IA, avec mon rôle, la démarche, les résultats et les limites de chacun.';
 
 // Légende : seuls les badges présents sur la page sont expliqués (F15).
 const presents = [...new Set([...projets, prix].filter(Boolean).map((p) => p.data.preuve?.type).filter(Boolean))];
@@ -54,7 +54,7 @@ const travaux = [
 
   <section class="section" aria-labelledby="titre-couches">
     <div class="conteneur">
-      <h2 class="visuellement-cache" id="titre-couches">Projets, de l’IA au socle télécoms</h2>
+      <h2 class="visuellement-cache" id="titre-couches">Projets, de l’exploitation au socle télécoms</h2>
       <ul class="projets__couches liste-nue">
         {projets.map((projet) => (
           <li>

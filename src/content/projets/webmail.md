@@ -1,7 +1,7 @@
 ---
 # Publié le 11 décembre 2026 : version 1.4.1 du 9 décembre 2026, intégration continue réussie ce jour-là
 # (tests unitaires, style, audit des dépendances et recette d’intégration de 51 contrôles).
-ordre: 2
+ordre: 3
 publie: true
 couche: 3
 domaine: "Systèmes et services"

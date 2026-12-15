@@ -3,7 +3,7 @@
 # Tests, contrôles, accessibilité et poids relancés le 12 décembre 2026 ; lien du dépôt public ajouté le même jour.
 # À refaire le jour de la mise en ligne : Lighthouse sur le site déployé (mesures du 7 décembre en local).
 # 13 déc. 2026 : « appris » écrits à partir des idées de Freddy (sa méthode de travail), page publiée.
-ordre: 5
+ordre: 7
 publie: true
 couche: "methode"
 domaine: "Méthode"

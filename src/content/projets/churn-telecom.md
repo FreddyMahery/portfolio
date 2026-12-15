@@ -2,7 +2,7 @@
 # Publié le 11 décembre 2026 : pipeline final, exécuté le 9 décembre 2026 (dépôt churn-telecom).
 # 12 déc. 2026 (demande de Freddy) : décrire l’objectif, la démarche et le résultat, jamais l’histoire d’une erreur à corriger.
 # Seuil retenu : F1 maximal hors-pli (0,35). SMOTE testé, puis écarté. Les règles de coût sont des illustrations.
-ordre: 3
+ordre: 4
 publie: true
 couche: 4
 domaine: "IA et données"

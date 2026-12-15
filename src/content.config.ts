@@ -19,7 +19,7 @@ const projets = defineCollection({
     ordre: z.number().int().positive(),
     // false : le projet n’est construit qu’hors production, avec la mention « Brouillon ».
     publie: z.boolean().default(false),
-    couche: z.union([z.literal(2), z.literal(3), z.literal(4), z.literal('distinction'), z.literal('methode')]),
+    couche: z.union([z.literal(2), z.literal(3), z.literal(4), z.literal(5), z.literal('distinction'), z.literal('methode')]),
     domaine: z.string(),
     nomCourt: z.string(),
     titre: z.string(),

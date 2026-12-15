@@ -10,7 +10,7 @@ if (enProduction && afficherBrouillons) {
   throw new Error('AFFICHER_BROUILLONS=1 est interdit en production : aucun brouillon ne doit être publié.');
 }
 
-/** Projets à construire, dans l’ordre de navigation (OSPF, webmail, churn, photobioréacteur). */
+/** Projets à construire, dans l’ordre de navigation (OSPF, supervision, webmail, churn, photobioréacteur, mémoire). */
 export async function projetsVisibles() {
   const tous = await getCollection('projets');
   return tous
@@ -23,7 +23,7 @@ export async function projetVisible(id) {
   return (await projetsVisibles()).find((projet) => projet.id === id);
 }
 
-/** Les couches techniques publiées, de la couche 4 (IA) à la couche 2 (réseaux). */
+/** Les couches techniques publiées, de la couche 5 (exploitation) à la couche 2 (réseaux, télécoms). */
 export async function couches() {
   const projets = await projetsVisibles();
   return projets

@@ -2,7 +2,7 @@
 # Publié le 11 décembre 2026 : dépôt public purificateur-air-cyanobacteries (9 décembre 2026).
 # Nom aligné sur le palmarès (« Purificateur d’air naturel ») et sur le dépôt ; l’adresse de la page ne change pas.
 # Palmarès lu en entier le 4 décembre 2026 : « 2ème Prix : Purificateur d’air naturel », 9e édition.
-ordre: 4
+ordre: 5
 publie: true
 couche: "distinction"
 domaine: "Distinction"

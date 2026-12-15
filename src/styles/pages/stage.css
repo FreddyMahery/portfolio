@@ -105,6 +105,11 @@
   max-width: var(--largeur-lecture);
 }
 
+.stage-essai {
+  max-width: var(--largeur-lecture);
+  margin: var(--espace-32) auto 0;
+}
+
 /* Ce que j’apporte */
 .apports {
   margin: 0;

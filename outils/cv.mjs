@@ -20,7 +20,7 @@ const courriel = process.env.COURRIEL_CONTACT ?? '';
 const telephone = complet ? process.env.TELEPHONE_CV ?? '' : '';
 if (complet && !telephone) throw new Error('Version complète : définir TELEPHONE_CV (le numéro n’est jamais écrit dans le code).');
 const site = process.env.ADRESSE_SITE ?? 'freddy-mahery-nomena.netlify.app'; // D47, à confirmer
-const miseAJour = '12 décembre 2026';
+const miseAJour = '15 décembre 2026';
 const nom = 'Freddy MAHERY NOMENA';
 
 const echapper = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -38,14 +38,15 @@ const lignesFormation = [...groupe('En cours'), ...groupe('Diplômes'), ...group
 const experience = groupe('Expérience');
 
 const projets = [
-  ['Réseau de 25 routeurs en OSPF multi-zones', 'Huawei eNSP : 25 routeurs, 6 zones, 5 ABR ; voisinages et routes vérifiés, coupure du cœur contournée automatiquement.'],
-  ['Webmail sur une messagerie Postfix et Dovecot', 'PHP (Twig), IMAPS et SMTP 587 avec STARTTLS, TLS vérifié, CSP stricte ; recette automatisée de 51 contrôles et 114 tests unitaires en intégration continue.'],
-  ['Prévoir le départ des clients d’un opérateur télécom', 'Python, scikit-learn, XGBoost : repérer à l’avance les clients qui vont résilier ; modèles comparés à des références simples, validation croisée stricte ; 77 départs repérés sur 95 au test (AUC 0,925).'],
+  ['Réseau de 25 routeurs en OSPF multi-zones', 'Huawei eNSP : 6 zones, 5 ABR ; voisinages et routes vérifiés, coupure du cœur contournée.'],
+  ['Supervision Zabbix de ce réseau et détection de pannes', 'SNMP, syslog, Python (IsolationForest) : 12 pannes provoquées, détection par IA comparée à une règle de seuil ; 21 alarmes regroupées en 12 incidents.'],
+  ['Webmail sur une messagerie Postfix et Dovecot', 'PHP, IMAPS et SMTP avec TLS vérifié ; recette de 51 contrôles et 114 tests unitaires automatisés.'],
+  ['Prévoir le départ des clients d’un opérateur télécom', 'Python, scikit-learn, XGBoost : validation croisée stricte ; 77 départs repérés sur 95 au test (AUC 0,925).'],
   ['Purificateur d’air à cyanobactéries · 2e prix, Science Hack Day Antananarivo 2023', 'En équipe de 4 : maquette, capteurs, Arduino, serveur Node.js et tableau de bord web, réalisés par moi.'],
 ];
 
 const competences = [
-  ['Réseaux', 'Adressage IP, routage statique, OSPF multi-zones (eNSP), Wi-Fi, DHCP, RJ45'],
+  ['Réseaux', 'Adressage IP, routage statique, OSPF (eNSP), Zabbix, SNMP, syslog, Wi-Fi, DHCP, RJ45'],
   ['Systèmes', 'Linux, Apache, Dovecot, Postfix, BIND9, PAM, TLS, Samba AD, Docker'],
   ['Données et IA', 'Python, scikit-learn, XGBoost, PyTorch ; classes déséquilibrées, validation croisée stricte'],
   ['Développement', 'PHP (back-end complet), Python (IA, données) ; HTML, CSS, JavaScript, Node.js, C++'],

@@ -33,7 +33,7 @@ const prix = await distinction();
         affiche
         surtitre="Télécommunications · Informatique · IA"
         titre="L’informatique et l’IA au service des télécommunications"
-        chapeau="Deux masters menés en parallèle : télécommunications au CNTEMAD (mémoire en relecture, soutenance à venir) et MISA, mathématiques, informatique et statistique appliquées, à l’Université d’Antananarivo (cours terminés). J’ai conçu un réseau OSPF de 25 routeurs, un webmail PHP pour une messagerie Linux et des modèles de classification en Python ; je veux maintenant appliquer l’IA à la supervision des réseaux."
+        chapeau="Deux masters menés en parallèle : télécommunications au CNTEMAD (mémoire en relecture, soutenance à venir) et MISA, mathématiques, informatique et statistique appliquées, à l’Université d’Antananarivo (cours terminés). J’ai conçu un réseau OSPF de 25 routeurs, puis sa supervision sous Zabbix avec détection de pannes par IA, un webmail PHP pour une messagerie Linux et des modèles de classification en Python ; je veux maintenant appliquer cette démarche à un réseau réel."
       >
         <div class="accroche__identite" slot="avant">
           <img
@@ -57,7 +57,7 @@ const prix = await distinction();
             {cv.disponible && <a class="bouton bouton--secondaire" href={cv.chemin}>Télécharger le CV</a>}
           </div>
         </div>
-        <p class="ligne-technique">{fr('Boîte à outils : Python · PHP · scikit-learn · Linux · MariaDB · MongoDB · OSPF · Huawei eNSP')}</p>
+        <p class="ligne-technique">{fr('Boîte à outils : Python · PHP · scikit-learn · Linux · MariaDB · MongoDB · OSPF · Huawei eNSP · Zabbix')}</p>
       </TitrePage>
       <div class="accroche__illustration">
         <IllustrationAccueil />

@@ -106,9 +106,10 @@ export const competences = [
   {
     icone: 'reseau',
     titre: 'Réseaux',
-    texte: 'Adressage IP, routage statique, OSPF multi-zones, Huawei eNSP ; Wi-Fi (points d’accès), DHCP, câblage RJ45',
+    texte: 'Adressage IP, routage statique, OSPF multi-zones, Huawei eNSP ; supervision Zabbix, SNMP, syslog ; Wi-Fi (points d’accès), DHCP, câblage RJ45',
     preuves: [
       { texte: 'Réseau OSPF de 25 routeurs', projet: 'reseau-ospf' },
+      { texte: 'Supervision Zabbix et pannes', projet: 'supervision-ensp' },
       { texte: 'Accès à Internet de la formation MISA', href: '/a-propos.html#parcours' },
     ],
   },
@@ -121,8 +122,12 @@ export const competences = [
   {
     icone: 'ia',
     titre: 'Données, statistique et IA',
-    texte: 'Python, scikit-learn, XGBoost, PyTorch ; statistique appliquée, classes déséquilibrées, validation croisée stricte',
-    preuves: [{ texte: 'Churn télécom', projet: 'churn-telecom' }, autresTravaux],
+    texte: 'Python, scikit-learn, XGBoost, PyTorch ; statistique appliquée, classes déséquilibrées, détection d’anomalies, validation croisée stricte',
+    preuves: [
+      { texte: 'Churn télécom', projet: 'churn-telecom' },
+      { texte: 'Détection de pannes réseau', projet: 'supervision-ensp' },
+      autresTravaux,
+    ],
   },
   {
     icone: 'code',

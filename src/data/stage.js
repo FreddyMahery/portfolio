@@ -46,9 +46,9 @@ export const deroule = {
 export const apports = [
   {
     nom: 'Réseaux',
-    texte: 'Routage statique et OSPF, adressage IP, simulation sous Huawei eNSP ; administration réseau et étude de la téléphonie sur IP pendant mon stage à la Télévision Malagasy (ORTM, 2021) ; administrateur réseau de la promotion MISA 2026 (2023-2025) : réhabilitation de l’accès à Internet dans trois salles, surveillance et dépannage',
+    texte: 'Routage statique et OSPF, adressage IP, simulation sous Huawei eNSP, supervision Zabbix (SNMP, syslog) ; administration réseau et étude de la téléphonie sur IP pendant mon stage à la Télévision Malagasy (ORTM, 2021) ; administrateur réseau de la promotion MISA 2026 (2023-2025) : réhabilitation de l’accès à Internet dans trois salles, surveillance et dépannage',
   },
-  { nom: 'Données et IA', texte: 'Préparation des données, modèles de classification (scikit-learn, XGBoost), validation sur des données jamais vues' },
+  { nom: 'Données et IA', texte: 'Préparation des données, modèles de classification (scikit-learn, XGBoost), validation sur des données jamais vues ; détection d’anomalies sur des mesures réseau' },
   { nom: 'Systèmes', texte: 'Services Linux installés et configurés : Apache, messagerie Dovecot et Postfix, DNS BIND9, annuaire Samba AD, Docker' },
   { nom: 'Développement', texte: 'Back-end complet en PHP, IA et données en Python, interfaces web en HTML, CSS et JavaScript : de quoi construire un outil de supervision de bout en bout' },
   { nom: 'Bases de données', texte: 'Relationnelles (MariaDB, SQL) et non relationnelles (MongoDB, Redis, Cassandra) pour stocker journaux et mesures' },
