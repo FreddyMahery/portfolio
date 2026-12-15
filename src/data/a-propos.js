@@ -49,7 +49,7 @@ export const parcours = [
     lieu: 'Télévision Malagasy (ORTM), service informatique',
     // Rapport de stage « Mise en place d’une plate-forme VoIP au sein de l’ORTM » (2021). Ni adresse IP, ni nom de réseau,
     // ni faiblesse de l’entreprise ici ; la plate-forme est une maquette testée, pas une mise en service.
-    detail: 'Trois mois, du 7 septembre au 7 décembre. Maintenance d’un parc d’une soixantaine de machines et de son réseau (une dizaine de commutateurs, 8 points d’accès, routeurs MikroTik), câblage RJ45, reconfiguration des postes lors du changement d’accès à Internet. Projet de stage : une maquette de téléphonie sur IP avec Asterisk (SIP, messagerie vocale), appels testés entre ordinateur et smartphones.',
+    detail: 'Trois mois de maintenance : une soixantaine de machines et leur réseau. Projet : une maquette de téléphonie sur IP avec Asterisk, appels testés sur ordinateur et smartphones.',
   },
   {
     piste: 'telecoms',
@@ -81,7 +81,7 @@ export const parcours = [
     repere: '2023-2025',
     titre: 'Administrateur réseau de la promotion MISA 2026',
     lieu: 'Formation MISA, Université d’Antananarivo (L3, puis M1)',
-    detail: 'Réseau partagé par ma promotion (environ 24 étudiants) et d’autres classes. Points d’accès saturés : j’ai dirigé leur remplacement (trois points d’accès, câblage RJ45, DHCP, deux routeurs), puis assuré la surveillance et le dépannage.',
+    detail: 'Réseau partagé par environ 24 étudiants et d’autres classes. J’ai dirigé le remplacement des points d’accès saturés, puis assuré la surveillance et le dépannage.',
   },
   {
     piste: 'universite',
@@ -247,13 +247,13 @@ export const formations = [
         intitule: 'Administrateur réseau de la promotion MISA 2026',
         lieu: 'Université d’Antananarivo',
         annees: '2023-2025',
-        detail: 'Réseau de ma promotion (environ 24 étudiants) et d’autres classes : 3 points d’accès remplacés, câblage RJ45, DHCP, 2 routeurs ; puis surveillance et dépannage.',
+        detail: 'Environ 24 étudiants et d’autres classes : points d’accès remplacés, câblage, dépannage.',
       },
       {
         intitule: 'Stage d’administration réseau',
         lieu: 'Télévision Malagasy (ORTM), service informatique',
         annees: 'sept.-déc. 2021',
-        detail: 'Maintenance d’un parc d’une soixantaine de machines et de son réseau ; maquette de téléphonie sur IP avec Asterisk (SIP), appels testés entre PC et smartphones.',
+        detail: 'Maintenance d’une soixantaine de machines et du réseau ; maquette VoIP avec Asterisk.',
       },
     ],
   },

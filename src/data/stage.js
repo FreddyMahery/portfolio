@@ -48,7 +48,7 @@ export const deroule = {
 export const apports = [
   {
     nom: 'Réseaux',
-    texte: 'Routage statique et OSPF, adressage IP, simulation sous Huawei eNSP, supervision Zabbix (SNMP, syslog) ; stage à la Télévision Malagasy (ORTM, 2021) : maintenance du réseau et du parc, maquette de téléphonie sur IP avec Asterisk ; administrateur réseau de la promotion MISA 2026 (2023-2025), environ 24 étudiants et d’autres classes : réhabilitation de l’accès à Internet dans trois salles, surveillance et dépannage',
+    texte: 'Routage statique et OSPF, adressage IP, Huawei eNSP, supervision Zabbix (SNMP, syslog) ; stage réseau à la Télévision Malagasy (2021), puis deux ans à gérer le réseau de ma promotion MISA',
   },
   { nom: 'Données et IA', texte: 'Préparation des données, modèles de classification (scikit-learn, XGBoost), validation sur des données jamais vues ; détection d’anomalies sur des mesures réseau' },
   { nom: 'Systèmes', texte: 'Services Linux installés et configurés : Apache, messagerie Dovecot et Postfix, DNS BIND9, annuaire Samba AD, Docker' },
