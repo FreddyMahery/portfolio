@@ -8,6 +8,8 @@ export const fiche = [
   { etiquette: 'Encadrement', valeur: 'Entreprise et formation MISA' },
   { etiquette: 'Lieu', valeur: 'Antananarivo, Madagascar' },
   { etiquette: 'Début et durée', valeur: `Dès ${debutStage} · 6 mois au minimum` },
+  // Précision de Freddy, 15 décembre 2026 : préparation hors des heures de stage, une journée d’absence le jour de la soutenance.
+  { etiquette: 'Disponibilité', valeur: 'Temps plein. Mon mémoire télécom est déjà rédigé : une seule journée d’absence à prévoir, pour la soutenance (date à fixer)' },
 ];
 
 export const methode = [
