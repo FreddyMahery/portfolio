@@ -24,7 +24,7 @@ preuve:
   date: "2026-12-14"
   captures: ["/img/projets/supervision-carte.webp", "/img/projets/supervision-trafic.webp", "/img/projets/supervision-alarmes.webp", "/img/projets/supervision-chronologie.webp"]
 fiche:
-  - { etiquette: "Année", valeur: "Décembre 2026" }
+  - { etiquette: "Année", valeur: "Novembre et décembre 2026" }
   - { etiquette: "Contexte", valeur: "Projet personnel, sur le thème de stage que je propose" }
   - { etiquette: "Équipe", valeur: "Projet individuel" }
   - { etiquette: "Outils", valeur: "Zabbix 7.0 LTS, rsyslog, Debian 12, Huawei eNSP, Python (pandas, scikit-learn)" }
