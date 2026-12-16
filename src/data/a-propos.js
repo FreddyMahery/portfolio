@@ -17,15 +17,15 @@ export const fiche = [
 ];
 
 export const histoire = [
-  'J’ai commencé par les télécommunications, à distance, au CNTEMAD : une licence en télécommunication, parcours Génie des réseaux et transmissions, puis un master 2, dont le mémoire est en relecture avant la soutenance.',
-  'Pour renforcer mes bases, j’ai suivi deux ans de mathématiques à l’Université d’Antananarivo, puis la formation MISA (Mathématiques, informatique et statistique appliquées) : programmation, systèmes Linux, bases de données, machine learning et apprentissage profond. Les cours du master 2 MISA sont terminés ; il reste le stage.',
-  'Mon domaine reste celui des télécoms : je veux y résoudre des problèmes concrets avec l’informatique et l’IA.',
+  'Mon parcours a commencé dans les télécommunications, au CNTEMAD, avec une licence en télécommunication, parcours Génie des réseaux et transmissions, et un stage d’administration réseau à la Télévision Malagasy. J’y ai ensuite suivi un master 2, dont le mémoire est en relecture avant la soutenance.',
+  'Pour acquérir des bases solides de raisonnement et de rigueur, j’ai étudié les mathématiques à l’Université d’Antananarivo. J’ai ensuite rejoint la formation MISA (Mathématiques, informatique et statistique appliquées), où j’ai appris à programmer, à analyser des données et à construire des modèles d’intelligence artificielle. Les cours du master 2 MISA sont terminés ; il reste le stage.',
+  'Face à un problème, je privilégie une approche méthodique : comprendre la situation en profondeur, étudier les solutions existantes, puis proposer la solution la plus adaptée, la valider par des tests et l’améliorer en continu.',
 ];
 
 export const motivation =
-  'Les réseaux produisent des données en continu : journaux, mesures, alarmes. Je veux les mettre au travail pour les équipes qui les exploitent.';
+  'Les appareils connectés se multiplient et les réseaux deviennent plus difficiles à surveiller. L’intelligence artificielle permet de les analyser en continu, de détecter les pannes plus tôt et d’anticiper la charge. Je veux mettre mes compétences au service d’une équipe télécom pour y contribuer.';
 
-// Frise à deux pistes, triée par année de début (l’ordre d’affichage sous 64 rem).
+// Frise à deux pistes, triée par année de début (l’ordre d’affichage sous 64 rem). Dates du CNTEMAD confirmées par Freddy le 16 décembre 2026.
 export const parcours = [
   {
     // Point de départ commun aux deux pistes (ni CNTEMAD ni université) : pleine largeur, sans étiquette de piste.
@@ -34,6 +34,14 @@ export const parcours = [
     titre: 'Baccalauréat série C',
     lieu: 'Lycée Andrianampoinimerina, Sabotsy Namehana',
     pastille: { texte: 'Obtenu', variante: 'obtenu' },
+  },
+  {
+    piste: 'telecoms',
+    repere: '2018-2021',
+    titre: 'Licence en télécommunication',
+    lieu: 'CNTEMAD, formation à distance',
+    detail: 'Parcours Génie des réseaux et transmissions. Diplôme délivré en 2022.',
+    pastille: { texte: 'Obtenue', variante: 'obtenu' },
   },
   {
     piste: 'universite',
@@ -53,18 +61,10 @@ export const parcours = [
   },
   {
     piste: 'telecoms',
-    repere: '2022',
-    titre: 'Licence en télécommunication',
-    lieu: 'CNTEMAD, formation à distance',
-    detail: 'Parcours Génie des réseaux et transmissions.',
-    pastille: { texte: 'Obtenue', variante: 'obtenu' },
-  },
-  {
-    piste: 'telecoms',
-    repere: 'Depuis 2023',
+    repere: '2021-2023',
     titre: 'Master 2 en télécommunication',
     lieu: 'CNTEMAD',
-    detail: 'Mémoire final remis à l’encadreur, en relecture ; soutenance à venir.',
+    detail: 'Cours de 2021 à 2023. Mémoire commencé en 2024, remis à l’encadreur, en relecture ; soutenance à venir.',
   },
   {
     piste: 'universite',
@@ -88,7 +88,7 @@ export const parcours = [
     repere: '2024-2026',
     titre: 'Master MISA (M1, puis M2)',
     lieu: 'Mathématiques, informatique et statistique appliquées · Université d’Antananarivo',
-    detail: 'Machine learning, apprentissage profond, systèmes multi-agents ; PHP, bases de données, administration Linux. Cours terminés.',
+    detail: 'Apprentissage automatique, apprentissage profond, systèmes multi-agents ; PHP, bases de données, administration Linux. Cours terminés.',
   },
   {
     piste: 'les-deux',
@@ -197,12 +197,12 @@ export const formations = [
         lieu: 'Université d’Antananarivo',
         annees: '2024-2026',
         pastille: { texte: 'Cours terminés · stage à réaliser', variante: 'en-cours' },
-        detail: 'Mathématiques, informatique et statistique appliquées ; machine learning, Linux.',
+        detail: 'Mathématiques, informatique et statistique appliquées ; apprentissage automatique, Linux.',
       },
       {
         intitule: 'Master 2 en télécommunication',
         lieu: 'CNTEMAD, formation à distance',
-        annees: 'depuis 2023',
+        annees: '2021-2023',
         pastille: { texte: 'Mémoire en relecture, soutenance à venir', variante: 'en-cours' },
       },
     ],
@@ -219,7 +219,7 @@ export const formations = [
       {
         intitule: 'Licence en télécommunication, parcours Génie des réseaux et transmissions',
         lieu: 'CNTEMAD',
-        annees: '2022',
+        annees: '2018-2021',
         pastille: { texte: 'Obtenue', variante: 'obtenu' },
       },
       {

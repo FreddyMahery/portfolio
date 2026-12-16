@@ -20,7 +20,7 @@ const courriel = process.env.COURRIEL_CONTACT ?? '';
 const telephone = complet ? process.env.TELEPHONE_CV ?? '' : '';
 if (complet && !telephone) throw new Error('Version complète : définir TELEPHONE_CV (le numéro n’est jamais écrit dans le code).');
 const site = process.env.ADRESSE_SITE ?? 'freddy-mahery-nomena.dev'; // D47 : domaine personnel depuis le 15 décembre 2026
-const miseAJour = '15 décembre 2026';
+const miseAJour = '16 décembre 2026';
 const nom = 'Freddy MAHERY NOMENA';
 
 const echapper = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -32,7 +32,7 @@ const fr = (t) =>
 
 // Formations et expérience : reprises telles quelles du site (intitulés exacts, sans mention d’examen).
 const groupe = (nomGroupe) => formations.find((g) => g.groupe === nomGroupe)?.lignes ?? [];
-// Ordre chronologique inverse, selon l’année de début (« depuis 2023 » → 2023).
+// Ordre chronologique inverse, selon l’année de début (« 2021-2023 » → 2021).
 const debut = (ligne) => Number(ligne.annees?.match(/\d{4}/)?.[0] ?? 0);
 const lignesFormation = [...groupe('En cours'), ...groupe('Diplômes'), ...groupe('Études')].sort((a, b) => debut(b) - debut(a));
 const experience = groupe('Expérience');
@@ -40,7 +40,7 @@ const experience = groupe('Expérience');
 const projets = [
   ['Supervision Zabbix d’un réseau simulé et détection de pannes', 'SNMP, syslog, Python (IsolationForest) : 12 pannes provoquées, IA comparée à un seuil, alarmes regroupées.'],
   ['Prévision de la bande passante d’une dorsale (mémoire télécom)', 'Trafic réel du réseau Abilene : 18 méthodes de prévision, 3 politiques de réservation simulées en Python.'],
-  ['Réseau de 25 routeurs en OSPF multi-zones', 'Huawei eNSP : 6 zones, 5 ABR ; voisinages et routes vérifiés, coupure du cœur contournée.'],
+  ['Réseau de 25 routeurs en OSPF multi-zones', 'Huawei eNSP : 6 zones, 5 routeurs de bordure ; voisinages et routes vérifiés, coupure du cœur contournée.'],
   ['Webmail sur une messagerie Postfix et Dovecot', 'PHP, IMAPS et SMTP avec TLS vérifié ; 51 contrôles de recette et 114 tests unitaires.'],
   ['Prévoir le départ des clients d’un opérateur télécom', 'Python, scikit-learn, XGBoost : validation croisée stricte ; 77 départs repérés sur 95 au test (AUC 0,925).'],
   ['Purificateur d’air à cyanobactéries · 2e prix, Science Hack Day Antananarivo 2023', 'En équipe de 4 : maquette, capteurs, Arduino, serveur Node.js et tableau de bord web, réalisés par moi.'],
