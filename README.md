@@ -68,7 +68,7 @@ et c’est voulu.
 | `npm run preview` | voir la version construite |
 | `npm run verifier` | construire puis contrôler les règles (AUTO-01 à AUTO-18, AUTO-20, AUTO-21) |
 | `npm test` | tests d’affichage, d’accessibilité, de comportement (formulaire, pièce jointe, copie de l’adresse), des mots entiers et du bouton de thème sur `dist/` (après `npm run verifier`) |
-| `npm run cv` | CV public en PDF dans `brouillons/` ; `-- --complet` : version avec téléphone (`TELEPHONE_CV`), jamais publiée ; `-- --publier` : CV public dans `public/cv/` |
+| `npm run cv` | CV public en PDF dans `brouillons/` ; `-- --complet` : CV à envoyer, avec en plus `TELEPHONE_CV_PRIVE` (jamais publié) ; `-- --publier` : CV public dans `public/cv/`, avec les numéros de `TELEPHONE_CV` |
 
 La première fois, `npm test` demande un navigateur : `npx playwright install chromium`.
 Si Playwright refuse de démarrer (« Executable doesn't exist ») : la version 1.65.2 attend la version 159 de Chromium ; un poste ou un

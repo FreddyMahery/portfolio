@@ -1,9 +1,9 @@
 // Génère le CV en PDF (cahier v3, D40 ; tests CV-01 à CV-03) à partir des données du site.
 //   npm run cv                      → version publique, dans brouillons/ (jamais publiée)
-//   npm run cv -- --complet         → version complète (avec téléphone), dans brouillons/
+//   npm run cv -- --complet         → version à envoyer (numéros publics + TELEPHONE_CV_PRIVE), dans brouillons/
 //   npm run cv -- --publier         → version publique, dans public/cv/ (le bouton « CV » apparaît alors sur le site)
-// L’adresse e-mail vient de COURRIEL_CONTACT, le téléphone de TELEPHONE_CV (version complète seulement) :
-// ni l’une ni l’autre n’est écrite dans le code. Le téléphone n’entre jamais dans public/ (CV-02).
+// L’adresse e-mail vient de COURRIEL_CONTACT ; les numéros de TELEPHONE_CV (publiés : les trois numéros, choix de Freddy du 16 décembre 2026)
+// et de TELEPHONE_CV_PRIVE (version à envoyer seulement, jamais dans public/). Aucun numéro n’est écrit dans le code.
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -14,11 +14,13 @@ import { debutStage } from '../src/data/site.js';
 
 const complet = process.argv.includes('--complet');
 const publier = process.argv.includes('--publier');
-if (complet && publier) throw new Error('La version complète (avec téléphone) ne se publie jamais sur le site (D40).');
+if (complet && publier) throw new Error('La version à envoyer (numéros privés) ne se publie jamais sur le site (D40).');
 
 const courriel = process.env.COURRIEL_CONTACT ?? '';
-const telephone = complet ? process.env.TELEPHONE_CV ?? '' : '';
-if (complet && !telephone) throw new Error('Version complète : définir TELEPHONE_CV (le numéro n’est jamais écrit dans le code).');
+// Numéros séparés par « | », affichés sur une ligne sous le lien LinkedIn ; un numéro privé ne s’ajoute qu’à la version à envoyer.
+const numeros = (texte) => (texte ?? '').split('|').map((n) => n.trim()).filter(Boolean);
+const telephones = [...numeros(process.env.TELEPHONE_CV), ...(complet ? numeros(process.env.TELEPHONE_CV_PRIVE) : [])];
+if (complet && !telephones.length) throw new Error('Version à envoyer : définir TELEPHONE_CV (les numéros ne sont jamais écrits dans le code).');
 const site = process.env.ADRESSE_SITE ?? 'freddy-mahery-nomena.dev'; // D47 : domaine personnel depuis le 15 décembre 2026
 const miseAJour = '16 décembre 2026';
 const nom = 'Freddy MAHERY NOMENA';
@@ -58,11 +60,13 @@ const competences = [
 const coordonnees = [
   'Antananarivo, Madagascar',
   courriel && `<a href="mailto:${echapper(courriel)}">${echapper(courriel)}</a>`,
-  telephone && echapper(telephone),
   `<a href="https://${echapper(site)}">${echapper(site)}</a>`,
   '<a href="https://github.com/FreddyMahery">github.com/FreddyMahery</a>',
   '<a href="https://www.linkedin.com/in/freddy-mahery-nomena/">linkedin.com/in/freddy-mahery-nomena</a>',
 ].filter(Boolean);
+// Numéros sur une seule ligne, sous LinkedIn et sur toute la largeur de l’en-tête : la colonne des coordonnées
+// garde sa largeur et le bas du titre reste aligné sur le lien LinkedIn (demande de Freddy, 16 décembre 2026).
+const ligneTelephones = telephones.map(echapper).join(' · ');
 
 const photo = pathToFileURL(resolve('public/img/profil/freddy-avatar-256.jpg')).href;
 
@@ -78,21 +82,22 @@ const html = `<!DOCTYPE html>
   * { box-sizing: border-box; }
   body { margin: 0; font: 400 9.6pt/1.42 "Inter", sans-serif; color: #1b1b2f; }
   a { color: #4338ca; text-decoration: none; }
-  header { display: flex; justify-content: space-between; align-items: flex-end; gap: 6mm; padding-bottom: 2.5mm; border-bottom: 1.2pt solid #4338ca; }
+  header { display: grid; grid-template-columns: 1fr auto; align-items: last baseline; column-gap: 6mm; padding-bottom: 2.5mm; border-bottom: 1.2pt solid #4338ca; }
+  .telephones { grid-column: 1 / -1; margin: 0; text-align: right; white-space: nowrap; font-size: 8.8pt; color: #4b4b66; }
   .identite { display: flex; align-items: center; gap: 4.5mm; }
-  .photo { flex: none; width: 17mm; height: 17mm; border-radius: 50%; border: 1pt solid #4338ca; object-fit: cover; }
+  .photo { flex: none; width: 20mm; height: 20mm; border-radius: 50%; border: 1pt solid #4338ca; object-fit: cover; }
   h1 { margin: 0; white-space: nowrap; font-size: 21pt; line-height: 1.1; letter-spacing: -0.01em; }
   .titre { margin: 1.5mm 0 0; font-size: 10.5pt; color: #4b4b66; }
   .coordonnees { flex: none; margin: 0; padding: 0; list-style: none; text-align: right; font-size: 8.8pt; color: #4b4b66; }
   .coordonnees li { white-space: nowrap; }
-  .objectif { margin: 3mm 0 0; padding: 2mm 3.5mm; border-left: 2.5pt solid #4338ca; background: #f3f3fb; }
-  h2 { margin: 3.8mm 0 1.5mm; font: 400 8.2pt/1.3 "JetBrains Mono", monospace; letter-spacing: 0.08em; text-transform: uppercase; color: #4338ca; }
-  .ligne { display: grid; grid-template-columns: 25mm 1fr; column-gap: 2mm; margin-bottom: 1.1mm; break-inside: avoid; }
+  .objectif { margin: 3.5mm 0 0; padding: 2mm 3.5mm; border-left: 2.5pt solid #4338ca; background: #f3f3fb; }
+  h2 { margin: 4.6mm 0 1.7mm; font: 400 8.2pt/1.3 "JetBrains Mono", monospace; letter-spacing: 0.08em; text-transform: uppercase; color: #4338ca; }
+  .ligne { display: grid; grid-template-columns: 25mm 1fr; column-gap: 2mm; margin-bottom: 1.4mm; break-inside: avoid; }
   .date { font: 400 8.2pt/1.5 "JetBrains Mono", monospace; color: #4b4b66; }
   .intitule { font-weight: 700; }
   .lieu, .detail { color: #4b4b66; }
-  .projet { margin-bottom: 1.6mm; break-inside: avoid; }
-  .competences { display: grid; grid-template-columns: max-content 1fr; column-gap: 4mm; row-gap: 0.8mm; margin: 0; }
+  .projet { margin-bottom: 1.8mm; break-inside: avoid; }
+  .competences { display: grid; grid-template-columns: max-content 1fr; column-gap: 4mm; row-gap: 1.1mm; margin: 0; }
   .competences dt { font-weight: 700; white-space: nowrap; }
   .competences dd { margin: 0; }
   .langues { margin: 0; }
@@ -102,6 +107,7 @@ const html = `<!DOCTYPE html>
 <header>
   <div class="identite"><img class="photo" src="${photo}" alt="Portrait de ${nom}"><div><h1>${nom}</h1><p class="titre">${fr('Étudiant en Master 2 MISA · Double compétence télécoms et informatique')}</p></div></div>
   <ul class="coordonnees">${coordonnees.map((c) => `<li>${c}</li>`).join('')}</ul>
+  ${ligneTelephones ? `<p class="telephones">${ligneTelephones}</p>` : ''}
 </header>
 <p class="objectif"><strong>${fr('Recherche un stage de fin d’études')}</strong>${fr(` de 6 mois au minimum, dès ${debutStage}, à Antananarivo : IA appliquée à la supervision et à l’exploitation des réseaux.`)}</p>
 
