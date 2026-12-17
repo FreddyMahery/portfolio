@@ -33,7 +33,6 @@ export const parcours = [
     repere: '2018',
     titre: 'Baccalauréat série C',
     lieu: 'Lycée Andrianampoinimerina, Sabotsy Namehana',
-    pastille: { texte: 'Obtenu', variante: 'obtenu' },
   },
   {
     piste: 'telecoms',
@@ -41,12 +40,11 @@ export const parcours = [
     titre: 'Licence en télécommunication',
     lieu: 'CNTEMAD, formation à distance',
     detail: 'Parcours Génie des réseaux et transmissions. Diplôme délivré en 2022.',
-    pastille: { texte: 'Obtenue', variante: 'obtenu' },
   },
   {
     piste: 'universite',
     repere: '2021-2023',
-    titre: 'Mathématiques et informatique (L1, L2)',
+    titre: 'Deux premières années de licence, Mathématiques et Informatique (MI)',
     lieu: 'Faculté des Sciences, Université d’Antananarivo',
     detail: 'Pour renforcer mes bases théoriques.',
   },
@@ -71,23 +69,22 @@ export const parcours = [
     repere: '2023-2024',
     titre: 'Licence MISA',
     // Intitulé exact du diplôme (repris de la liste des formations, J22)
-    lieu: 'Mention Informatique et technologie, parcours Mathématiques, informatique et statistique appliquées · Université d’Antananarivo',
+    lieu: 'Mention Informatique et technologie, parcours Mathématiques, Informatique et Statistique Appliquées · Université d’Antananarivo',
     detail: 'Admission après entretien. Programmation, systèmes, statistique.',
-    pastille: { texte: 'Obtenue', variante: 'obtenu' },
   },
   {
     // Déclaré par Freddy le 11 décembre 2026 ; pas de document : à confirmer en entretien.
     piste: 'universite',
     repere: '2023-2025',
     titre: 'Administrateur réseau de la promotion MISA 2026',
-    lieu: 'Formation MISA, Université d’Antananarivo (L3, puis M1)',
+    lieu: 'Formation MISA, Université d’Antananarivo (troisième année de licence, puis première année de master)',
     detail: 'Réseau partagé par environ 24 étudiants et d’autres classes. J’ai dirigé le remplacement des points d’accès saturés, puis assuré la surveillance et le dépannage.',
   },
   {
     piste: 'universite',
     repere: '2024-2026',
-    titre: 'Master MISA (M1, puis M2)',
-    lieu: 'Mathématiques, informatique et statistique appliquées · Université d’Antananarivo',
+    titre: 'Master MISA',
+    lieu: 'Parcours Mathématiques, Informatique et Statistique Appliquées · Université d’Antananarivo',
     detail: 'Apprentissage automatique, apprentissage profond, systèmes multi-agents ; PHP, bases de données, administration Linux. Cours terminés.',
   },
   {
