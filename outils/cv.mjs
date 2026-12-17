@@ -22,7 +22,7 @@ const numeros = (texte) => (texte ?? '').split('|').map((n) => n.trim()).filter(
 const telephones = [...numeros(process.env.TELEPHONE_CV), ...(complet ? numeros(process.env.TELEPHONE_CV_PRIVE) : [])];
 if (complet && !telephones.length) throw new Error('Version à envoyer : définir TELEPHONE_CV (les numéros ne sont jamais écrits dans le code).');
 const site = process.env.ADRESSE_SITE ?? 'freddy-mahery-nomena.dev'; // D47 : domaine personnel depuis le 15 décembre 2026
-const miseAJour = '16 décembre 2026';
+const miseAJour = '17 décembre 2026';
 const nom = 'Freddy MAHERY NOMENA';
 
 const echapper = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;');
@@ -96,6 +96,9 @@ const html = `<!DOCTYPE html>
   .date { font: 400 8.2pt/1.5 "JetBrains Mono", monospace; color: #4b4b66; }
   .intitule { font-weight: 700; }
   .lieu, .detail { color: #4b4b66; }
+  /* Un lieu ou un statut ne se coupe pas : « Université d’Antananarivo » passe en entier à la ligne suivante,
+     et le point médian reste en fin de ligne, collé à ce qui le précède. */
+  .ligne .lieu { white-space: nowrap; }
   .projet { margin-bottom: 1.8mm; break-inside: avoid; }
   .competences { display: grid; grid-template-columns: max-content 1fr; column-gap: 4mm; row-gap: 1.1mm; margin: 0; }
   .competences dt { font-weight: 700; white-space: nowrap; }
@@ -114,7 +117,7 @@ const html = `<!DOCTYPE html>
 <h2>Expérience</h2>
 ${experience
   .map(
-    (l) => `<div class="ligne"><span class="date">${fr(l.annees)}</span><div><span class="intitule">${fr(l.intitule)}</span><span class="lieu"> · ${fr(l.lieu)}</span><br><span class="detail">${fr(l.detail)}</span></div></div>`,
+    (l) => `<div class="ligne"><span class="date">${fr(l.annees)}</span><div><span class="intitule">${fr(l.intitule)}</span><span class="lieu"> ·</span> <span class="lieu">${fr(l.lieu)}</span><br><span class="detail">${fr(l.detail)}</span></div></div>`,
   )
   .join('')}
 
@@ -124,7 +127,7 @@ ${projets.map(([titre, texte]) => `<div class="projet"><span class="intitule">${
 <h2>Formation</h2>
 ${lignesFormation
   .map(
-    (l) => `<div class="ligne"><span class="date">${fr(l.annees ?? '')}</span><div><span class="intitule">${fr(l.intitule)}</span><span class="lieu"> · ${fr(l.lieu)}</span>${l.pastille ? `<span class="lieu"> · ${fr(l.pastille.texte)}</span>` : ''}${l.detail ? `<br><span class="detail">${fr(l.detail)}</span>` : ''}</div></div>`,
+    (l) => `<div class="ligne"><span class="date">${fr(l.annees ?? '')}</span><div><span class="intitule">${fr(l.intitule)}</span><span class="lieu"> ·</span> <span class="lieu">${fr(l.lieu)}</span>${l.pastille ? `<span class="lieu"> ·</span> <span class="lieu">${fr(l.pastille.texte)}</span>` : ''}${l.detail ? `<br><span class="detail">${fr(l.detail)}</span>` : ''}</div></div>`,
   )
   .join('')}
 

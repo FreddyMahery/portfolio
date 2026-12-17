@@ -37,7 +37,7 @@ Points techniques : aucun JavaScript nécessaire pour lire le site ; thème clai
 |---|---|
 | Site | Astro 7 (site statique), HTML, CSS (variables, requêtes de conteneur), GSAP pour les animations |
 | Contenu | Une collection Astro par projet, schéma contrôlé avec Zod (`src/content.config.ts`) |
-| Qualité | Contrôles maison (`outils/verifier.mjs`), html-validate, Playwright et axe-core (129 tests) |
+| Qualité | Contrôles maison (`outils/verifier.mjs`), html-validate, Playwright et axe-core (153 tests) |
 | CV | Généré en PDF depuis les mêmes données que le site (`outils/cv.mjs`, Playwright et pdf-lib) |
 | Hébergement prévu | Netlify (en-têtes de sécurité dans `public/_headers`, formulaire Netlify) |
 

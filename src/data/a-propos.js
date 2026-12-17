@@ -193,14 +193,13 @@ export const formations = [
     groupe: 'En cours',
     lignes: [
       {
-        intitule: 'Master MISA (M1 et M2)',
+        intitule: 'Master, parcours Mathématiques, Informatique et Statistique Appliquées (MISA)',
         lieu: 'Université d’Antananarivo',
         annees: '2024-2026',
         pastille: { texte: 'Cours terminés · stage à réaliser', variante: 'en-cours' },
-        detail: 'Mathématiques, informatique et statistique appliquées ; apprentissage automatique, Linux.',
       },
       {
-        intitule: 'Master 2 en télécommunication',
+        intitule: 'Master 2 en télécommunication, parcours Génie des Réseaux et Transmissions (GRT)',
         lieu: 'CNTEMAD, formation à distance',
         annees: '2021-2023',
         pastille: { texte: 'Mémoire en relecture, soutenance à venir', variante: 'en-cours' },
@@ -211,22 +210,19 @@ export const formations = [
     groupe: 'Diplômes',
     lignes: [
       {
-        intitule: 'Licence, mention Informatique et technologie, parcours Mathématiques, informatique et statistique appliquées',
+        intitule: 'Licence, mention Informatique et technologie, parcours Mathématiques, Informatique et Statistique Appliquées (MISA)',
         lieu: 'Université d’Antananarivo',
         annees: '2023-2024',
-        pastille: { texte: 'Obtenue', variante: 'obtenu' },
       },
       {
         intitule: 'Licence en télécommunication, parcours Génie des réseaux et transmissions',
         lieu: 'CNTEMAD',
         annees: '2018-2021',
-        pastille: { texte: 'Obtenue', variante: 'obtenu' },
       },
       {
         intitule: 'Baccalauréat série C',
         lieu: 'Lycée Andrianampoinimerina, Sabotsy Namehana',
         annees: '2018',
-        pastille: { texte: 'Obtenu', variante: 'obtenu' },
       },
     ],
   },
@@ -234,7 +230,7 @@ export const formations = [
     groupe: 'Études',
     lignes: [
       {
-        intitule: 'L1 et L2 de mathématiques et informatique',
+        intitule: 'Deux premières années de licence, Mathématiques et Informatique (MI)',
         lieu: 'Université d’Antananarivo',
         annees: '2021-2023',
       },
